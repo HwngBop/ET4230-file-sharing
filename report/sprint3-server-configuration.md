@@ -53,10 +53,14 @@ python -m server --host 0.0.0.0 --port 5000 --max-clients 10 --chunk-size 262144
 
 ---
 
-## 4. Kiểm thử tự động
+## 4. Kiểm thử tự động & Bằng chứng Regression
 
 ```powershell
 $env:PYTHONPATH = "src"
 python -m pytest -v tests/test_server_chunk_benchmark.py
 python -m pytest -q
 ```
+
+- **Full regression log (`161 passed`, Windows 64-bit, Python 3.12.6):** [results/sprint3/server-regression/pytest-full.txt](../results/sprint3/server-regression/pytest-full.txt)
+- **Log chạy thực `python -m server --chunk-size 16384 / 65536 / 262144` + `scripts/smoke_test.py` (`size=1000000`, `SHA-256 MATCH`):** [results/sprint3/server-regression/chunk-smoke.log](../results/sprint3/server-regression/chunk-smoke.log)
+- **Lưu ý môi trường:** Máy phát triển hiện cài Python 3.12.6 (chưa có Python 3.11 cục bộ); trước khi merge cần chạy kiểm tra lại `pytest` trên Python 3.11 và phối hợp thử nghiệm ma trận 16/64/256 KiB trên LAN thực tế cùng Client/Runner.
