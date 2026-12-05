@@ -73,7 +73,14 @@ class FileServer:
             raise
         self.listener = listener
         self.stopping = False
-        self._log({}, "LISTENING", f"Listening on {self.address[0]}:{self.address[1]}")
+        self._log(
+            {
+                "chunk_size": self.config.chunk_size,
+                "max_clients": self.config.max_clients,
+            },
+            "LISTENING",
+            f"Listening on {self.address[0]}:{self.address[1]} (chunk_size={self.config.chunk_size}, max_clients={self.config.max_clients})",
+        )
 
     def serve_forever(self):
         if self.listener is None:

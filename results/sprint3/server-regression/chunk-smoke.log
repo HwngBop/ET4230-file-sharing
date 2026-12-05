@@ -1,0 +1,45 @@
+=== chunk_size=16384 (smoke_test size=1000000) ===
+UPLOAD OK: smoke_16384.bin, SHA-256 MATCH, 0.005s
+LIST OK
+DOWNLOAD OK: SHA-256 MATCH, 0.011s
+QUIT OK
+Upload: 1722.88 Mbps; Download: 734.74 Mbps
+-- server.log --
+{"timestamp": "2026-11-29T20:48:26+07:00", "client_ip": null, "client_port": null, "command": null, "filename": null, "file_size": null, "status": "LISTENING", "connection_id": null, "chunk_size": 16384, "max_clients": 10, "message": "Listening on 127.0.0.1:50158 (chunk_size=16384, max_clients=10)"}
+{"timestamp": "2026-11-29T20:48:26+07:00", "client_ip": "127.0.0.1", "client_port": 50160, "command": "CONNECT", "filename": null, "file_size": null, "status": "CONNECTED", "connection_id": "conn-1", "message": "Client connected"}
+{"timestamp": "2026-11-29T20:48:26+07:00", "client_ip": "127.0.0.1", "client_port": 50160, "command": "DISCONNECT", "filename": null, "file_size": null, "status": "DISCONNECTED", "connection_id": "conn-1", "message": "Client closed connection"}
+{"timestamp": "2026-11-29T20:48:26+07:00", "client_ip": "127.0.0.1", "client_port": 50161, "command": "CONNECT", "filename": null, "file_size": null, "status": "CONNECTED", "connection_id": "conn-2", "message": "Client connected"}
+{"timestamp": "2026-11-29T20:48:26+07:00", "client_ip": "127.0.0.1", "client_port": 50161, "command": "UPLOAD", "filename": "smoke_16384.bin", "file_size": 1000000, "status": "SUCCESS", "connection_id": "conn-2", "transferred_bytes": 1000000, "sha256": "2f4d1e3f08c43a1ae91e934090d59babe54702e637c04b9b0ef527bacf45e9c5", "message": "UPLOAD completed"}
+{"timestamp": "2026-11-29T20:48:26+07:00", "client_ip": "127.0.0.1", "client_port": 50161, "command": "LIST", "filename": null, "file_size": null, "status": "SUCCESS", "connection_id": "conn-2", "message": "LIST completed"}
+{"timestamp": "2026-11-29T20:48:26+07:00", "client_ip": "127.0.0.1", "client_port": 50161, "command": "DOWNLOAD", "filename": "smoke_16384.bin", "file_size": 1000000, "status": "SUCCESS", "connection_id": "conn-2", "transferred_bytes": 1000000, "sha256": "2f4d1e3f08c43a1ae91e934090d59babe54702e637c04b9b0ef527bacf45e9c5", "message": "DOWNLOAD completed"}
+{"timestamp": "2026-11-29T20:48:26+07:00", "client_ip": "127.0.0.1", "client_port": 50161, "command": "QUIT", "filename": null, "file_size": null, "status": "SUCCESS", "connection_id": "conn-2", "message": "QUIT completed"}
+=== chunk_size=65536 (smoke_test size=1000000) ===
+UPLOAD OK: smoke_65536.bin, SHA-256 MATCH, 0.006s
+LIST OK
+DOWNLOAD OK: SHA-256 MATCH, 0.010s
+QUIT OK
+Upload: 1366.14 Mbps; Download: 770.53 Mbps
+-- server.log --
+{"timestamp": "2026-11-29T20:48:27+07:00", "client_ip": null, "client_port": null, "command": null, "filename": null, "file_size": null, "status": "LISTENING", "connection_id": null, "chunk_size": 65536, "max_clients": 10, "message": "Listening on 127.0.0.1:50162 (chunk_size=65536, max_clients=10)"}
+{"timestamp": "2026-11-29T20:48:27+07:00", "client_ip": "127.0.0.1", "client_port": 50164, "command": "CONNECT", "filename": null, "file_size": null, "status": "CONNECTED", "connection_id": "conn-1", "message": "Client connected"}
+{"timestamp": "2026-11-29T20:48:27+07:00", "client_ip": "127.0.0.1", "client_port": 50164, "command": "DISCONNECT", "filename": null, "file_size": null, "status": "DISCONNECTED", "connection_id": "conn-1", "message": "Client closed connection"}
+{"timestamp": "2026-11-29T20:48:27+07:00", "client_ip": "127.0.0.1", "client_port": 50165, "command": "CONNECT", "filename": null, "file_size": null, "status": "CONNECTED", "connection_id": "conn-2", "message": "Client connected"}
+{"timestamp": "2026-11-29T20:48:27+07:00", "client_ip": "127.0.0.1", "client_port": 50165, "command": "UPLOAD", "filename": "smoke_65536.bin", "file_size": 1000000, "status": "SUCCESS", "connection_id": "conn-2", "transferred_bytes": 1000000, "sha256": "7d62c19e8d191406bc01683ea42052da58a8bb18d9564ef19e82d0b626b7ea3d", "message": "UPLOAD completed"}
+{"timestamp": "2026-11-29T20:48:27+07:00", "client_ip": "127.0.0.1", "client_port": 50165, "command": "LIST", "filename": null, "file_size": null, "status": "SUCCESS", "connection_id": "conn-2", "message": "LIST completed"}
+{"timestamp": "2026-11-29T20:48:27+07:00", "client_ip": "127.0.0.1", "client_port": 50165, "command": "DOWNLOAD", "filename": "smoke_65536.bin", "file_size": 1000000, "status": "SUCCESS", "connection_id": "conn-2", "transferred_bytes": 1000000, "sha256": "7d62c19e8d191406bc01683ea42052da58a8bb18d9564ef19e82d0b626b7ea3d", "message": "DOWNLOAD completed"}
+{"timestamp": "2026-11-29T20:48:27+07:00", "client_ip": "127.0.0.1", "client_port": 50165, "command": "QUIT", "filename": null, "file_size": null, "status": "SUCCESS", "connection_id": "conn-2", "message": "QUIT completed"}
+=== chunk_size=262144 (smoke_test size=1000000) ===
+UPLOAD OK: smoke_262144.bin, SHA-256 MATCH, 0.005s
+LIST OK
+DOWNLOAD OK: SHA-256 MATCH, 0.009s
+QUIT OK
+Upload: 1697.14 Mbps; Download: 874.49 Mbps
+-- server.log --
+{"timestamp": "2026-11-29T20:48:27+07:00", "client_ip": null, "client_port": null, "command": null, "filename": null, "file_size": null, "status": "LISTENING", "connection_id": null, "chunk_size": 262144, "max_clients": 10, "message": "Listening on 127.0.0.1:50166 (chunk_size=262144, max_clients=10)"}
+{"timestamp": "2026-11-29T20:48:28+07:00", "client_ip": "127.0.0.1", "client_port": 50168, "command": "CONNECT", "filename": null, "file_size": null, "status": "CONNECTED", "connection_id": "conn-1", "message": "Client connected"}
+{"timestamp": "2026-11-29T20:48:28+07:00", "client_ip": "127.0.0.1", "client_port": 50168, "command": "DISCONNECT", "filename": null, "file_size": null, "status": "DISCONNECTED", "connection_id": "conn-1", "message": "Client closed connection"}
+{"timestamp": "2026-11-29T20:48:28+07:00", "client_ip": "127.0.0.1", "client_port": 50169, "command": "CONNECT", "filename": null, "file_size": null, "status": "CONNECTED", "connection_id": "conn-2", "message": "Client connected"}
+{"timestamp": "2026-11-29T20:48:28+07:00", "client_ip": "127.0.0.1", "client_port": 50169, "command": "UPLOAD", "filename": "smoke_262144.bin", "file_size": 1000000, "status": "SUCCESS", "connection_id": "conn-2", "transferred_bytes": 1000000, "sha256": "39f6b5c5bc5f61c447ab22defe7bca6599dd282bcbf339b64aaadfe497859c35", "message": "UPLOAD completed"}
+{"timestamp": "2026-11-29T20:48:28+07:00", "client_ip": "127.0.0.1", "client_port": 50169, "command": "LIST", "filename": null, "file_size": null, "status": "SUCCESS", "connection_id": "conn-2", "message": "LIST completed"}
+{"timestamp": "2026-11-29T20:48:28+07:00", "client_ip": "127.0.0.1", "client_port": 50169, "command": "DOWNLOAD", "filename": "smoke_262144.bin", "file_size": 1000000, "status": "SUCCESS", "connection_id": "conn-2", "transferred_bytes": 1000000, "sha256": "39f6b5c5bc5f61c447ab22defe7bca6599dd282bcbf339b64aaadfe497859c35", "message": "DOWNLOAD completed"}
+{"timestamp": "2026-11-29T20:48:28+07:00", "client_ip": "127.0.0.1", "client_port": 50169, "command": "QUIT", "filename": null, "file_size": null, "status": "SUCCESS", "connection_id": "conn-2", "message": "QUIT completed"}
