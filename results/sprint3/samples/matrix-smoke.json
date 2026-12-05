@@ -1,0 +1,92 @@
+{
+  "scope": "Linux loopback smoke only; one repetition per configuration, not official five-repeat LAN benchmark",
+  "fixture_bytes": [
+    1000000,
+    10000000,
+    50000000
+  ],
+  "server_chunk_size_bytes": 65536,
+  "configurations": [
+    {
+      "num_clients": 1,
+      "chunk_size_bytes": 16384,
+      "exit_code": 0,
+      "rows": 6,
+      "successful_rows": 6,
+      "summary_status": "PASS",
+      "total_wall_clock_s": 1.0392685790011456
+    },
+    {
+      "num_clients": 1,
+      "chunk_size_bytes": 65536,
+      "exit_code": 0,
+      "rows": 6,
+      "successful_rows": 6,
+      "summary_status": "PASS",
+      "total_wall_clock_s": 0.501319467999565
+    },
+    {
+      "num_clients": 1,
+      "chunk_size_bytes": 262144,
+      "exit_code": 0,
+      "rows": 6,
+      "successful_rows": 6,
+      "summary_status": "PASS",
+      "total_wall_clock_s": 0.4693431710002187
+    },
+    {
+      "num_clients": 5,
+      "chunk_size_bytes": 16384,
+      "exit_code": 0,
+      "rows": 30,
+      "successful_rows": 30,
+      "summary_status": "PASS",
+      "total_wall_clock_s": 2.497521835999578
+    },
+    {
+      "num_clients": 5,
+      "chunk_size_bytes": 65536,
+      "exit_code": 0,
+      "rows": 30,
+      "successful_rows": 30,
+      "summary_status": "PASS",
+      "total_wall_clock_s": 1.7972432939986902
+    },
+    {
+      "num_clients": 5,
+      "chunk_size_bytes": 262144,
+      "exit_code": 0,
+      "rows": 30,
+      "successful_rows": 30,
+      "summary_status": "PASS",
+      "total_wall_clock_s": 1.719947174000481
+    },
+    {
+      "num_clients": 10,
+      "chunk_size_bytes": 16384,
+      "exit_code": 0,
+      "rows": 60,
+      "successful_rows": 60,
+      "summary_status": "PASS",
+      "total_wall_clock_s": 4.916294279000795
+    },
+    {
+      "num_clients": 10,
+      "chunk_size_bytes": 65536,
+      "exit_code": 0,
+      "rows": 60,
+      "successful_rows": 60,
+      "summary_status": "PASS",
+      "total_wall_clock_s": 3.799490560000777
+    },
+    {
+      "num_clients": 10,
+      "chunk_size_bytes": 262144,
+      "exit_code": 0,
+      "rows": 60,
+      "successful_rows": 60,
+      "summary_status": "PASS",
+      "total_wall_clock_s": 3.5585868540001684
+    }
+  ]
+}

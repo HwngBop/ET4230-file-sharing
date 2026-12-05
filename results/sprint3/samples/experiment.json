@@ -1,0 +1,59 @@
+{
+  "experiment_id": "bb0c8cea-b3e3-48ab-a030-6e885dadb71c",
+  "client": {
+    "role": "client",
+    "collected_at": "2026-11-28T15:12:17.760783+00:00",
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python_version": "3.11.17",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpu_count": 3,
+    "ram_bytes": 10452459520,
+    "hardware_scope": "OS-visible resources; may describe a container/VM",
+    "ip": "unknown",
+    "network_type": "loopback",
+    "chunk_size_bytes": null,
+    "commit_sha": "fdafef1d5e2a39698f59a45a5669d46868ae2e95",
+    "working_tree_dirty": true
+  },
+  "server": {
+    "role": "server",
+    "collected_at": "2026-11-28T15:12:17.692786+00:00",
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python_version": "3.11.17",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpu_count": 3,
+    "ram_bytes": 10452459520,
+    "hardware_scope": "OS-visible resources; may describe a container/VM",
+    "ip": "127.0.0.1",
+    "network_type": "loopback",
+    "chunk_size_bytes": 65536,
+    "commit_sha": "fdafef1d5e2a39698f59a45a5669d46868ae2e95",
+    "working_tree_dirty": true
+  },
+  "host": "127.0.0.1",
+  "port": 38583,
+  "repeats": 1,
+  "chunk_sizes": [
+    65536
+  ],
+  "num_clients": [
+    1
+  ],
+  "files": {
+    "test_10MB.bin": 10000000,
+    "test_1MB.bin": 1000000,
+    "test_50MB.bin": 50000000
+  },
+  "fixture_sha256": {
+    "test_10MB.bin": "cf8f6388cb2015ee8e560b3405ca6df30ac30ddc1954f3718d3f449d979d08f3",
+    "test_1MB.bin": "67870dfc9c64e7aa270a3f7e8051ae65d207f93fc3df04d7572e6365af69cd0d",
+    "test_50MB.bin": "08e07ce1d1b6b1480dddbdbf2d6082dc5ec239b2e0db246da97a5e40296d562c"
+  },
+  "timing_method": "Client perf_counter: before request through completion response, checksum verification and download .part rename. Upload source hashing, CSV writing, metadata and connection setup excluded. No fsync/durable-storage guarantee.",
+  "server_metadata_complete": true,
+  "mode": "benchmark: start barrier before requests; no READY gate",
+  "scope": "loopback smoke only",
+  "server_chunk_policy": "Server chunk fixed as recorded; chunk_sizes vary Client buffers only",
+  "ordering": "clients, chunk, filename, repetition; workers upload then optional download",
+  "storage_policy": "Unique remote names retained; no automatic server deletion"
+}
