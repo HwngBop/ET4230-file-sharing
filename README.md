@@ -3,20 +3,20 @@
 **Học phần:** ET4230 — Mạng máy tính  
 **Đề 13:** Chia sẻ tệp Client–Server: tin cậy và tính toàn vẹn  
 **Ngôn ngữ:** Python 3.11.x  
-**Trạng thái:** Sprint 1 — MVP (Server tuần tự, chưa hỗ trợ client đồng thời)
+**Trạng thái:** Sprint 3 — benchmark runner trên nhánh `ha-nguyet-s3-benchmark`; chờ kiểm chứng Windows/LAN và review PR #13.
 
 ## 1. Mục tiêu và phạm vi
 
 Hệ thống truyền tệp qua TCP socket, có các lệnh `UPLOAD`, `DOWNLOAD`, `LIST`, `QUIT` và đọc/ghi dữ liệu nhị phân theo từng chunk. Phiên bản chỉnh sửa bổ sung SHA-256 end-to-end và kiểm tra file tạm trước khi commit.
 
-| Chức năng | Sprint 1 |
+| Chức năng | Trạng thái |
 | --- | --- |
-| Upload / download / list | Đã có trong source, cần demo hai máy |
+| Upload / download / list | Đã có, kèm kiểm tra SHA-256 |
 | TCP application framing | JSON UTF-8 + `\n`; payload theo `file_size` |
 | Chunked file transfer | 64 KiB mặc định |
-| SHA-256 upload/download | Đã bổ sung trong bản sửa, cần nhóm kiểm tra khi tích hợp |
-| Multi-client đồng thời | Sprint 2 |
-| Resume / GUI / TLS | Ngoài phạm vi Sprint 1 |
+| SHA-256 upload/download | Đã tích hợp và có regression tests |
+| Multi-client đồng thời | Đã tích hợp Server concurrent và runner Sprint 2 |
+| Benchmark tham số hóa | Runner Sprint 3; chưa có nghiệm thu Windows/LAN |
 
 **Lưu ý:** SHA-256 kiểm tra toàn vẹn dữ liệu, **không phải mã hóa**, không tạo quyền truy cập hay xác thực người gửi. Không truyền dữ liệu nhạy cảm qua mạng chưa tin cậy.
 
@@ -29,6 +29,10 @@ ET4230-file-sharing/
 ├── report/server-guide.md
 ├── report/client-guide.md
 ├── scripts/smoke_test.py
+├── scripts/generate_test_files.py
+├── scripts/run_concurrent.py
+├── scripts/run_benchmark.py
+├── report/sprint3-benchmark-runbook.md
 ├── src/
 │   ├── common/protocol.py
 │   ├── client/client.py
@@ -39,12 +43,13 @@ ET4230-file-sharing/
 │       ├── server.py
 │       └── storage.py
 ├── tests/test_server.py
-├── tests/test_integrity.py       # mới bổ sung trong bản review
+├── tests/test_integrity.py
+├── tests/test_benchmark_runner.py
 ├── requirements.txt
 └── README.md
 ```
 
-`src/server/storage/`, `logs/`, `client_data/uploads/`, `client_data/downloads/` được tạo khi chạy hoặc lúc setup; không commit các tệp runtime hay tệp test lớn. Các thư mục `results/`, `plots/`, `demo/` cần bổ sung khi nhóm xây dựng benchmark và thu thập minh chứng.
+`src/server/storage/`, `logs/`, `client_data/uploads/`, `client_data/downloads/` được tạo khi chạy hoặc lúc setup; không commit các tệp runtime hay tệp test lớn. Kết quả benchmark Sprint 3 lưu theo experiment UUID dưới `results/sprint3/`; chỉ commit log/CSV nhỏ cần cho kiểm chứng. Hướng dẫn phân tích và minh chứng dùng `plots/`, `demo/` khi có dữ liệu thực.
 
 ## 3. Yêu cầu môi trường
 
@@ -104,6 +109,7 @@ Có thể tùy chỉnh:
 --chunk-size 65536
 --client-timeout 30
 --max-file-size 1073741824
+--max-clients 10
 ```
 
 Máy server thường dùng `0.0.0.0` để lắng nghe tất cả IPv4 interface. Địa chỉ **client phải kết nối** là IPv4 LAN thực của server, ví dụ `192.168.1.10`, không phải `0.0.0.0`.
@@ -175,8 +181,6 @@ python scripts/smoke_test.py --host 192.168.1.10 --port 5000 --size 10485760
 
 Kết quả kỳ vọng gồm `UPLOAD OK`, `LIST OK`, `DOWNLOAD OK`, `SHA-256 MATCH`, `QUIT OK`. Ghi lại kết quả màn hình, log server và Wireshark `.pcapng` khi chạy hai máy thật.
 
-<CodeBlock language="markdown" editable>
-
 ## 8. Phương pháp đo hiệu năng
 
 
@@ -189,10 +193,11 @@ $$
 $$
 
 Trong đó:
+
 - file_size_bytes: Kích thước tệp truyền, tính bằng byte.
 - transfer_time_s: Thời gian hoàn tất quá trình truyền, tính bằng giây.
 - Throughput (Mbps): Thông lượng ở tầng ứng dụng, tính bằng megabit/giây.
-Phương pháp đo
+
 Thời gian đo phía Client được tính từ lúc bắt đầu gửi request đến khi nhận completion response và hoàn tất xác minh checksum.
 
 Đối với upload, không tính thời gian tính SHA-256 của file nguồn trước khi bắt đầu truyền.
@@ -202,7 +207,8 @@ Thời gian đo phía Client được tính từ lúc bắt đầu gửi request
 ## 9. Log, kết quả, minh chứng
 
 - Server ghi log JSON Lines tại `logs/server.log` (có `timestamp`, `client_ip`, `command`, `filename`, `file_size`, `status`, `transferred_bytes` khi có).
-- Lưu CSV thực nghiệm từ Member 5 vào `results/raw/`, script tạo biểu đồ vào `scripts/`, ảnh vào `plots/`.
+- CSV baseline Sprint 1 nằm trong `results/raw/`; Sprint 2 và Sprint 3 có thư mục kết quả riêng. Không ghi đè hoặc trộn schema lịch sử.
+- Chỉ dùng raw LAN thực cho phân tích benchmark chính thức; lưu script phân tích trong `scripts/` và biểu đồ trong `plots/`.
 - Lưu minh chứng demo vào `demo/`: ảnh terminal hai máy, Wireshark PCAP, video 3–5 phút khi hoàn thành.
 - Không sửa tay số liệu để làm đẹp biểu đồ; giữ cả raw CSV và phương pháp tính.
 
@@ -212,3 +218,81 @@ Thời gian đo phía Client được tính từ lúc bắt đầu gửi request
 Runner có cấu hình 1/5/10 client, mỗi worker một connection và CSV riêng; tổng hợp sau khi tất cả worker kết thúc. Hướng dẫn chuẩn bị server, chạy Windows/Linux/LAN và tiêu chí concurrency: [report/sprint2-test-plan.md](report/sprint2-test-plan.md).
 
 Server concurrent đã được tích hợp vào `main` qua PR #9; server tuần tự không thể PASS kịch bản nhiều client. Runner không tự thay server. Mẫu đo thật loopback và kết quả kiểm chứng: [report/sprint2-verification.md](report/sprint2-verification.md).
+
+
+## 11. Sprint 3 — parameterized benchmark runner
+
+Hướng dẫn đầy đủ: [report/sprint3-benchmark-runbook.md](report/sprint3-benchmark-runbook.md). Phần dưới áp dụng cho nhánh benchmark; mở PowerShell từ gốc repository. Không dùng thời gian có READY gate của Sprint 2 để so sánh throughput benchmark.
+
+### Chuẩn bị mã nguồn và Python
+
+Với repository đã clone, kiểm tra và lưu các thay đổi cục bộ trước khi đổi nhánh:
+
+```powershell
+git fetch origin
+git switch ha-nguyet-s3-benchmark
+git pull --ff-only
+conda activate et4230
+python --version
+python -m pip install -r requirements.txt
+$env:PYTHONPATH = "src"
+```
+
+Yêu cầu Python 3.11. Nếu chưa có môi trường Conda, tạo một lần bằng `conda create -n et4230 python=3.11 -y` rồi activate. PC Server và laptop Client cần cùng phiên bản mã nguồn đã thống nhất.
+
+### Cấu hình thực nghiệm
+
+Server giữ **65536 byte (64 KiB)**; chỉ thay đổi bộ đệm Client **16384/65536/262144 byte**. Ma trận chính thức gồm **1/5/10 Client**, file **1/10/50 MB thập phân**, **5 repetitions độc lập/config**, cả upload và download. PC Server nối Ethernet, laptop Client dùng Wi-Fi trên cùng LAN. Chunk không phải kích thước segment TCP.
+
+Trên **PC Server**, thay IPv4 ví dụ bằng địa chỉ thật từ `ipconfig`; chọn storage thử nghiệm mới/rỗng:
+
+```powershell
+conda activate et4230
+$env:PYTHONPATH = "src"
+python scripts/collect_environment.py collect --role server --ip 192.168.1.10 --network-type Ethernet --chunk-size 65536 --output results/server-s3.json
+python -m server --host 0.0.0.0 --port 5000 --max-clients 10 --chunk-size 65536 --storage-dir ./benchmark-storage/s3-batch-01 --client-timeout 60
+```
+
+Mở TCP port 5000 trên firewall mạng riêng nếu cần. Chuyển file `results/server-s3.json` từ PC sang laptop; không thu metadata Server bằng cấu hình laptop. Đối chiếu chunk/max_clients trong log `LISTENING` với cấu hình đã khai báo.
+
+Trên **laptop Client**, tạo fixture và kiểm tra kết nối:
+
+```powershell
+python scripts/generate_test_files.py --output-dir client_data/s3-fixtures
+Test-NetConnection 192.168.1.10 -Port 5000
+```
+
+File phải đúng 1.000.000, 10.000.000 và 50.000.000 byte; generator không tự ghi đè fixture cũ. Sau khi hoàn tất kiểm thử, LAN smoke và review theo mục dưới, chạy ma trận chính thức bằng một lệnh:
+
+```powershell
+python scripts/run_benchmark.py --host 192.168.1.10 --port 5000 --num-clients 1 5 10 --chunk-size 16384 65536 262144 --files-dir client_data/s3-fixtures --results-dir results/sprint3 --repeats 5 --server-metadata results/server-s3.json --network-type Wi-Fi --download
+$LASTEXITCODE
+```
+
+Ma trận giữ khoảng **14,64 GB** upload trên Server và thêm khoảng **14,64 GB** download trên laptop, chưa kể fallback copy/log. Kiểm tra dung lượng trước khi chạy. Runner không tự xóa dữ liệu Server.
+
+### Kết quả và cách đọc
+
+Mỗi experiment có thư mục UUID riêng: `experiment.json`, `raw.csv`, `summary.json` và các thư mục scenario/repetition/Client. Mỗi repetition tạo session/socket mới, tên file remote và download folder riêng. Parent tổng hợp CSV sau khi worker hoàn tất; không dùng nhiều writer trên cùng CSV.
+
+Raw CSV ghi cấu hình, run/session/environment UUID, commit, thời gian, Mbps, checksum, status và lỗi. Summary đếm completed transfers, failures/error rate, mean/median/sample std theo cấu hình và makespan. Dòng FAILED hoặc có validation_error không được tính vào mẫu thành công; source_size không được coi là transferred_bytes khi thất bại.
+
+Exit `0` là PASS; `1` có worker/transfer không hợp lệ; `2` là lỗi tham số/metadata/I/O. Giữ nguyên raw và lỗi khi phân tích. Throughput dùng cửa sổ request-to-completion của Client, không gồm start barrier, connect hoặc upload source hashing.
+
+### Kiểm chứng và phần còn chờ
+
+Ngày 05/12/2026, bản benchmark dựa trên main `4410a67` đã **208 tests PASS trên Linux/Python 3.11.17**. [Log và source hashes](results/sprint3/samples/verification-2026-12-05/manifest.json). [Sample loopback](results/sprint3/samples/README.md) không phải benchmark LAN chính thức hoặc bằng chứng Windows.
+
+Để lưu log full test trên Windows:
+
+```powershell
+conda activate et4230
+$env:PYTHONPATH = "src"
+New-Item -ItemType Directory -Force results/sprint3/windows-verification | Out-Null
+python --version
+git rev-parse HEAD
+python -m pytest -q tests 2>&1 | Tee-Object -FilePath results/sprint3/windows-verification/pytest.txt
+$LASTEXITCODE
+```
+
+Trước khi nghiệm thu cần full pytest Windows/Python 3.11 và một smoke upload/download 1 MB qua **hai máy LAN thật**, lưu raw CSV/metadata/checksum/exit code. Lệnh LAN smoke và các bước chuẩn bị nằm trong runbook. Đối chiếu toàn văn comment Jira CN21-19 V1 và phối hợp schema với S3-06. Khi đủ bằng chứng PASS, chuyển [PR #13](https://github.com/HwngBop/ET4230-file-sharing/pull/13) khỏi Draft để Hưng review trước khi merge và thu benchmark chính thức. Hiện chưa đánh dấu Done.
