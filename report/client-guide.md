@@ -48,6 +48,15 @@ Client hiện dấu nhắc `>` và chờ lệnh. Lần chạy đầu tiên clien
 | `client_data/uploads/` | Đặt file cần upload lên server |
 | `client_data/downloads/` | Nơi lưu file tải về từ server |
 
+Các tùy chọn khi khởi động Client:
+
+| Tùy chọn | Mặc định | Ý nghĩa |
+| --- | --- | --- |
+| `--csv <file>` | `results/raw/baseline.csv` | File CSV ghi kết quả |
+| `--download-dir <thư mục>` | `client_data/downloads` | Thư mục lưu file tải về |
+| `--chunk-size <byte>` | `65536` | Chunk ứng dụng (xem mục 14). Chỉ nhận 4096, 16384, 65536, 262144, 1048576 |
+| `--environment <file>` | không có | File môi trường JSON có sẵn; `chunk_size_bytes` trong file phải trùng `--chunk-size` đang chạy |
+
 ## 4. Các lệnh
 
 | Lệnh | Ý nghĩa |
@@ -238,7 +247,8 @@ Khi nhiều client cùng upload, mỗi client nên dùng tên file khác nhau. H
 | `client_id`, `session_id` | `None` | Định danh ghi vào CSV khi được truyền |
 | `csv_fields` | `None` | Danh sách cột CSV (runner dùng bộ cột mở rộng) |
 | `socket_timeout` | `30` | Số giây tối đa chờ Server; quá hạn thì báo `TIMEOUT` |
-| `environment_id`, `chunk_size`, `auto_environment`, `results_dir` | xem mã nguồn | Như Sprint 1 |
+| `chunk_size` | `65536` | Chunk ứng dụng tính bằng byte, ghi vào cột `chunk_size_bytes` (xem mục 14) |
+| `environment_id`, `auto_environment`, `results_dir` | xem mã nguồn | Như Sprint 1 |
 
 Các tham số này được khóa bằng `tests/test_client_runner_compat.py`: nếu runner hoặc Client đổi chữ ký mà làm lệch nhau, test sẽ báo lỗi.
 
@@ -259,6 +269,7 @@ Các file test của Client:
 | `tests/test_client_real_server.py` | `FileServer` và Storage thật, TCP proxy cắt kết nối | `SERVER_BUSY`, `FILE_BUSY` rồi `LIST` và retry, upload/download bị ngắt giữa chừng, reconnect, hồi quy Sprint 1 |
 | `tests/test_client_runner_compat.py` | Runner thật, Server giả | Chữ ký `FileClient` khớp với `scripts/run_concurrent.py`, cổng READY, dòng CSV `FAILED` |
 | `tests/test_client_timeout_label.py` | Server im lặng | Thông báo `TIMEOUT` nêu đúng `socket_timeout` của từng Client |
+| `tests/test_client_chunk_size.py` | `FileServer` và Storage thật | Upload/download với 16/64/256 KiB, kích thước không chia hết chunk, Client và Server khác chunk, dòng `FAILED`, `WorkerClient` và CLI `--chunk-size` |
 
 Nếu `tests/test_server.py::ConfigTests::test_cli_overrides_json_and_resolves_paths` báo lỗi trên máy có tên người dùng Windows chứa dấu cách (đường dẫn dạng `HITCC~1`), đó là lỗi môi trường của test Server, không liên quan Client.
 
@@ -275,7 +286,32 @@ Máy Server chạy Server, máy Client chạy Client (xem mục 7). Mỗi Client
 
 Cách ngắt mạng: bật Airplane mode của Windows hoặc dùng `Disable-NetAdapter` và `Enable-NetAdapter` (cần PowerShell chạy bằng Administrator). Chỉ ngắt ở máy Client, không tắt Server.
 
-## 14. Giới hạn hiện tại
+## 14. Chunk size (kích thước chunk ứng dụng)
+
+Chunk size là số byte tối đa Client xử lý mỗi lần:
+
+- Upload: mỗi lần đọc file và gọi `sendall`.
+- Download: mỗi lần yêu cầu `recv` dữ liệu file.
+
+Giá trị này được ghi vào cột `chunk_size_bytes` của CSV. Nó **không phải** kích thước segment TCP: hệ điều hành tự chia dữ liệu thành segment (thường khoảng 1460 byte trên Ethernet), và một lần `sendall` không tương ứng một gói tin. Chunk của Client và chunk của Server độc lập với nhau. File được truyền theo `file_size` trong header nên Client dùng 16 KiB vẫn làm việc được với Server dùng 64 KiB và ngược lại, dữ liệu vẫn đúng. Cột `chunk_size_bytes` luôn là chunk mà **Client** đã cấu hình, không phải chunk của Server.
+
+Cách đặt chunk size:
+
+| Cách | Ví dụ |
+| --- | --- |
+| Dòng lệnh | `python src/client/client.py --chunk-size 16384` |
+| API | `FileClient(chunk_size=16384)` |
+| Runner | `WorkerClient(gate=..., chunk_size=16384, ...)`, vì `WorkerClient` nhận mọi tham số của `FileClient` |
+
+Ba cỡ dùng cho benchmark là 16384 (16 KiB), 65536 (64 KiB) và 262144 (256 KiB). Giá trị mặc định vẫn là 65536.
+
+Khi chạy benchmark:
+
+- Nên đặt Server cùng chunk với Client (`--chunk-size` của Server hoặc `configs/server.json`) để so sánh công bằng. Nếu cố ý để khác nhau, nhớ rằng chunk của Server không nằm trong CSV mà nằm trong file metadata môi trường (xuất bằng `scripts/collect_environment.py collect --role server ... --chunk-size <byte>`); hãy xuất metadata đúng với lệnh Server đang chạy.
+- Cách đo và công thức Mbps không thay đổi khi đổi chunk (xem mục 5 của `report/measurement-guide.md`). Chunk chỉ quyết định cỡ mỗi lần đọc/gửi/nhận.
+- Kết quả phụ thuộc máy và mạng, nên chạy lặp nhiều lần mỗi cấu hình.
+
+## 15. Giới hạn hiện tại
 
 - Chưa có TLS: dữ liệu truyền qua mạng **không được mã hóa**. Không dùng để truyền dữ liệu nhạy cảm.
 - Chưa có resume, tự động thử lại, progress bar nâng cao, đăng nhập và GUI. Mỗi Client chỉ thực hiện một lượt truyền tại một thời điểm; muốn truyền song song thì chạy nhiều Client.

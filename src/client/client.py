@@ -21,6 +21,7 @@ if str(SRC_DIR) not in sys.path:
 from common.protocol import Connection, PeerDisconnected, ProtocolError  # noqa: E402
 from common.measurement import Measurement, throughput_mbps
 from common.csv_logger import append_result
+from common.transfer import SUPPORTED_CHUNK_SIZES
 from common.environment import collect_host, save_environment
 
 PROJECT_ROOT = SRC_DIR.parent
@@ -29,6 +30,10 @@ UPLOAD_DIR = PROJECT_ROOT / "client_data" / "uploads"
 
 DEFAULT_PORT = 5000
 SOCKET_TIMEOUT = 30
+# Default application chunk (bytes). FileClient(chunk_size=...) and --chunk-size set how many bytes this
+# client reads + sendall()s per call (upload) and requests per recv (download). The value is recorded as
+# chunk_size_bytes in the CSV. It is independent of the server's chunk size and of TCP segmentation:
+# one sendall() is NOT one packet.
 CHUNK_SIZE = 65536
 
 # Error contract. RECOVERABLE: the server keeps the connection open, so the next
@@ -555,6 +560,11 @@ def build_parser():
     parser.add_argument("--environment", type=Path, help="Existing merged environment JSON")
     parser.add_argument("--download-dir", type=Path, default=DOWNLOAD_DIR,
                         help="Folder for downloaded files (use a different one per client instance)")
+    parser.add_argument("--chunk-size", type=int, choices=SUPPORTED_CHUNK_SIZES, default=CHUNK_SIZE,
+                        metavar="BYTES",
+                        help="Application chunk size in bytes per read/send/recv, one of "
+                             + ", ".join(str(size) for size in SUPPORTED_CHUNK_SIZES)
+                             + f" (default {CHUNK_SIZE}); not the TCP segment size")
     return parser
 
 
@@ -567,14 +577,14 @@ def main():
         try:
             document = json.loads(args.environment.read_text(encoding="utf-8"))
             environment_id = document["environment_id"]
-            if document.get("chunk_size_bytes") != CHUNK_SIZE:
+            if document.get("chunk_size_bytes") != args.chunk_size:
                 raise ValueError("Environment chunk_size_bytes differs from client")
         except (OSError, ValueError, KeyError) as exc:
             parser.error(f"Invalid environment: {exc}")
     args.download_dir.mkdir(parents=True, exist_ok=True)
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     client = FileClient(csv_path=args.csv, environment_id=environment_id,
-                        download_dir=args.download_dir)
+                        chunk_size=args.chunk_size, download_dir=args.download_dir)
     print("ET4230 File Sharing Client. Type 'help' for commands.")
     try:
         while True:

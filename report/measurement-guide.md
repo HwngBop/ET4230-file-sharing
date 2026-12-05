@@ -192,6 +192,7 @@ Ví dụ **chỉ minh họa công thức**: 10.000.000 byte / 2 giây → 40 Mbp
 - Mbps: triệu bit/giây. MB/s: triệu byte/giây. 1 MB/s = 8 Mbps.
 - 1 MB = 1.000.000 byte. 1 MiB = 1.048.576 byte.
 - Chunk 64 KiB = 65.536 byte, là khối xử lý chương trình, không phải kích thước mỗi gói TCP.
+- Từ S3-03, chunk của Client cấu hình được (`--chunk-size` hoặc `FileClient(chunk_size=...)`, mặc định 65536) và cột `chunk_size_bytes` luôn ghi giá trị đã cấu hình đó. Các lệnh ví dụ trong tài liệu này dùng 65536. Xem `report/client-guide.md`, mục 14.
 - Throughput là tốc độ ứng dụng theo phạm vi đo, không phải tốc độ vật lý của card mạng.
 - unlimited: chương trình không áp dụng giới hạn băng thông; mạng vẫn có giới hạn thực tế.
 
