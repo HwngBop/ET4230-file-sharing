@@ -1,0 +1,6 @@
+platform: Windows-10-10.0.19045-SP0
+python: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+rss method: windows WorkingSetSize (ctypes)
+peak_threads: threading.active_count() (Client + Server in the same process)
+peak_server_workers: FileServer.active_workers, sampled every 20 ms
+peak_part_files: so file *.part toi da trong .uploads (lay mau moi 20 ms)

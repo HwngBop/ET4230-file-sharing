@@ -1,0 +1,28 @@
+test,chunk_kib,clients,size_bytes,result,duration_s,rss_base_mb,rss_peak_mb,rss_delta_mb,peak_threads,peak_server_workers,peak_part_files,notes
+TC01,16,1,1048577,PASS,0.0,29.3,29.4,0.1,2,0,0,"upload+download, sha/byte-exact"
+TC01,16,1,10486537,PASS,0.38,29.4,29.4,0.1,4,1,0,"upload+download, sha/byte-exact"
+TC01,16,1,52441145,PASS,0.44,29.5,29.5,0.1,4,1,1,"upload+download, sha/byte-exact"
+TC01,64,1,1048577,PASS,0.03,29.5,29.5,0.1,4,1,0,"upload+download, sha/byte-exact"
+TC01,64,1,10486537,PASS,0.19,29.5,29.6,0.1,4,1,0,"upload+download, sha/byte-exact"
+TC01,64,1,52441145,PASS,1.2,29.5,29.7,0.2,4,1,1,"upload+download, sha/byte-exact"
+TC01,256,1,1048577,PASS,0.03,29.6,29.6,0.0,2,0,0,"upload+download, sha/byte-exact"
+TC01,256,1,10486537,PASS,0.11,29.5,29.9,0.4,2,0,0,"upload+download, sha/byte-exact"
+TC01,256,1,52441145,PASS,1.09,30.0,30.4,0.4,4,1,1,"upload+download, sha/byte-exact"
+TC02/TC05,16,1,2097152,PASS,0.02,29.8,29.9,0.1,2,0,0,"moi client 1 file rieng ~2MB, upload+download"
+TC02/TC05,16,5,2097152,PASS,0.05,29.9,30.2,0.4,13,5,0,"moi client 1 file rieng ~2MB, upload+download"
+TC02/TC05,16,10,2097152,PASS,0.42,29.6,30.5,1.0,23,10,10,"moi client 1 file rieng ~2MB, upload+download"
+TC02/TC05,64,1,2097152,PASS,0.02,30.1,30.2,0.0,2,0,0,"moi client 1 file rieng ~2MB, upload+download"
+TC02/TC05,64,5,2097152,PASS,0.11,30.2,30.2,0.0,2,0,0,"moi client 1 file rieng ~2MB, upload+download"
+TC02/TC05,64,10,2097152,PASS,0.06,30.0,30.9,0.9,15,6,0,"moi client 1 file rieng ~2MB, upload+download"
+TC02/TC05,256,1,2097152,PASS,0.02,30.0,30.0,0.0,2,0,0,"moi client 1 file rieng ~2MB, upload+download"
+TC02/TC05,256,5,2097152,PASS,0.16,30.0,30.3,0.3,7,2,0,"moi client 1 file rieng ~2MB, upload+download"
+TC02/TC05,256,10,2097152,PASS,0.12,30.4,31.2,0.8,23,10,0,"moi client 1 file rieng ~2MB, upload+download"
+TC03,16,10,307200,PASS,,,,,,N/A,,"cung filename, retry khi FILE_BUSY: 45 lan busy"
+TC03,64,10,307200,PASS,,,,,,N/A,,"cung filename, retry khi FILE_BUSY: 197 lan busy"
+TC03,256,10,307200,PASS,,,,,,N/A,,"cung filename, retry khi FILE_BUSY: 18 lan busy"
+TC03,16,2,307217,PASS,,,,,,N/A,,FILE_BUSY roi retry OK
+TC03,64,2,307217,PASS,,,,,,N/A,,FILE_BUSY roi retry OK
+TC03,256,2,307217,PASS,,,,,,N/A,,FILE_BUSY roi retry OK
+TC04,16,1,204805,PASS,,,,,,N/A,,"checksum sai + disconnect giua chung: giu file cu, don .part"
+TC04,64,1,204805,PASS,,,,,,N/A,,"checksum sai + disconnect giua chung: giu file cu, don .part"
+TC04,256,1,204805,PASS,,,,,,N/A,,"checksum sai + disconnect giua chung: giu file cu, don .part"

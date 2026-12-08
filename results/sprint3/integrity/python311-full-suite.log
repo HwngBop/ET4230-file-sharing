@@ -1,0 +1,1097 @@
+test_closed_early_raises (test_chunk_transfer.RecvExactTests.test_closed_early_raises) ... ok
+test_partial_recv_on_connection (test_chunk_transfer.RecvExactTests.test_partial_recv_on_connection) ... ok
+test_partial_recv_on_raw_socket (test_chunk_transfer.RecvExactTests.test_partial_recv_on_raw_socket) ... ok
+test_uses_bytes_left_in_connection_buffer_after_header (test_chunk_transfer.RecvExactTests.test_uses_bytes_left_in_connection_buffer_after_header) ... ok
+test_zero_bytes (test_chunk_transfer.RecvExactTests.test_zero_bytes) ... ok
+test_bad_chunk_size (test_chunk_transfer.Sha256Tests.test_bad_chunk_size) ... ok
+test_chunk_size_does_not_change_hash (test_chunk_transfer.Sha256Tests.test_chunk_size_does_not_change_hash) ... ok
+test_known_value (test_chunk_transfer.Sha256Tests.test_known_value) ... ok
+test_same_file_match_modified_mismatch (test_chunk_transfer.Sha256Tests.test_same_file_match_modified_mismatch) ... ok
+test_connection_closed_mid_transfer (test_chunk_transfer.TransferTests.test_connection_closed_mid_transfer) ... ok
+test_corrupted_data_is_mismatch (test_chunk_transfer.TransferTests.test_corrupted_data_is_mismatch) ... ok
+test_file_types_and_all_chunk_sizes (test_chunk_transfer.TransferTests.test_file_types_and_all_chunk_sizes) ... ok
+test_16_kib (test_client_chunk_size.TC01_MatrixRoundtrip.test_16_kib) ... ok
+test_256_kib (test_client_chunk_size.TC01_MatrixRoundtrip.test_256_kib) ... ok
+test_64_kib (test_client_chunk_size.TC01_MatrixRoundtrip.test_64_kib) ... ok
+test_default_chunk_is_still_65536 (test_client_chunk_size.TC01_MatrixRoundtrip.test_default_chunk_is_still_65536) ... ok
+test_edge_sizes_for_each_chunk (test_client_chunk_size.TC02_SizesNotMultipleOfChunk.test_edge_sizes_for_each_chunk) ... ok
+test_download_really_requests_configured_chunks (test_client_chunk_size.TC03_ClientAndServerChunksDiffer.test_download_really_requests_configured_chunks) ... ok
+test_every_combination_is_correct_and_csv_records_the_client_chunk (test_client_chunk_size.TC03_ClientAndServerChunksDiffer.test_every_combination_is_correct_and_csv_records_the_client_chunk) ... ok
+test_upload_really_sends_in_configured_chunks (test_client_chunk_size.TC03_ClientAndServerChunksDiffer.test_upload_really_sends_in_configured_chunks) ... ok
+test_download_cut_midway_keeps_old_file_and_removes_part (test_client_chunk_size.TC04_FailedRowsAndOldFiles.test_download_cut_midway_keeps_old_file_and_removes_part) ... ok
+test_failed_download_row_keeps_chunk_and_has_no_throughput (test_client_chunk_size.TC04_FailedRowsAndOldFiles.test_failed_download_row_keeps_chunk_and_has_no_throughput) ... ok
+test_upload_cut_midway_is_failed_without_throughput (test_client_chunk_size.TC04_FailedRowsAndOldFiles.test_upload_cut_midway_is_failed_without_throughput) ... ok
+test_cli_chunk_size_option (test_client_chunk_size.TC05_RunnerAndCli.test_cli_chunk_size_option) ... ok
+test_cli_passes_chunk_to_client_and_checks_environment_against_it (test_client_chunk_size.TC05_RunnerAndCli.test_cli_passes_chunk_to_client_and_checks_environment_against_it) ... ok
+test_constructor_rejects_invalid_chunk_sizes (test_client_chunk_size.TC05_RunnerAndCli.test_constructor_rejects_invalid_chunk_sizes) ... ok
+test_worker_client_forwards_chunk_size_to_csv (test_client_chunk_size.TC05_RunnerAndCli.test_worker_client_forwards_chunk_size_to_csv) ... ok
+test_connect_upload_list_download_quit_and_file_not_found (test_client_real_server.Sprint1Regression.test_connect_upload_list_download_quit_and_file_not_found) ... ok
+test_server_busy_is_fatal_then_manual_reconnect (test_client_real_server.TC01_ServerBusy.test_server_busy_is_fatal_then_manual_reconnect) ... ok
+test_download_file_busy_creates_no_part_and_keeps_old_download (test_client_real_server.TC02_FileBusy.test_download_file_busy_creates_no_part_and_keeps_old_download) ... ok
+test_upload_file_busy_is_recoverable_then_list_and_retry (test_client_real_server.TC02_FileBusy.test_upload_file_busy_is_recoverable_then_list_and_retry) ... ok
+test_upload_cut_mid_payload_fails_cleanly_and_client_can_reconnect (test_client_real_server.TC03_UploadInterrupted.test_upload_cut_mid_payload_fails_cleanly_and_client_can_reconnect) ... ok
+test_download_cut_mid_payload_removes_part_and_keeps_old_complete_file (test_client_real_server.TC04_DownloadInterrupted.test_download_cut_mid_payload_removes_part_and_keeps_old_complete_file) ... ok
+test_download_dir_command_line_option (test_client_reliability.DownloadTests.test_download_dir_command_line_option) ... ok
+test_download_file_busy_before_ok_is_recoverable (test_client_reliability.DownloadTests.test_download_file_busy_before_ok_is_recoverable) ... ok
+test_download_file_not_found_is_recoverable (test_client_reliability.DownloadTests.test_download_file_not_found_is_recoverable) ... ok
+test_download_missing_checksum_is_failed_not_match (test_client_reliability.DownloadTests.test_download_missing_checksum_is_failed_not_match) ... ok
+test_download_success_publishes_file (test_client_reliability.DownloadTests.test_download_success_publishes_file) ... ok
+test_each_instance_uses_its_own_download_dir (test_client_reliability.DownloadTests.test_each_instance_uses_its_own_download_dir) ... ok
+test_tc04_interrupted_download_removes_part_file_and_keeps_old_file (test_client_reliability.DownloadTests.test_tc04_interrupted_download_removes_part_file_and_keeps_old_file) ... ok
+test_tc05_checksum_mismatch_does_not_overwrite_old_file (test_client_reliability.DownloadTests.test_tc05_checksum_mismatch_does_not_overwrite_old_file) ... ok
+test_download_stalled_is_timeout_cleans_part_and_logs_code (test_client_reliability.ErrorContractTests.test_download_stalled_is_timeout_cleans_part_and_logs_code) ... ok
+test_file_busy_no_bytes_follow_the_upload_header (test_client_reliability.ErrorContractTests.test_file_busy_no_bytes_follow_the_upload_header)
+Strict TC02: after FILE_BUSY nothing but the next command reaches the server. ... ok
+test_reconnect_after_server_busy (test_client_reliability.ErrorContractTests.test_reconnect_after_server_busy) ... ok
+test_server_busy_on_upload_after_accept_sends_no_payload (test_client_reliability.ErrorContractTests.test_server_busy_on_upload_after_accept_sends_no_payload) ... ok
+test_server_busy_sent_right_after_accept_before_any_command (test_client_reliability.ErrorContractTests.test_server_busy_sent_right_after_accept_before_any_command) ... ok
+test_server_closes_silently_is_connection_or_io_error (test_client_reliability.ErrorContractTests.test_server_closes_silently_is_connection_or_io_error) ... ok
+test_silent_server_is_reported_as_timeout (test_client_reliability.ErrorContractTests.test_silent_server_is_reported_as_timeout) ... ok
+test_invalid_command_message (test_client_reliability.ListQuitTests.test_invalid_command_message) ... ok
+test_tc07_list_and_quit_like_sprint1 (test_client_reliability.ListQuitTests.test_tc07_list_and_quit_like_sprint1) ... ok
+test_client_can_be_handed_to_another_thread (test_client_reliability.RecoveryTests.test_client_can_be_handed_to_another_thread) ... ok
+test_client_cannot_be_used_by_two_threads_at_once (test_client_reliability.RecoveryTests.test_client_cannot_be_used_by_two_threads_at_once) ... ok
+test_malformed_error_code_does_not_crash (test_client_reliability.RecoveryTests.test_malformed_error_code_does_not_crash) ... ok
+test_server_closes_without_reply_is_reported (test_client_reliability.RecoveryTests.test_server_closes_without_reply_is_reported) ... ok
+test_server_not_reachable (test_client_reliability.RecoveryTests.test_server_not_reachable) ... ok
+test_tc06_reconnect_after_fatal_error (test_client_reliability.RecoveryTests.test_tc06_reconnect_after_fatal_error) ... ok
+test_unknown_error_code_is_treated_as_fatal (test_client_reliability.RecoveryTests.test_unknown_error_code_is_treated_as_fatal) ... ok
+test_connection_lost_before_confirmation_is_unverified (test_client_reliability.UploadTests.test_connection_lost_before_confirmation_is_unverified) ... ok
+test_connection_lost_mid_upload_is_failed_and_socket_closed (test_client_reliability.UploadTests.test_connection_lost_mid_upload_is_failed_and_socket_closed) ... ok
+test_missing_local_file_does_not_crash (test_client_reliability.UploadTests.test_missing_local_file_does_not_crash) ... ok
+test_server_busy_on_upload_never_sends_payload (test_client_reliability.UploadTests.test_server_busy_on_upload_never_sends_payload) ... ok
+test_tc01_normal_upload (test_client_reliability.UploadTests.test_tc01_normal_upload) ... ok
+test_tc02_file_busy_before_ready_sends_no_payload (test_client_reliability.UploadTests.test_tc02_file_busy_before_ready_sends_no_payload) ... ok
+test_tc03_server_busy_is_reported_and_socket_closed (test_client_reliability.UploadTests.test_tc03_server_busy_is_reported_and_socket_closed) ... ok
+test_unreadable_local_file_keeps_the_session (test_client_reliability.UploadTests.test_unreadable_local_file_keeps_the_session) ... ok
+test_upload_checksum_mismatch_from_server_is_not_a_match (test_client_reliability.UploadTests.test_upload_checksum_mismatch_from_server_is_not_a_match) ... ok
+test_upload_hash_comes_from_sha256_file (test_client_reliability.UploadTests.test_upload_hash_comes_from_sha256_file)
+sha256_file is the single source of the upload hash (other tests patch it). ... ok
+test_upload_success_with_wrong_server_hash_is_failed (test_client_reliability.UploadTests.test_upload_success_with_wrong_server_hash_is_failed) ... ok
+test_file_client_accepts_every_keyword_the_runner_passes (test_client_runner_compat.ConstructorAndMethodContract.test_file_client_accepts_every_keyword_the_runner_passes) ... ok
+test_method_signatures_match_runner_calls (test_client_runner_compat.ConstructorAndMethodContract.test_method_signatures_match_runner_calls) ... ok
+test_runner_still_passes_the_keywords_the_ticket_lists (test_client_runner_compat.ConstructorAndMethodContract.test_runner_still_passes_the_keywords_the_ticket_lists) ... ok
+test_worker_client_adds_only_gate (test_client_runner_compat.ConstructorAndMethodContract.test_worker_client_adds_only_gate) ... ok
+test_file_busy_is_recoverable_and_logged_failed (test_client_runner_compat.RunnerHooksAgainstRealClient.test_file_busy_is_recoverable_and_logged_failed) ... ok
+test_gate_hook_runs_after_ready_before_payload_and_csv_is_complete (test_client_runner_compat.RunnerHooksAgainstRealClient.test_gate_hook_runs_after_ready_before_payload_and_csv_is_complete) ... ok
+test_runner_failed_attempt_helper_logs_failed_without_throughput (test_client_runner_compat.RunnerHooksAgainstRealClient.test_runner_failed_attempt_helper_logs_failed_without_throughput) ... ok
+test_server_busy_is_fatal_and_every_later_attempt_still_logs_a_failed_row (test_client_runner_compat.RunnerHooksAgainstRealClient.test_server_busy_is_fatal_and_every_later_attempt_still_logs_a_failed_row) ... ok
+test_console_message_uses_instance_timeout (test_client_timeout_label.TimeoutLabelTests.test_console_message_uses_instance_timeout) ... ok
+test_csv_error_message_uses_instance_timeout (test_client_timeout_label.TimeoutLabelTests.test_csv_error_message_uses_instance_timeout) ... ok
+test_bad_success_metric_from_client_integration_cannot_pass (test_concurrent_runner.ConcurrentRunnerTests.test_bad_success_metric_from_client_integration_cannot_pass) ... ok
+test_invalid_input_and_no_fixtures (test_concurrent_runner.ConcurrentRunnerTests.test_invalid_input_and_no_fixtures) ... Runner error: files-dir must contain nonempty .bin files
+ok
+test_sequential_server_cannot_pass_concurrency_from_queued_requests (test_concurrent_runner.ConcurrentRunnerTests.test_sequential_server_cannot_pass_concurrency_from_queued_requests) ... ok
+test_tc01_one_client_upload_download (test_concurrent_runner.ConcurrentRunnerTests.test_tc01_one_client_upload_download) ... ok
+test_tc02_five_independent_clients_and_overlap (test_concurrent_runner.ConcurrentRunnerTests.test_tc02_five_independent_clients_and_overlap) ... ok
+test_tc03_ten_clients (test_concurrent_runner.ConcurrentRunnerTests.test_tc03_ten_clients) ... Connected to server.
+Uploading s2_8942cc97-f9f3-42c1-9e31-82a2771d8e1c_client-01_a-test.bin
+Size: 4.0 MiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.006 s, Application throughput: 5858.58 Mbps
+run_id: 6e3ee88d-de89-4171-a713-999fc67bb6ee; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpbpgmknqc\results\8942cc97-f9f3-42c1-9e31-82a2771d8e1c\client-01\transfers.csv
+Downloading s2_8942cc97-f9f3-42c1-9e31-82a2771d8e1c_client-01_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.005 s, Application throughput: 6362.48 Mbps
+run_id: 115fff89-3e1b-439e-be0b-22579e1cc5dd; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpbpgmknqc\results\8942cc97-f9f3-42c1-9e31-82a2771d8e1c\client-01\transfers.csv
+Uploading s2_8942cc97-f9f3-42c1-9e31-82a2771d8e1c_client-01_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 306.37 Mbps
+run_id: 86644a7c-fb80-4050-b124-7ccff274cc16; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpbpgmknqc\results\8942cc97-f9f3-42c1-9e31-82a2771d8e1c\client-01\transfers.csv
+Downloading s2_8942cc97-f9f3-42c1-9e31-82a2771d8e1c_client-01_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 419.76 Mbps
+run_id: c25e3712-6e91-42d1-bca3-89c26b6f1ae2; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpbpgmknqc\results\8942cc97-f9f3-42c1-9e31-82a2771d8e1c\client-01\transfers.csv
+Disconnected from server.
+Scenario FAIL; results: C:\Users\Administrator\AppData\Local\Temp\tmpbpgmknqc\results\8942cc97-f9f3-42c1-9e31-82a2771d8e1c
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Uploading s2_c8420bc6-9206-45c3-b477-8d6c28515e5e_client-02_a-test.bin
+Size: 4.0 MiB
+Uploading s2_c8420bc6-9206-45c3-b477-8d6c28515e5e_client-03_a-test.bin
+Size: 4.0 MiB
+Uploading s2_c8420bc6-9206-45c3-b477-8d6c28515e5e_client-05_a-test.bin
+Size: 4.0 MiB
+Uploading s2_c8420bc6-9206-45c3-b477-8d6c28515e5e_client-01_a-test.bin
+Size: 4.0 MiB
+Uploading s2_c8420bc6-9206-45c3-b477-8d6c28515e5e_client-04_a-test.bin
+Size: 4.0 MiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.323 s, Application throughput: 103.93 Mbps
+run_id: 0dbc3cc1-87d2-4d60-bc9e-e3199a37dbdb; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpoduba7e7\results\c8420bc6-9206-45c3-b477-8d6c28515e5e\client-01\transfers.csv
+Uploading s2_c8420bc6-9206-45c3-b477-8d6c28515e5e_client-01_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 291.46 Mbps
+run_id: a84dad2c-c6fc-48b1-8665-26fc145d2722; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpoduba7e7\results\c8420bc6-9206-45c3-b477-8d6c28515e5e\client-01\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.334 s, Application throughput: 100.60 Mbps
+run_id: 617ef68c-2cbc-45fd-8329-4c43c142c740; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpoduba7e7\results\c8420bc6-9206-45c3-b477-8d6c28515e5e\client-02\transfers.csv
+Uploading s2_c8420bc6-9206-45c3-b477-8d6c28515e5e_client-02_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 323.88 Mbps
+run_id: d3e781c7-10c9-47b2-8bf9-e8c5fa320e5b; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpoduba7e7\results\c8420bc6-9206-45c3-b477-8d6c28515e5e\client-02\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.343 s, Application throughput: 97.74 Mbps
+run_id: 2a03f80f-52ac-41bd-970a-55eba19a638b; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpoduba7e7\results\c8420bc6-9206-45c3-b477-8d6c28515e5e\client-03\transfers.csv
+Uploading s2_c8420bc6-9206-45c3-b477-8d6c28515e5e_client-03_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 208.91 Mbps
+run_id: 7e2bf604-fe3d-468c-b94f-d477f6d3ca67; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpoduba7e7\results\c8420bc6-9206-45c3-b477-8d6c28515e5e\client-03\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.355 s, Application throughput: 94.59 Mbps
+run_id: c5454200-8abb-48cd-8c1b-a513ef672178; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpoduba7e7\results\c8420bc6-9206-45c3-b477-8d6c28515e5e\client-04\transfers.csv
+Uploading s2_c8420bc6-9206-45c3-b477-8d6c28515e5e_client-04_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 451.92 Mbps
+run_id: fa36ad9d-e1c7-4712-a63d-4e28eea1cd9b; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpoduba7e7\results\c8420bc6-9206-45c3-b477-8d6c28515e5e\client-04\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.364 s, Application throughput: 92.20 Mbps
+run_id: d1516757-6239-40a4-b0fa-7cbe54b8f36f; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpoduba7e7\results\c8420bc6-9206-45c3-b477-8d6c28515e5e\client-05\transfers.csv
+Uploading s2_c8420bc6-9206-45c3-b477-8d6c28515e5e_client-05_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 316.65 Mbps
+run_id: ebde162f-05bf-4f51-8d44-644f26c38e72; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpoduba7e7\results\c8420bc6-9206-45c3-b477-8d6c28515e5e\client-05\transfers.csv
+Disconnected from server.
+Scenario FAIL; results: C:\Users\Administrator\AppData\Local\Temp\tmpoduba7e7\results\c8420bc6-9206-45c3-b477-8d6c28515e5e
+Connected to server.
+Uploading s2_8c208ade-6102-4591-adf3-6e177323c424_client-01_a-test.bin
+Size: 4.0 MiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.006 s, Application throughput: 5780.46 Mbps
+run_id: 34c16e19-a86b-4b67-8f04-0f7d54b6febd; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpegfs_n1i\results\8c208ade-6102-4591-adf3-6e177323c424\client-01\transfers.csv
+Downloading s2_8c208ade-6102-4591-adf3-6e177323c424_client-01_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.007 s, Application throughput: 4994.93 Mbps
+run_id: 474f2b4c-f431-42b8-9d90-a823b8b77b97; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpegfs_n1i\results\8c208ade-6102-4591-adf3-6e177323c424\client-01\transfers.csv
+Uploading s2_8c208ade-6102-4591-adf3-6e177323c424_client-01_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 319.94 Mbps
+run_id: 9632e503-04b6-4ac4-8579-def3554826ed; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpegfs_n1i\results\8c208ade-6102-4591-adf3-6e177323c424\client-01\transfers.csv
+Downloading s2_8c208ade-6102-4591-adf3-6e177323c424_client-01_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 458.82 Mbps
+run_id: be851fec-5505-44df-9ac6-2d05eb03428b; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpegfs_n1i\results\8c208ade-6102-4591-adf3-6e177323c424\client-01\transfers.csv
+Disconnected from server.
+Scenario PASS; results: C:\Users\Administrator\AppData\Local\Temp\tmpegfs_n1i\results\8c208ade-6102-4591-adf3-6e177323c424
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Uploading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-01_a-test.bin
+Size: 4.0 MiB
+Uploading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-04_a-test.bin
+Size: 4.0 MiB
+Uploading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-02_a-test.bin
+Size: 4.0 MiB
+Uploading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-03_a-test.bin
+Size: 4.0 MiB
+Uploading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-05_a-test.bin
+Size: 4.0 MiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.018 s, Application throughput: 1867.86 Mbps
+run_id: 1081c664-bf67-4000-a072-2d5cf4785e21; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-04\transfers.csv
+Downloading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-04_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.020 s, Application throughput: 1712.21 Mbps
+run_id: 279bb12e-b4b7-4911-8f4e-e018f0dfe5d5; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-01\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.019 s, Application throughput: 1731.65 Mbps
+run_id: da460641-0273-4747-9f7e-916d4bb87699; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-03\transfers.csv
+Downloading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-01_a-test.bin
+Downloading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-03_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.021 s, Application throughput: 1583.56 Mbps
+run_id: 7eb4eed9-d7f7-401d-a82d-e44241b3c36f; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-02\transfers.csv
+Downloading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-02_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.026 s, Application throughput: 1275.05 Mbps
+run_id: 5fce3c86-b662-440c-b1ea-14c19715e76b; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-05\transfers.csv
+Downloading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-05_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.018 s, Application throughput: 1890.47 Mbps
+run_id: 41ecdbe0-ffad-4e3d-8f7b-4ff47e9763e1; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-04\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.018 s, Application throughput: 1890.47 Mbps
+run_id: 56f2a5d8-a02a-481c-9743-b46b5ec62484; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-03\transfers.csv
+Uploading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-04_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.019 s, Application throughput: 1754.57 Mbps
+run_id: ab9b49ad-91ec-4f03-86bf-83be826cdda4; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-01\transfers.csv
+Uploading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-03_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.019 s, Application throughput: 1790.35 Mbps
+run_id: 28c2ba02-1f2b-4454-8eab-c9e3e10df83a; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-02\transfers.csv
+Uploading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-01_second.bin
+Size: 44.0 KiB
+Uploading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-02_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.004 s, Application throughput: 80.21 Mbps
+run_id: 17db39ec-db62-4ba7-82d2-047c31ecdc98; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-04\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.003 s, Application throughput: 104.65 Mbps
+run_id: 87ee8abb-f632-4fbf-9a5e-32315e7a63e1; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-03\transfers.csv
+Downloading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-04_second.bin
+Downloading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-03_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 172.31 Mbps
+run_id: 042797fd-e750-4783-b3e2-b6587eee2a41; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-04\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.022 s, Application throughput: 1497.32 Mbps
+run_id: 35a08b81-a8f1-4b7b-b599-2c2d2eda82bd; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-05\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.004 s, Application throughput: 91.70 Mbps
+run_id: f11b8d0d-2334-4cf2-a152-0b9dbc6c690b; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-03\transfers.csv
+Disconnected from server.
+Uploading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-05_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.022 s, Application throughput: 16.06 Mbps
+run_id: a7a08e51-e773-4242-b880-45cb5577517d; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-01\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.022 s, Application throughput: 16.02 Mbps
+run_id: 056c412d-c6b0-4832-be56-afb046f0ce6f; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-02\transfers.csv
+Downloading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-01_second.bin
+Downloading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-02_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.015 s, Application throughput: 24.04 Mbps
+run_id: 5374cfbb-017c-4ebf-9e6a-b6e3dbc3c1bb; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-05\transfers.csv
+Downloading s2_3c34832f-329a-4469-b9ca-1738bd983df2_client-05_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 212.94 Mbps
+run_id: 4dd8a09f-3784-4e11-8f86-6de7093643e6; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-01\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 237.62 Mbps
+run_id: 676f9290-bb73-40ba-a446-f5597a6078b1; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-02\transfers.csv
+Disconnected from server.
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 181.92 Mbps
+run_id: 8ce8ed6e-791f-4d52-8951-48b483b231d3; CSV: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2\client-05\transfers.csv
+Disconnected from server.
+Scenario PASS; results: C:\Users\Administrator\AppData\Local\Temp\tmprpoe3rga\results\3c34832f-329a-4469-b9ca-1738bd983df2
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-06_a-test.bin
+Size: 4.0 MiB
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-04_a-test.bin
+Size: 4.0 MiB
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-10_a-test.bin
+Size: 4.0 MiB
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-05_a-test.bin
+Size: 4.0 MiB
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-01_a-test.bin
+Size: 4.0 MiB
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-08_a-test.bin
+Size: 4.0 MiB
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-07_a-test.bin
+Size: 4.0 MiB
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-03_a-test.bin
+Size: 4.0 MiB
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-09_a-test.bin
+Size: 4.0 MiB
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-02_a-test.bin
+Size: 4.0 MiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.036 s, Application throughput: 938.98 Mbps
+run_id: 042e8969-f05b-462e-a9b0-4a382b8e7e47; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-02\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-02_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.055 s, Application throughput: 615.43 Mbps
+run_id: f614d39f-0fbb-4492-ac2c-4e2fe03cf156; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-09\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-09_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.026 s, Application throughput: 1288.88 Mbps
+run_id: 7c2c8596-aad9-4c57-b09e-4021d8f06f48; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-02\transfers.csv
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-02_second.bin
+Size: 44.0 KiB
+ok
+test_tc04_failed_worker_does_not_stop_others_and_tc07_exit_failure (test_concurrent_runner.ConcurrentRunnerTests.test_tc04_failed_worker_does_not_stop_others_and_tc07_exit_failure) ... Transfer completed; SHA-256 MATCH.
+Time: 0.009 s, Application throughput: 3560.34 Mbps
+run_id: 4ff80a90-92ef-45c8-81c3-414abfbef5f0; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-09\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.081 s, Application throughput: 413.02 Mbps
+run_id: 9bdac51a-a42a-49af-b4be-69ea12846888; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-04\transfers.csv
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-09_second.bin
+Size: 44.0 KiB
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-04_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.074 s, Application throughput: 453.27 Mbps
+run_id: b4c69af0-b849-4f65-abec-207defb89b47; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-01\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-01_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.082 s, Application throughput: 411.24 Mbps
+run_id: c8f43c41-6097-4717-b01b-b819712a2ebb; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-10\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.069 s, Application throughput: 486.71 Mbps
+run_id: 9a603089-59e7-4e18-9349-765f1e42fe61; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-08\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.069 s, Application throughput: 488.93 Mbps
+run_id: 621380b3-b274-41ee-85e5-7a7e9ba0290f; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-07\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-10_a-test.bin
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-08_a-test.bin
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-07_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.004 s, Application throughput: 98.45 Mbps
+run_id: 000ae6db-5f13-44ab-9dbe-0cff12b5af44; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-02\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-02_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.004 s, Application throughput: 102.73 Mbps
+run_id: e0a71a5b-0c70-4397-a956-48d65a04291a; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-09\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-09_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.003 s, Application throughput: 136.06 Mbps
+run_id: 3383adfc-156e-464b-8b75-fb963eb6ab7f; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-02\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.003 s, Application throughput: 114.45 Mbps
+run_id: 135e2e2b-1971-417e-af2c-a9dee971b569; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-09\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.103 s, Application throughput: 324.66 Mbps
+run_id: cebb77c0-f1d1-4ba2-b73e-ba46b86ff19d; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-06\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-06_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.024 s, Application throughput: 1413.01 Mbps
+run_id: 1067fce8-ca14-4da6-99dc-06d1d2ca3ff5; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-08\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.024 s, Application throughput: 1381.99 Mbps
+run_id: c33b1767-8991-4889-a526-b879693c2641; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-01\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.024 s, Application throughput: 1390.96 Mbps
+run_id: 90b90662-5583-4d9d-ba95-42ae56be8aa6; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-07\transfers.csv
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-08_second.bin
+Size: 44.0 KiB
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-01_second.bin
+Size: 44.0 KiB
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-07_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.028 s, Application throughput: 1187.55 Mbps
+run_id: 2e414aa7-9fd4-449a-bda9-f87ac26cc6d8; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-10\transfers.csv
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-10_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.031 s, Application throughput: 1088.45 Mbps
+run_id: 12b1fd58-dd12-4578-9863-8ce95dd89364; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-04\transfers.csv
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-04_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.017 s, Application throughput: 1929.57 Mbps
+run_id: 0f7d4306-7fed-40e9-b85c-855dc8691db2; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-06\transfers.csv
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-06_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.125 s, Application throughput: 267.49 Mbps
+run_id: efe1b59b-75cf-45f5-b9fe-654a09c6c872; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-05\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-05_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.018 s, Application throughput: 20.32 Mbps
+run_id: 23673d62-9268-498a-8a89-0db69161dca1; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-01\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-01_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 353.62 Mbps
+run_id: 6035bf38-d2b0-425c-a7e0-934c8d5817ab; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-01\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.006 s, Application throughput: 5386.90 Mbps
+run_id: 4c381d3e-1176-4599-b4ef-ea731c797a70; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-05\transfers.csv
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-05_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.028 s, Application throughput: 12.72 Mbps
+run_id: 67beee34-f3b0-427f-8c33-462c0a90817f; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-04\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.131 s, Application throughput: 256.97 Mbps
+run_id: bd494dc3-a0fd-4811-bcef-534eacc1e346; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-03\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-04_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.034 s, Application throughput: 10.72 Mbps
+run_id: 816537e8-097f-4658-9d85-a5e065793b57; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-08\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.025 s, Application throughput: 14.67 Mbps
+run_id: 9b6440ec-5d09-4942-b6aa-4bfc591f7551; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-06\transfers.csv
+ok
+test_tc05_csv_rerun_isolation_and_unchanged_sprint1_schema (test_concurrent_runner.ConcurrentRunnerTests.test_tc05_csv_rerun_isolation_and_unchanged_sprint1_schema) ... Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-03_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.031 s, Application throughput: 11.49 Mbps
+run_id: 85aaa31e-99f0-4df8-9502-d293addfe26a; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-10\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-06_second.bin
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-10_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.034 s, Application throughput: 10.46 Mbps
+run_id: d45606b3-64ee-4cba-806c-ceb7c87ba593; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-07\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-07_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.010 s, Application throughput: 35.35 Mbps
+run_id: 201677c7-b250-48e0-a749-ac19f3b2d7f5; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-05\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-05_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.003 s, Application throughput: 131.58 Mbps
+run_id: 7d420915-b7ad-4685-ae05-f79c2e31388d; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-06\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.003 s, Application throughput: 110.77 Mbps
+run_id: 609693dd-8b33-407c-8f84-02c7dc7dd919; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-08\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.003 s, Application throughput: 130.05 Mbps
+run_id: 20626cbd-f0de-4c5f-8515-bfc15fc5854c; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-10\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.003 s, Application throughput: 140.41 Mbps
+run_id: cd2509f0-63fa-49d1-b1c0-540cff5ef720; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-07\transfers.csv
+Disconnected from server.
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.005 s, Application throughput: 69.70 Mbps
+run_id: 2de7c1e1-2523-43c2-b5a6-258c4c709871; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-04\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.003 s, Application throughput: 131.12 Mbps
+run_id: ff21eb9e-8160-47de-8a3b-1d36e7af9985; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-05\transfers.csv
+Disconnected from server.
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.012 s, Application throughput: 2901.48 Mbps
+run_id: 60ecb2b4-d482-4179-a974-408d9b07857c; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-03\transfers.csv
+Uploading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-03_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 275.78 Mbps
+run_id: b30894bd-7732-405d-b91e-87de676be5e4; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-03\transfers.csv
+Downloading s2_7fa20d09-f985-4d74-8b46-b1a9aec466c8_client-03_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 479.64 Mbps
+run_id: c292a1d9-ff99-4288-b8f2-931e164aaa88; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8\client-03\transfers.csv
+Disconnected from server.
+Scenario PASS; results: C:\Users\Administrator\AppData\Local\Temp\tmpi55xbpz5\results\7fa20d09-f985-4d74-8b46-b1a9aec466c8
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Uploading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-03_a-test.bin
+Size: 4.0 MiB
+Uploading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-02_a-test.bin
+Size: 4.0 MiB
+Uploading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-05_a-test.bin
+Size: 4.0 MiB
+Uploading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-04_a-test.bin
+Size: 4.0 MiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.009 s, Application throughput: 3598.60 Mbps
+run_id: 4525febe-35e2-4fd6-95bc-179505f4fb1c; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-02\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.009 s, Application throughput: 3538.97 Mbps
+run_id: 7ca409cd-188c-4c37-9771-19d259eb8d8c; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-05\transfers.csv
+Downloading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-02_a-test.bin
+Downloading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-05_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.010 s, Application throughput: 3198.71 Mbps
+run_id: ac6be249-68e4-4c91-a727-37f700c123cb; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-04\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.012 s, Application throughput: 2849.54 Mbps
+run_id: a474eb68-cd41-4d01-b5d3-faf95d1eca3f; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-03\transfers.csv
+Downloading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-04_a-test.bin
+Downloading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-03_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.012 s, Application throughput: 2825.85 Mbps
+run_id: 9fe11ae0-5857-4653-a070-8552d6ff18f3; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-02\transfers.csv
+Uploading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-02_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.012 s, Application throughput: 2704.54 Mbps
+run_id: 58cdf457-2747-451e-a434-eeec84555eac; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-03\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.014 s, Application throughput: 2444.04 Mbps
+run_id: ffc93486-6bd2-4e1d-825e-4e954c85ba8a; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-05\transfers.csv
+Uploading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-03_second.bin
+Size: 44.0 KiB
+Uploading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-05_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.003 s, Application throughput: 121.79 Mbps
+run_id: 6d857889-6893-4394-b005-984585f3e3be; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-02\transfers.csv
+Downloading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-02_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.016 s, Application throughput: 2136.86 Mbps
+run_id: 6cd6036a-f4d7-41c5-bccb-bc515c649d14; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-04\transfers.csv
+Uploading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-04_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 163.26 Mbps
+run_id: 54a9f567-8d03-4fab-b979-e787e29d2072; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-03\transfers.csv
+Downloading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-03_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 183.03 Mbps
+0.024123299999700976,1390.955300494374,true,SUCCESS,924191bc-7114-4f75-810run_id: c15849a8-978f-4360-9a4b-d01f85d01bef; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-02\transfers.csv
+Downloading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-05_second.bin
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 216.65 Mbps
+run_id: 27bd436c-b2f0-4aac-8888-f699b481c75a; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-04\transfers.csv
+Downloading s2_5fb444ba-110f-4345-81f2-f19d3572ea3d_client-04_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 164.72 Mbps
+run_id: 598516e4-593d-40a8-a0bd-63b4e2206858; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-03\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.003 s, Application throughput: 142.65 Mbps
+run_id: ae724b1c-e6bf-4898-a144-9aa3861ba18b; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-05\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 163.44 Mbps
+run_id: 70cccd55-426c-440d-af51-ffcabbfd227c; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d\client-04\transfers.csv
+Disconnected from server.
+Scenario FAIL; results: C:\Users\Administrator\AppData\Local\Temp\tmp27wwb756\results\5fb444ba-110f-4345-81f2-f19d3572ea3d
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Uploading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-05_a-test.bin
+Size: 4.0 MiB
+Uploading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-01_a-test.bin
+Size: 4.0 MiB
+Uploading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-03_a-test.bin
+Size: 4.0 MiB
+Uploading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-02_a-test.bin
+Size: 4.0 MiB
+Uploading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-04_a-test.bin
+Size: 4.0 MiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.015 s, Application throughput: 2216.20 Mbps
+run_id: 2a11b7b8-1c1a-426b-bb78-59d26323fc95; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-03\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.015 s, Application throughput: 2269.57 Mbps
+run_id: c2553e52-9fd2-46b6-a289-9d1b4f4d9c97; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-04\transfers.csv
+Downloading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-03_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.015 s, Application throughput: 2188.95 Mbps
+run_id: 9a7b5d2d-b5eb-43a7-b854-7455474a6f95; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-02\transfers.csv
+Downloading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-04_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.016 s, Application throughput: 2086.08 Mbps
+run_id: a95889c4-8640-45f7-bb06-98855ce5a58f; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-05\transfers.csv
+Downloading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-02_a-test.bin
+Downloading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-05_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.016 s, Application throughput: 2056.03 Mbps
+run_id: 39714c35-e1f9-43ba-a0ce-d6d2f8e4b3c3; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-01\transfers.csv
+Downloading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-01_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.015 s, Application throughput: 2204.70 Mbps
+run_id: 5ca546d9-5edd-49fc-a91b-81b66e4e3244; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-04\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.015 s, Application throughput: 2207.75 Mbps
+run_id: b9aa2c3d-38e9-4544-aa4e-c43fab16f6dc; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-05\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.015 s, Application throughput: 2174.93 Mbps
+run_id: ee2c5199-1391-45ca-91f0-9d4e66a71861; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-01\transfers.csv
+Uploading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-04_second.bin
+Size: 44.0 KiB
+Uploading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-05_second.bin
+Size: 44.0 KiB
+Uploading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-01_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.018 s, Application throughput: 1879.97 Mbps
+run_id: b5c75501-5e5e-4aa6-86f7-a53752f85f36; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-02\transfers.csv
+Uploading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-02_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 209.05 Mbps
+run_id: 95a7a70a-929f-4a28-b8c9-ade19758070a; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-04\transfers.csv
+Downloading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-04_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 205.21 Mbps
+run_id: a28c1430-b8e0-44d9-8b63-271bafa72493; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-05\transfers.csv
+Downloading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-05_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 176.97 Mbps
+run_id: 11567b9f-786b-4c28-b153-94a2544630eb; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-01\transfers.csv
+Downloading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-01_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 231.22 Mbps
+run_id: 5fff4de1-dc3d-444c-beee-6e2d7024254f; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-02\transfers.csv
+Downloading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-02_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 236.62 Mbps
+run_id: 4f6a601f-7f5b-44fb-a7e9-703626f87b4c; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-04\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 225.04 Mbps
+run_id: 83d348d3-0aa0-432f-8c5e-98e143460485; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-01\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.003 s, Application throughput: 134.72 Mbps
+run_id: 869242a7-035b-4a91-812f-05f2a55c784d; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-02\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.004 s, Application throughput: 96.90 Mbps
+run_id: 8f58346a-b2ad-4305-907a-ecb1f92ea79c; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-05\transfers.csv
+Disconnected from server.
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.042 s, Application throughput: 800.54 Mbps
+   ],
+      "row_count": 4,
+      "successful_transfers": 4
+    }
+  ]
+}
+cati\ zyðlwyps
+0.024123299999700976,1390.955300494374,true,SUCCESS,924191bc-7114-4f75-810-669043e6
+\ Ípyy`Cwy-f985-4d74-8b46-b1a9aec466c8
+ok
+test_tc06_exported_server_metadata (test_concurrent_runner.ConcurrentRunnerTests.test_tc06_exported_server_metadata) ... ok
+test_tc07_cli_refused_server_returns_nonzero_and_rows (test_concurrent_runner.ConcurrentRunnerTests.test_tc07_cli_refused_server_returns_nonzero_and_rows) ... ok
+test_wrong_file_size_with_consistent_mbps_cannot_pass (test_concurrent_runner.ConcurrentRunnerTests.test_wrong_file_size_with_consistent_mbps_cannot_pass) ... ok
+test_wrong_num_clients_from_client_integration_cannot_pass (test_concurrent_runner.ConcurrentRunnerTests.test_wrong_num_clients_from_client_integration_cannot_pass) ... run_id: 591d0f53-b57a-4d8b-982c-0947b937fcf7; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-03\transfers.csv
+Uploading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-03_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 374.84 Mbps
+run_id: 3dbaaaff-37d2-48ab-9cd4-4b2bd9dd5912; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-03\transfers.csv
+Downloading s2_de3481db-c080-4a41-b9b5-c77d64c834c4_client-03_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 416.61 Mbps
+run_id: 92133948-1553-4165-a931-e91bf0a61806; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4\client-03\transfers.csv
+Disconnected from server.
+Scenario PASS; results: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\de3481db-c080-4a41-b9b5-c77d64c834c4
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Uploading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-03_a-test.bin
+Size: 4.0 MiB
+Uploading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-02_a-test.bin
+Size: 4.0 MiB
+Uploading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-05_a-test.bin
+Size: 4.0 MiB
+Uploading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-04_a-test.bin
+Size: 4.0 MiB
+Uploading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-01_a-test.bin
+Size: 4.0 MiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.012 s, Application throughput: 2767.63 Mbps
+run_id: 7a882cdb-4502-40b0-9209-97fe826a707b; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-02\transfers.csv
+Downloading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-02_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.012 s, Application throughput: 2688.70 Mbps
+run_id: 76cad881-e5e4-42b2-8054-4a74fec8cec0; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-05\transfers.csv
+Downloading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-05_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.013 s, Application throughput: 2524.98 Mbps
+run_id: ae5f12ba-be16-429c-bd4a-c6c8f0d74417; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-03\transfers.csv
+Downloading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-03_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.013 s, Application throughput: 2555.44 Mbps
+run_id: 2053d1e8-0710-425d-be3b-ccd462ce4117; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-04\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.013 s, Application throughput: 2634.18 Mbps
+run_id: b50d9cb4-c269-41fa-b34f-d4d33eb8b3cc; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-01\transfers.csv
+Downloading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-04_a-test.bin
+Downloading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-01_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.012 s, Application throughput: 2909.05 Mbps
+run_id: 3074c30e-7a8d-4506-b2eb-9f75c58d740b; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-03\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.012 s, Application throughput: 2880.55 Mbps
+run_id: a1fa058c-45ef-45fd-9165-f885826ad5bb; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-04\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.012 s, Application throughput: 2818.44 Mbps
+run_id: 2a5ca7dd-0fb2-43ae-9776-3e6937a40cb4; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-01\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.013 s, Application throughput: 2642.91 Mbps
+run_id: 2db5f828-ff83-4efc-a775-888f0237ffd4; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-05\transfers.csv
+Uploading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-03_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.014 s, Application throughput: 2423.74 Mbps
+run_id: 797135d7-d432-46b2-af6c-ddbed2d0d5d6; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-02\transfers.csv
+Uploading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-05_second.bin
+Size: 44.0 KiB
+Uploading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-01_second.bin
+Size: 44.0 KiB
+Uploading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-04_second.bin
+Size: 44.0 KiB
+Uploading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-02_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 173.36 Mbps
+run_id: f39df105-d360-468b-82f9-3930f12f0835; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-03\transfers.csv
+Downloading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-03_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 486.96 Mbps
+run_id: 72cd3702-5534-4242-a1e9-9cb02e851e58; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-03\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.033 s, Application throughput: 10.83 Mbps
+run_id: e5604f80-63d8-4444-b425-1b24e2e1ebab; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-05\transfers.csv
+Downloading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-05_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.033 s, Application throughput: 11.09 Mbps
+run_id: c761ce8e-0958-4ae1-b8bd-2619bcf28548; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-02\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.033 s, Application throughput: 10.91 Mbps
+run_id: 1d04ac06-4935-4dcd-93dd-2b59c7e0afd6; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-04\transfers.csv
+Downloading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-02_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.033 s, Application throughput: 10.79 Mbps
+run_id: 064f766c-5992-4db1-810e-bc757831f641; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-01\transfers.csv
+Downloading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-04_second.bin
+Downloading s2_2c5928b2-f597-490e-9819-04f56b2d2a97_client-01_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 240.39 Mbps
+run_id: bddb5eb7-d7a0-4ad2-9098-13cc080f525a; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-04\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 206.39 Mbps
+run_id: b5b4a3e8-8471-4be5-ab04-c62fb6312b90; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-02\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 230.78 Mbps
+run_id: be085fa8-1153-4822-b86b-080191658868; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-01\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 181.73 Mbps
+run_id: c63a5d12-b543-41a4-856d-749f27b159b1; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97\client-05\transfers.csv
+Disconnected from server.
+Disconnected from server.
+Disconnected from server.
+Disconnected from server.
+ok
+test_failed_row_requires_reason_and_no_throughput (test_concurrent_runner.WorkerCsvValidationTests.test_failed_row_requires_reason_and_no_throughput) ... ok
+test_invalid_uuid_or_timezone_is_rejected (test_concurrent_runner.WorkerCsvValidationTests.test_invalid_uuid_or_timezone_is_rejected) ... ok
+test_missing_or_duplicate_planned_operation_is_rejected (test_concurrent_runner.WorkerCsvValidationTests.test_missing_or_duplicate_planned_operation_is_rejected) ... ok
+test_valid_row_and_failed_attempt_without_known_size (test_concurrent_runner.WorkerCsvValidationTests.test_valid_row_and_failed_attempt_without_known_size) ... ok
+test_wrong_size_is_rejected_even_when_mbps_formula_matches (test_concurrent_runner.WorkerCsvValidationTests.test_wrong_size_is_rejected_even_when_mbps_formula_matches) ... ok
+test_binary_roundtrip_and_legacy_without_sha (test_integrity.IntegrityIntegrationTests.test_binary_roundtrip_and_legacy_without_sha) ... ok
+test_header_bounds_and_chunk_argument (test_integrity.IntegrityIntegrationTests.test_header_bounds_and_chunk_argument) ... ok
+test_invalid_checksum_before_ready (test_integrity.IntegrityIntegrationTests.test_invalid_checksum_before_ready) ... ok
+test_sha_mismatch_does_not_overwrite_old_file (test_integrity.IntegrityIntegrationTests.test_sha_mismatch_does_not_overwrite_old_file) ... ok
+test_download_mismatch_preserves_old_file (test_measurement.ClientLoggingTests.test_download_mismatch_preserves_old_file) ... ok
+test_invalid_checksum_unknown_and_csv_error_visible (test_measurement.ClientLoggingTests.test_invalid_checksum_unknown_and_csv_error_visible) ... ok
+test_real_upload_download_success_and_list_quit_not_logged (test_measurement.ClientLoggingTests.test_real_upload_download_success_and_list_quit_not_logged) ... ok
+test_timeout_and_missing_file_are_failed (test_measurement.ClientLoggingTests.test_timeout_and_missing_file_are_failed) ... ok
+test_upload_mismatch_logged_once (test_measurement.ClientLoggingTests.test_upload_mismatch_logged_once) ... ok
+test_clock_boundaries_and_unique_ids (test_measurement.MeasurementTests.test_clock_boundaries_and_unique_ids) ... ok
+test_csv_append_and_schema (test_measurement.MeasurementTests.test_csv_append_and_schema) ... ok
+test_formula_and_invalid_duration (test_measurement.MeasurementTests.test_formula_and_invalid_duration) ... ok
+test_generator_sizes_reproducibility_and_no_overwrite (test_measurement.MeasurementTests.test_generator_sizes_reproducibility_and_no_overwrite) ... ok
+test_metadata_keeps_old_snapshots (test_measurement.MeasurementTests.test_metadata_keeps_old_snapshots) ... ok
+test_no_success_without_verified_checksum (test_measurement.MeasurementTests.test_no_success_without_verified_checksum) ... ok
+test_cli_overrides_json_and_resolves_paths (test_server.ConfigTests.test_cli_overrides_json_and_resolves_paths) ... ok
+test_invalid_configuration_is_rejected (test_server.ConfigTests.test_invalid_configuration_is_rejected) ... ok
+test_fragmented_header_and_buffered_payload (test_server.ProtocolTests.test_fragmented_header_and_buffered_payload) ... ok
+test_clean_and_mid_header_disconnect_do_not_crash_server (test_server.ServerTests.test_clean_and_mid_header_disconnect_do_not_crash_server) ... ok
+test_file_io_error_does_not_crash_server (test_server.ServerTests.test_file_io_error_does_not_crash_server) ... ok
+test_invalid_filenames (test_server.ServerTests.test_invalid_filenames) ... ok
+test_invalid_sizes (test_server.ServerTests.test_invalid_sizes) ... ok
+test_list_hides_directories_and_staging (test_server.ServerTests.test_list_hides_directories_and_staging) ... ok
+test_log_contains_required_transfer_fields (test_server.ServerTests.test_log_contains_required_transfer_fields) ... ok
+test_malformed_and_oversized_headers_close_only_the_client (test_server.ServerTests.test_malformed_and_oversized_headers_close_only_the_client) ... ok
+test_missing_file_and_unknown_command_are_recoverable (test_server.ServerTests.test_missing_file_and_unknown_command_are_recoverable) ... ok
+test_multiple_requests_in_one_tcp_write (test_server.ServerTests.test_multiple_requests_in_one_tcp_write) ... ok
+test_partial_upload_preserves_original_and_cleans_temporary_file (test_server.ServerTests.test_partial_upload_preserves_original_and_cleans_temporary_file) ... ok
+test_successful_upload_replaces_existing_file (test_server.ServerTests.test_successful_upload_replaces_existing_file) ... ok
+test_timeout_cleans_partial_upload_and_accepts_next_client (test_server.ServerTests.test_timeout_cleans_partial_upload_and_accepts_next_client) ... ok
+test_upload_download_binary_and_empty_files (test_server.ServerTests.test_upload_download_binary_and_empty_files) ... ok
+test_upload_payload_and_next_request_in_one_tcp_write (test_server.ServerTests.test_upload_payload_and_next_request_in_one_tcp_write) ... ok
+test_tc01_server_starts_and_enforces_configured_chunk_sizes (test_server_chunk_benchmark.ServerChunkBenchmarkTests.test_tc01_server_starts_and_enforces_configured_chunk_sizes)
+TC01: Server start v\u1edbi --chunk-size 16384, 65536, 262144 và data path dùng \u0111úng chunk_size. ... ok
+test_tc02_upload_download_non_aligned_sizes_and_asymmetric_chunks (test_server_chunk_benchmark.ServerChunkBenchmarkTests.test_tc02_upload_download_non_aligned_sizes_and_asymmetric_chunks)
+TC02: UPLOAD/DOWNLOAD các file non-aligned size và chunk l\u1ec7ch gi\u1eefa Client/Server, SHA-256 MATCH. ... ok
+test_tc03_concurrent_5_and_10_clients_across_chunk_sizes (test_server_chunk_benchmark.ServerChunkBenchmarkTests.test_tc03_concurrent_5_and_10_clients_across_chunk_sizes)
+TC03: 5 và 10 clients ch\u1ea1y song song v\u1edbi 16/64/256 KiB, không m\u1ea5t file/lock ho\u1eb7c crash. ... ok
+test_tc04_invalid_chunk_size_rejected_and_default_works (test_server_chunk_benchmark.ServerChunkBenchmarkTests.test_tc04_invalid_chunk_size_rejected_and_default_works)
+TC04: invalid chunk-size b\u1ecb t\u1eeb ch\u1ed1i rõ, default 65536 ho\u1ea1t \u0111\u1ed9ng. ... usage: python.exe -m unittest [-h] [--config CONFIG] [--host HOST]
+                              [--port PORT] [--storage-dir STORAGE_DIR]
+                              [--log-file LOG_FILE] [--chunk-size CHUNK_SIZE]
+                              [--client-timeout CLIENT_TIMEOUT]
+                              [--max-file-size MAX_FILE_SIZE]
+                              [--max-clients MAX_CLIENTS]
+python.exe -m unittest: error: invalid server configuration: chunk_size must be an integer in [1, 1048576]
+usage: python.exe -m unittest [-h] [--config CONFIG] [--host HOST]
+                              [--port PORT] [--storage-dir STORAGE_DIR]
+                              [--log-file LOG_FILE] [--chunk-size CHUNK_SIZE]
+                              [--client-timeout CLIENT_TIMEOUT]
+                              [--max-file-size MAX_FILE_SIZE]
+                              [--max-clients MAX_CLIENTS]
+python.exe -m unittest: error: invalid server configuration: chunk_size must be an integer in [1, 1048576]
+usage: python.exe -m unittest [-h] [--config CONFIG] [--host HOST]
+                              [--port PORT] [--storage-dir STORAGE_DIR]
+                              [--log-file LOG_FILE] [--chunk-size CHUNK_SIZE]
+                              [--client-timeout CLIENT_TIMEOUT]
+                              [--max-file-size MAX_FILE_SIZE]
+                              [--max-clients MAX_CLIENTS]
+python.exe -m unittest: error: invalid server configuration: chunk_size must be an integer in [1, 1048576]
+usage: python.exe -m unittest [-h] [--config CONFIG] [--host HOST]
+                              [--port PORT] [--storage-dir STORAGE_DIR]
+                              [--log-file LOG_FILE] [--chunk-size CHUNK_SIZE]
+                              [--client-timeout CLIENT_TIMEOUT]
+                              [--max-file-size MAX_FILE_SIZE]
+                              [--max-clients MAX_CLIENTS]
+python.exe -m unittest: error: argument --chunk-size: invalid int value: 'abc'
+ok
+test_tc05_file_busy_server_busy_and_timeout_regressions (test_server_chunk_benchmark.ServerChunkBenchmarkTests.test_tc05_file_busy_server_busy_and_timeout_regressions)
+TC05: FILE_BUSY / SERVER_BUSY / timeout regressions PASS trên các chunk size. ... ok
+test_ac05_file_busy_on_concurrent_upload_and_recoverable_session (test_server_concurrent.ConcurrentServerTests.test_ac05_file_busy_on_concurrent_upload_and_recoverable_session)
+AC05: Client A gi\u1eef READY cho upload same.bin, Client B nh\u1eadn FILE_BUSY tr\u01b0\u1edbc READY và session v\u1eabn dùng ti\u1ebfp \u0111\u01b0\u1ee3c. ... ok
+test_ac06_file_busy_on_download_while_upload_active (test_server_concurrent.ConcurrentServerTests.test_ac06_file_busy_on_download_while_upload_active)
+AC06: Client A \u0111ang upload same.bin, Client B download cùng tên nh\u1eadn FILE_BUSY tr\u01b0\u1edbc OK. ... ok
+test_ac08_file_lock_released_after_checksum_mismatch_and_disconnect (test_server_concurrent.ConcurrentServerTests.test_ac08_file_lock_released_after_checksum_mismatch_and_disconnect)
+AC08: Mismatch/partial upload xóa staging, gi\u1eef file \u0111ích c\u0169 và gi\u1ea3i phóng lock \u0111\u1ec3 retry thành công. ... ok
+test_logging_includes_distinct_connection_ids_and_transfer_fields (test_server_concurrent.ConcurrentServerTests.test_logging_includes_distinct_connection_ids_and_transfer_fields) ... ok
+test_max_clients_config_validation_and_cli_override (test_server_concurrent.ConcurrentServerTests.test_max_clients_config_validation_and_cli_override) ... ok
+test_tc01_five_clients_parallel_commands (test_server_concurrent.ConcurrentServerTests.test_tc01_five_clients_parallel_commands)
+TC01: 5 Client k\u1ebft n\u1ed1i và th\u1ef1c hi\u1ec7n các l\u1ec7nh song song. ... ok
+test_tc02_idle_and_timeout_client_does_not_block_other_clients (test_server_concurrent.ConcurrentServerTests.test_tc02_idle_and_timeout_client_does_not_block_other_clients)
+TC02: Client A \u0111ang idle, Client B v\u1eabn th\u1ef1c hi\u1ec7n LIST và UPLOAD thành công. ... ok
+test_tc03_five_clients_upload_distinct_files_sha256_match (test_server_concurrent.ConcurrentServerTests.test_tc03_five_clients_upload_distinct_files_sha256_match)
+TC03: 5 Client upload các file khác tên, t\u1ea5t c\u1ea3 SHA-256 MATCH. ... ok
+test_tc04_abrupt_client_disconnect_does_not_crash_server (test_server_concurrent.ConcurrentServerTests.test_tc04_abrupt_client_disconnect_does_not_crash_server)
+TC04: Client b\u1ea5t ng\u1edd ng\u1eaft k\u1ebft n\u1ed1i, Server không crash. ... ok
+test_tc05_over_capacity_rejected_with_server_busy (test_server_concurrent.ConcurrentServerTests.test_tc05_over_capacity_rejected_with_server_busy)
+TC05: K\u1ebft n\u1ed1i v\u01b0\u1ee3t max_clients nh\u1eadn x\u1eed lý theo SERVER_BUSY. ... ok
+test_tc06_clean_shutdown_with_multiple_active_clients (test_server_concurrent.ConcurrentServerTests.test_tc06_clean_shutdown_with_multiple_active_clients)
+TC06: Server shutdown khi nhi\u1ec1u Client \u0111ang k\u1ebft n\u1ed1i, không còn Worker ho\u1eb7c Socket b\u1ecb treo. ... ok
+test_different_files_do_not_block (test_server_file_busy.FileBusyServerTests.test_different_files_do_not_block) ... ok
+test_download_while_uploading_same_file_gets_file_busy (test_server_file_busy.FileBusyServerTests.test_download_while_uploading_same_file_gets_file_busy) ... ok
+test_lock_released_when_client_disconnects (test_server_file_busy.FileBusyServerTests.test_lock_released_when_client_disconnects) ... ok
+test_second_upload_same_file_gets_file_busy (test_server_file_busy.FileBusyServerTests.test_second_upload_same_file_gets_file_busy) ... ok
+test_tc01_sha256_match_and_byte_exact (test_sprint3_integrity.Sprint3IntegrityTests.test_tc01_sha256_match_and_byte_exact) ... ok
+test_tc02_multi_client_different_filenames (test_sprint3_integrity.Sprint3IntegrityTests.test_tc02_multi_client_different_filenames) ... ok
+test_tc03_contention_many_clients_same_filename (test_sprint3_integrity.Sprint3IntegrityTests.test_tc03_contention_many_clients_same_filename) ... ok
+test_tc03_same_filename_busy_then_retry_ok (test_sprint3_integrity.Sprint3IntegrityTests.test_tc03_same_filename_busy_then_retry_ok) ... ok
+test_tc04_invalid_or_interrupted_upload_keeps_old_file (test_sprint3_integrity.Sprint3IntegrityTests.test_tc04_invalid_or_interrupted_upload_keeps_old_file) ... ok
+test_tc05_measurement_method_is_recorded (test_sprint3_integrity.Sprint3IntegrityTests.test_tc05_measurement_method_is_recorded) ... ok
+test_old_create_and_commit_upload (test_storage_concurrency.TestBackwardCompat.test_old_create_and_commit_upload) ... ok
+test_same_filename_stress_no_corruption (test_storage_concurrency.TestConcurrencyPolicy.test_same_filename_stress_no_corruption) ... ok
+test_tc01_same_filename_second_gets_busy (test_storage_concurrency.TestConcurrencyPolicy.test_tc01_same_filename_second_gets_busy) ... ok
+test_tc02_download_while_upload_same_file (test_storage_concurrency.TestConcurrencyPolicy.test_tc02_download_while_upload_same_file) ... ok
+test_tc02_upload_while_download_same_file (test_storage_concurrency.TestConcurrencyPolicy.test_tc02_upload_while_download_same_file) ... ok
+test_tc03_different_files_do_not_block (test_storage_concurrency.TestConcurrencyPolicy.test_tc03_different_files_do_not_block) ... ok
+test_release_all_on_disconnect_and_stale_token_safe (test_storage_concurrency.TestFailureAndCleanup.test_release_all_on_disconnect_and_stale_token_safe) ... ok
+test_startup_cleans_orphan_part_files (test_storage_concurrency.TestFailureAndCleanup.test_startup_cleans_orphan_part_files) ... ok
+test_tc04_bad_checksum_keeps_old_file (test_storage_concurrency.TestFailureAndCleanup.test_tc04_bad_checksum_keeps_old_file) ... ok
+test_tc05_disconnect_mid_upload_cleans_staging (test_storage_concurrency.TestFailureAndCleanup.test_tc05_disconnect_mid_upload_cleans_staging) ... ok
+test_tc06_lock_released_after_exception_and_reusable (test_storage_concurrency.TestFailureAndCleanup.test_tc06_lock_released_after_exception_and_reusable) ... ok
+test_binary_file (test_storage_concurrency.TestIntegrity.test_binary_file) ... ok
+test_download_missing_releases_lock (test_storage_concurrency.TestIntegrity.test_download_missing_releases_lock) ... ok
+test_download_roundtrip (test_storage_concurrency.TestIntegrity.test_download_roundtrip) ... ok
+test_empty_file (test_storage_concurrency.TestIntegrity.test_empty_file) ... ok
+test_extra_bytes_rejected (test_storage_concurrency.TestIntegrity.test_extra_bytes_rejected) ... ok
+test_invalid_filename_rejected_without_lock (test_storage_concurrency.TestIntegrity.test_invalid_filename_rejected_without_lock) ... ok
+test_large_files_1mb_and_50mb (test_storage_concurrency.TestIntegrity.test_large_files_1mb_and_50mb) ... ok
+test_short_upload_rejected (test_storage_concurrency.TestIntegrity.test_short_upload_rejected) ... ok
+test_busy_is_protocol_error_not_fatal (test_storage_concurrency.TestLockedContext.test_busy_is_protocol_error_not_fatal) ... ok
+test_locked_blocks_same_file_not_others (test_storage_concurrency.TestLockedContext.test_locked_blocks_same_file_not_others) ... ok
+test_locked_invalid_name_creates_no_lock (test_storage_concurrency.TestLockedContext.test_locked_invalid_name_creates_no_lock) ... ok
+test_locked_released_on_exception (test_storage_concurrency.TestLockedContext.test_locked_released_on_exception) ... ok
+test_upload_without_checksum_allowed (test_storage_concurrency.TestLockedContext.test_upload_without_checksum_allowed) ... ok
+test_invalid_checksums_never_match (test_transfer_review.TransferReviewTests.test_invalid_checksums_never_match) ... ok
+test_partial_receive_preserves_old_target (test_transfer_review.TransferReviewTests.test_partial_receive_preserves_old_target) ... ok
+test_receive_success_commits (test_transfer_review.TransferReviewTests.test_receive_success_commits) ... ok
+test_sent_bytes_equal_metadata_exactly (test_transfer_review.TransferReviewTests.test_sent_bytes_equal_metadata_exactly) ... ok
+test_wrong_hash_preserves_old_target (test_transfer_review.TransferReviewTests.test_wrong_hash_preserves_old_target) ... ok
+
+----------------------------------------------------------------------
+Ran 182 tests in 20.005s
+
+OK
+Scenario PASS; results: C:\Users\Administrator\AppData\Local\Temp\tmpokcpyeoi\results\2c5928b2-f597-490e-9819-04f56b2d2a97
+Connected to server.
+Uploading s2_b12f07a3-94a4-4c2d-b0f8-7e4448d1b5fc_client-01_a-test.bin
+Size: 4.0 MiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.005 s, Application throughput: 6320.53 Mbps
+run_id: 09180017-f9ef-489e-aa26-8a4a0ece523b; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpcqs3eo6q\results\b12f07a3-94a4-4c2d-b0f8-7e4448d1b5fc\client-01\transfers.csv
+Downloading s2_b12f07a3-94a4-4c2d-b0f8-7e4448d1b5fc_client-01_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.004 s, Application throughput: 7527.47 Mbps
+run_id: accd69b4-7676-45a7-a215-b522aedc3f25; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpcqs3eo6q\results\b12f07a3-94a4-4c2d-b0f8-7e4448d1b5fc\client-01\transfers.csv
+Uploading s2_b12f07a3-94a4-4c2d-b0f8-7e4448d1b5fc_client-01_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 472.22 Mbps
+run_id: 04239e31-14e8-4751-ac64-0007194faeb7; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpcqs3eo6q\results\b12f07a3-94a4-4c2d-b0f8-7e4448d1b5fc\client-01\transfers.csv
+Downloading s2_b12f07a3-94a4-4c2d-b0f8-7e4448d1b5fc_client-01_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 524.14 Mbps
+run_id: 9643a2db-f455-489b-9251-1a5aa6390cf3; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpcqs3eo6q\results\b12f07a3-94a4-4c2d-b0f8-7e4448d1b5fc\client-01\transfers.csv
+Disconnected from server.
+Scenario PASS; results: C:\Users\Administrator\AppData\Local\Temp\tmpcqs3eo6q\results\b12f07a3-94a4-4c2d-b0f8-7e4448d1b5fc
+Connected to server.
+Uploading s2_68986b6b-27cd-4a04-be09-0b2bb16aefe0_client-01_a-test.bin
+Size: 4.0 MiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.005 s, Application throughput: 6479.32 Mbps
+run_id: 39003958-d0c2-4135-9896-7e165117279c; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpnajoyzyy\results\68986b6b-27cd-4a04-be09-0b2bb16aefe0\client-01\transfers.csv
+Downloading s2_68986b6b-27cd-4a04-be09-0b2bb16aefe0_client-01_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.005 s, Application throughput: 7300.15 Mbps
+run_id: 6fd0ad1c-1b51-4e95-8907-e1bb62d2f0a0; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpnajoyzyy\results\68986b6b-27cd-4a04-be09-0b2bb16aefe0\client-01\transfers.csv
+Uploading s2_68986b6b-27cd-4a04-be09-0b2bb16aefe0_client-01_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 471.36 Mbps
+run_id: b63af4db-9378-437a-bb2b-cc2aa23d1023; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpnajoyzyy\results\68986b6b-27cd-4a04-be09-0b2bb16aefe0\client-01\transfers.csv
+Downloading s2_68986b6b-27cd-4a04-be09-0b2bb16aefe0_client-01_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 592.55 Mbps
+run_id: 33870901-7135-436f-822e-fca6db3e554a; CSV: C:\Users\Administrator\AppData\Local\Temp\tmpnajoyzyy\results\68986b6b-27cd-4a04-be09-0b2bb16aefe0\client-01\transfers.csv
+Disconnected from server.
+Scenario FAIL; results: C:\Users\Administrator\AppData\Local\Temp\tmpnajoyzyy\results\68986b6b-27cd-4a04-be09-0b2bb16aefe0
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Uploading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-03_a-test.bin
+Size: 4.0 MiB
+Uploading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-01_a-test.bin
+Size: 4.0 MiB
+Uploading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-04_a-test.bin
+Size: 4.0 MiB
+Uploading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-02_a-test.bin
+Size: 4.0 MiB
+Uploading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-05_a-test.bin
+Size: 4.0 MiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.023 s, Application throughput: 1435.21 Mbps
+run_id: 8064083b-8391-4b41-addb-014e2014ff84; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-02\transfers.csv
+Downloading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-02_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.025 s, Application throughput: 1366.57 Mbps
+run_id: cd9503d3-6c53-4953-a2a6-fb15ec0fe104; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-03\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.024 s, Application throughput: 1407.22 Mbps
+run_id: 80f7ae4d-a553-4165-b4e2-22fe32e3c47f; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-01\transfers.csv
+Downloading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-03_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.023 s, Application throughput: 1437.11 Mbps
+run_id: 2469d63f-f5af-4f46-81b5-b4b526bfea7c; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-05\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.024 s, Application throughput: 1406.88 Mbps
+run_id: 481d7024-7137-4796-87ef-7dcb0fe40365; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-04\transfers.csv
+Downloading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-05_a-test.bin
+Downloading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-04_a-test.bin
+Downloading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-01_a-test.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.013 s, Application throughput: 2653.36 Mbps
+run_id: 69cf7c02-dcab-484b-a32a-a5520487eb08; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-02\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.012 s, Application throughput: 2868.81 Mbps
+run_id: c3c2ec2d-8b10-4ecb-9408-89d373350891; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-04\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.013 s, Application throughput: 2613.25 Mbps
+run_id: 255bcd90-b180-4f37-812f-2798bdf207f6; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-03\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.012 s, Application throughput: 2797.41 Mbps
+run_id: 1d0c1eb5-536c-4808-8e76-c9c99ef02e01; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-01\transfers.csv
+Uploading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-02_second.bin
+Size: 44.0 KiB
+Uploading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-03_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.014 s, Application throughput: 2467.40 Mbps
+run_id: f086dfad-9529-4c9d-8420-bef640138363; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-05\transfers.csv
+Uploading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-04_second.bin
+Size: 44.0 KiB
+Uploading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-01_second.bin
+Size: 44.0 KiB
+Uploading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-05_second.bin
+Size: 44.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.014 s, Application throughput: 24.96 Mbps
+run_id: 9c976357-0b08-4048-96a5-d1e29a8e3041; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-04\transfers.csv
+Downloading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-04_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 514.56 Mbps
+run_id: e867b791-4dca-4d83-afbf-06d2caeeebb9; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-04\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.030 s, Application throughput: 12.00 Mbps
+run_id: 8ebfbd86-5915-43e0-a1e5-e27dc34da4d5; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-01\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.031 s, Application throughput: 11.78 MbpsTransfer completed; SHA-256 MATCH.
+Time: 0.029 s, Application throughput: 12.37 Mbps
+run_id: 7d480d3a-b8a2-4ff3-bfd3-ba0886fa5aa3; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-05\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.030 s, Application throughput: 11.84 Mbps
+run_id: 1e5bedb5-3566-4f97-a370-36cbe0297040; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-03\transfers.csv
+
+run_id: 07392aec-b54c-4284-8073-0e178d9528d0; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-02\transfers.csv
+Downloading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-05_second.bin
+Downloading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-03_second.bin
+Downloading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-02_second.bin
+Downloading s2_2e28a000-a89e-4efa-93ba-71cf1ba07263_client-01_second.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 248.55 Mbps
+run_id: e1bb886d-4bea-4037-9c11-65481c8809b0; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-05\transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 237.78 Mbps
+run_id: b27de3e2-6e12-45d1-90ba-a0ac0cb9650a; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-03\transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.002 s, Application throughput: 220.57 Mbps
+run_id: 5900548a-eb1f-4a6d-a138-5e7564d78f18; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-02\transfers.csv
+Disconnected from server.
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 259.67 Mbps
+run_id: e87200b6-028e-4520-85ba-30a6d93587a6; CSV: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263\client-01\transfers.csv
+Disconnected from server.
+Scenario FAIL; results: C:\Users\Administrator\AppData\Local\Temp\tmp3wymx5kw\results\2e28a000-a89e-4efa-93ba-71cf1ba07263
+Connected to server.
+Uploading sample.bin
+Size: 75.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 766.85 Mbps
+run_id: f2f75ae0-06bd-4fc1-b6ef-299769a14a2a; CSV: C:\Users\ADMINI~1\AppData\Local\Temp\tmpgqxusa4e\raw.csv
+Downloading sample.bin
+Connected to server.
+Uploading sample.bin
+Size: 75.0 KiB
+Connected to server.
+Uploading sample.bin
+Size: 75.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 736.25 Mbps
+run_id: 263fc5d8-fdd4-41fc-ab13-206e1ad0fa3b; CSV: C:\Users\ADMINI~1\AppData\Local\Temp\tmp0y1x3aa9\raw.csv
+Downloading sample.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.001 s, Application throughput: 925.72 Mbps
+run_id: 7184ff42-de7b-42b4-82c9-0a33b63e9164; CSV: C:\Users\ADMINI~1\AppData\Local\Temp\tmp0y1x3aa9\raw.csv
+Files on server (1):
+  sample.bin
+Disconnected from server.
+Connected to server.
+Uploading sample.bin
+Size: 75.0 KiB
+Connected to server.
+Uploading sample.bin
+Size: 75.0 KiB
