@@ -3,7 +3,7 @@
 **Học phần:** ET4230 — Mạng máy tính  
 **Đề 13:** Chia sẻ tệp Client–Server: tin cậy và tính toàn vẹn  
 **Ngôn ngữ:** Python 3.11.x  
-**Trạng thái:** Sprint 3 — benchmark runner trên nhánh `ha-nguyet-s3-benchmark`; chờ kiểm chứng Windows/LAN và review PR #13.
+**Trạng thái:** Sprint 3 — benchmark runner đã được chuẩn bị để tích hợp vào `main`; Windows/Python 3.11, LAN smoke và benchmark chính thức vẫn phải nghiệm thu.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -222,7 +222,7 @@ Server concurrent đã được tích hợp vào `main` qua PR #9; server tuần
 
 ## 11. Sprint 3 — parameterized benchmark runner
 
-Hướng dẫn đầy đủ: [report/sprint3-benchmark-runbook.md](report/sprint3-benchmark-runbook.md). Phần dưới áp dụng cho nhánh benchmark; mở PowerShell từ gốc repository. Không dùng thời gian có READY gate của Sprint 2 để so sánh throughput benchmark.
+Hướng dẫn đầy đủ: [report/sprint3-benchmark-runbook.md](report/sprint3-benchmark-runbook.md). Sau khi tích hợp, thực hiện các bước dưới đây trên `main`; mở PowerShell từ gốc repository. Không dùng thời gian có READY gate của Sprint 2 để so sánh throughput benchmark.
 
 ### Chuẩn bị mã nguồn và Python
 
@@ -230,7 +230,7 @@ Với repository đã clone, kiểm tra và lưu các thay đổi cục bộ tr�
 
 ```powershell
 git fetch origin
-git switch ha-nguyet-s3-benchmark
+git switch main
 git pull --ff-only
 conda activate et4230
 python --version
@@ -303,6 +303,6 @@ python -m pytest -q tests 2>&1 | Tee-Object -FilePath ../et4230-benchmark-result
 $LASTEXITCODE
 ```
 
-Trước khi nghiệm thu cần full pytest Windows/Python 3.11 và một smoke upload/download 1 MB qua **hai máy LAN thật**, lưu raw CSV/metadata/checksum/exit code. Lệnh LAN smoke và các bước chuẩn bị nằm trong runbook. Đối chiếu toàn văn comment Jira CN21-19 V1 và phối hợp schema với S3-06. Khi đủ bằng chứng PASS, chuyển [PR #13](https://github.com/HwngBop/ET4230-file-sharing/pull/13) khỏi Draft để Hưng review trước khi merge và thu benchmark chính thức. Hiện chưa đánh dấu Done.
+Trước khi nghiệm thu cần full pytest Windows/Python 3.11 và một smoke upload/download 1 MB qua **hai máy LAN thật**, lưu raw CSV/metadata/checksum/exit code. Lệnh LAN smoke và các bước chuẩn bị nằm trong runbook. Đối chiếu toàn văn comment Jira CN21-19 V1 và phối hợp schema với S3-06. Sau khi tích hợp PR #13, Hưng chạy Windows regression và LAN smoke/E2E rồi mới thu benchmark chính thức trên hai máy; không coi kết quả Linux loopback là bằng chứng đã nghiệm thu Sprint 3.
 
-Cập nhật 08/12/2026: kiểm tra SHA và phân tách smoke/benchmark có regression tests; full suite **230 tests PASS trên Linux/Python 3.11.17**. [Log và source hashes](results/sprint3/samples/verification-2026-12-08/manifest.json). Chưa có bằng chứng Windows/LAN mới; PR vẫn Draft.
+Cập nhật 08/12/2026: kiểm tra SHA và phân tách smoke/benchmark có regression tests; full suite **230 tests PASS trên Linux/Python 3.11.17**. [Log và source hashes](results/sprint3/samples/verification-2026-12-08/manifest.json). Chưa có bằng chứng Windows/LAN: phải chạy và lưu kết quả thực tế trước khi đóng S3-07.
