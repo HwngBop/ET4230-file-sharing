@@ -10,7 +10,7 @@ Chunk trong CSV là **bộ đệm Client**. Chunk Server nằm riêng trong meta
 
 ## Chuẩn bị hai máy (PowerShell)
 
-PC Server nối Ethernet, laptop Client nối Wi-Fi cùng LAN. Thay IPv4 ví dụ bằng IPv4 thật từ `ipconfig`; không dùng `0.0.0.0` làm địa chỉ kết nối. Chạy lệnh từ gốc repository đã checkout nhánh benchmark được review. Cả hai máy dùng cùng commit, Python 3.11 và môi trường conda đã cài.
+PC Server nối Ethernet, laptop Client nối Wi-Fi cùng LAN. Thay IPv4 ví dụ bằng IPv4 thật từ `ipconfig`; không dùng `0.0.0.0` làm địa chỉ kết nối. Sau khi merge PR #13, chạy lệnh từ gốc repository tại `main` đã cập nhật. Cả hai máy dùng cùng commit, Python 3.11 và môi trường conda đã cài.
 
 ```powershell
 conda activate et4230
@@ -114,7 +114,7 @@ python -m pytest -q tests
 
 Bộ test dùng production Server/Client với fixture nhỏ trong thư mục tạm: ma trận 1/5/10 × 16/64/256 KiB, 5 session độc lập, worker lỗi, thiếu row, UUID trùng, nan/inf và timing không bao gồm start barrier. Các file test lớn không nằm trong Git.
 
-Trước khi công nhận Done: đọc toàn văn comment Jira CN21-19 V1 để kiểm tra các điều kiện ngoài phần quyết định đã ghi trên GitHub, thống nhất schema với S3-06, chạy full pytest Windows/Python 3.11 và một LAN smoke thật trên hai máy; chỉ chuyển PR Ready for Review nếu các bước này PASS theo yêu cầu reviewer. Hưng review trước khi merge và trước đợt benchmark chính thức 5 repetitions với file 1/10/50 MB. Sample loopback không thay thế các bước này.
+Sau khi merge, để nghiệm thu S3-07: đối chiếu toàn văn CN21-19 V1, thống nhất raw schema với S3-06, chạy full pytest Windows/Python 3.11 và LAN smoke thật trên hai máy, rồi chạy benchmark chính thức tối thiểu 5 repetitions với file 1/10/50 MB. Lưu stdout/exit code, metadata, raw CSV và kết quả SHA-256. Sample loopback không thay thế các bằng chứng này.
 
 Kiểm chứng 28/11/2026: full suite **177 tests PASS trên Linux/Python 3.11.17** (21 test benchmark mới). Smoke production TCP chạy đủ 1/5/10 Client × 16/64/256 KiB × 1/10/50 MB, một repetition và cả upload/download: **288 transfers thành công**, Server chunk cố định 64 KiB. Sample và giới hạn kiểm thử: [results/sprint3/samples](../results/sprint3/samples/README.md). Đây chưa phải phép đo LAN 5 repetitions hoặc kiểm thử Windows.
 
@@ -148,7 +148,7 @@ Quy trình nghiệm thu còn lại theo reviewer:
 1. Trên Windows, checkout nhánh `ha-nguyet-s3-benchmark` mới nhất, activate `et4230`, kiểm tra Python 3.11 và chạy `python -m pytest -q tests`; giữ nguyên stdout/exit code trong log riêng. Test trên Linux không thay thế test này.
 2. Trên PC Ethernet, chạy Server với chunk 65536, metadata đúng IP/cấu hình, storage thử nghiệm rỗng và port 5000. Trên laptop Wi-Fi, chạy một smoke thật với file 1 MB, 1 Client, 1 repetition và upload/download. Dùng thư mục chỉ chứa fixture 1 MB để lệnh không chạy cả 10/50 MB.
 3. Đối chiếu raw CSV, checksum, địa chỉ Client/Server, điều kiện mạng, status và exit code. Smoke này không được gộp thành 5 repetitions chính thức.
-4. Chỉ khi full test Windows và LAN smoke PASS, đưa bằng chứng vào PR #13, chuyển Ready for Review và nhờ Hưng review. Không tự merge hoặc tự coi kết quả Linux/loopback là PASS cho Windows/LAN.
+4. Đây là hướng dẫn nghiệm thu sau tích hợp: Hưng thực hiện full test Windows và LAN smoke, lưu log và kết quả thực tế. Không tự coi kết quả Linux/loopback là PASS cho Windows/LAN; nếu FAIL thì mở PR sửa riêng trước khi chạy benchmark chính thức.
 
 Lệnh smoke trên laptop sau khi chuẩn bị như các mục trên:
 
@@ -162,7 +162,7 @@ $LASTEXITCODE
 
 Địa chỉ ví dụ cần thay bằng IPv4 PC thực. Kiểm tra thư mục smoke không chứa fixture khác. Thu metadata Server trên PC và metadata Client do runner tự thu; không chỉnh metadata Linux/loopback cũ thành Windows/LAN. S3-06 dùng schema raw của runner để chuẩn bị công cụ; biểu đồ cuối phải dùng dữ liệu LAN do S3-07 thu, không dựng dữ liệu giả.
 
-Sau rebase, full suite **208 tests PASS trên Linux/Python 3.11.17**, gồm 32 test benchmark và toàn bộ test mới của Server #14/Client #15. [Log và hash source](../results/sprint3/samples/verification-2026-12-05/manifest.json). Đây không phải kết quả Windows hoặc LAN hai máy; PR tiếp tục Draft cho đến khi có bằng chứng đúng điều kiện reviewer.
+Sau rebase, full suite **208 tests PASS trên Linux/Python 3.11.17**, gồm 32 test benchmark và toàn bộ test mới của Server #14/Client #15. [Log và hash source](../results/sprint3/samples/verification-2026-12-05/manifest.json). Đây không phải kết quả Windows hoặc LAN hai máy; Đây là bằng chứng lịch sử trước tích hợp, không xác nhận kết quả Windows/LAN sau merge.
 
 Để lưu log kiểm thử Windows (chạy từ gốc repo):
 
