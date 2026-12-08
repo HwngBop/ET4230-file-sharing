@@ -5,6 +5,7 @@ import ipaddress
 import json
 import math
 import os
+import re
 from pathlib import Path
 import shutil
 import statistics
@@ -23,7 +24,7 @@ from common.environment import collect_host, read_host, METHOD
 
 CHUNKS = (16384, 65536, 262144)
 RAW_FIELDS = CONCURRENT_FIELDS + ['experiment_id', 'scenario_id', 'repetition_index',
-    'commit', 'source_size_bytes', 'transferred_bytes', 'validation_error']
+    'commit', 'source_size_bytes', 'transferred_bytes', 'validation_error', 'run_mode']
 
 
 def write_json(path, document):
@@ -90,10 +91,51 @@ def summarize(rows, planned_keys=None):
     return output
 
 
+
+def verify_commits(client, server, required):
+    """Compare full revisions declared by independently collected host metadata."""
+    if server is None and not required:
+        return 'UNVERIFIED'
+    revisions = []
+    for role, host in (('Client', client), ('Server', server or {})):
+        value = host.get('commit_sha')
+        if not isinstance(value, str) or re.fullmatch(r'[0-9a-fA-F]{40}', value) is None:
+            raise ValueError(f'{role} metadata must contain a full 40-character commit SHA')
+        revisions.append(value.lower())
+    if revisions[0] != revisions[1]:
+        raise ValueError(f'Client/Server commit SHA mismatch: {revisions[0]} != {revisions[1]}')
+    return 'MATCH'
+
+
+def validate_acceptance_config(*, mode, loopback, network_type, server, client,
+                               num_clients, chunk_sizes, sizes, repeats, download):
+    if mode not in ('smoke', 'benchmark'):
+        raise ValueError('mode must be smoke or benchmark')
+    if mode == 'smoke':
+        return
+    if loopback or network_type != 'Wi-Fi' or not server or server.get('network_type') != 'Ethernet':
+        raise ValueError('Acceptance benchmark requires a LAN Wi-Fi Client and Ethernet Server')
+    if server.get('chunk_size_bytes') != 65536:
+        raise ValueError('Acceptance benchmark requires Server chunk 65536')
+    if set(num_clients) != {1, 5, 10} or set(chunk_sizes) != set(CHUNKS):
+        raise ValueError('Acceptance benchmark requires clients 1/5/10 and chunks 16384/65536/262144')
+    if sorted(sizes.values()) != [1_000_000, 10_000_000, 50_000_000]:
+        raise ValueError('Acceptance benchmark requires exactly the decimal 1/10/50 MB fixtures')
+    if repeats < 5 or not download:
+        raise ValueError('Acceptance benchmark requires at least 5 repetitions and --download')
+    for role, host in (('Client', client), ('Server', server)):
+        if host.get('working_tree_dirty') is not False:
+            raise ValueError(f'Acceptance benchmark requires a verified clean {role} working tree')
+        if not str(host.get('python_version', '')).startswith('3.11.'):
+            raise ValueError(f'Acceptance benchmark requires Python 3.11 on {role}')
+
+
 def run_benchmark(host, port=5000, num_clients=(1, 5, 10), chunk_sizes=CHUNKS,
                   files_dir=ROOT / 'client_data/uploads', results_dir=ROOT / 'results/sprint3',
                   repeats=5, server_metadata=None, network_type='unknown', download=False,
-                  timeout=60.0, client_factory=FileClient):
+                  timeout=60.0, client_factory=FileClient, mode='smoke'):
+    if mode not in ('smoke', 'benchmark'):
+        raise ValueError('mode must be smoke or benchmark')
     address = ipaddress.IPv4Address(host)
     if type(port) is not int or not 1 <= port <= 65535:
         raise ValueError('Invalid port')
@@ -133,16 +175,21 @@ def run_benchmark(host, port=5000, num_clients=(1, 5, 10), chunk_sizes=CHUNKS,
     if not files or any(not p.is_file() or p.stat().st_size < 1 for p in files):
         raise ValueError('files-dir must contain nonempty .bin fixtures')
     sizes = {p.name: p.stat().st_size for p in files}
-    fixture_sha256 = {p.name: sha256_file(p) for p in files}
     client_host = collect_host('client', network_type=network_type)
+    commit_check = verify_commits(client_host, server, required=not address.is_loopback or mode == 'benchmark')
+    validate_acceptance_config(mode=mode, loopback=address.is_loopback, network_type=network_type,
+        server=server, client=client_host, num_clients=num_clients, chunk_sizes=chunk_sizes,
+        sizes=sizes, repeats=repeats, download=download)
+    fixture_sha256 = {p.name: sha256_file(p) for p in files}
     experiment = str(uuid4())
-    root = Path(results_dir) / experiment
+    root = Path(results_dir) / mode / experiment
     root.mkdir(parents=True, exist_ok=False)
     write_json(root / 'experiment.json', dict(experiment_id=experiment, client=client_host,
         server=server, host=host, port=port, repeats=repeats, chunk_sizes=list(chunk_sizes),
         num_clients=list(num_clients), files=sizes, fixture_sha256=fixture_sha256, timing_method=METHOD,
         server_metadata_complete=bool(server_metadata),
-        mode='benchmark: start barrier before requests; no READY gate',
+        run_mode=mode, commit_check=commit_check,
+        timing_method_detail='Start barrier before requests; no READY gate',
         scope='loopback smoke only' if address.is_loopback else 'LAN',
         server_chunk_policy='S3-01: LAN Server fixed at 65536; vary Client buffers only. Other Server chunks are loopback correctness tests.',
         contract_reference='CN21-19 V1; owner decision recorded in PR13 review on 2026-12-05',
@@ -163,6 +210,7 @@ def run_benchmark(host, port=5000, num_clients=(1, 5, 10), chunk_sizes=CHUNKS,
                     barrier = threading.Barrier(count)
                     environment = dict(environment_id=environment_id, experiment_id=experiment,
                         scenario_id=scenario, repetition_index=repetition, session_id=session,
+                        run_mode=mode, commit_check=commit_check,
                         client=dict(client_host, chunk_size_bytes=chunk), server=server, host=host, port=port,
                         chunk_size_bytes=chunk, num_clients=count, network_type=network_type)
                     def worker(index):
@@ -187,6 +235,8 @@ def run_benchmark(host, port=5000, num_clients=(1, 5, 10), chunk_sizes=CHUNKS,
                                 download_dir=folder / 'downloads')
                             client.connect(host, port)
                             local_ip = client.sock.getsockname()[0]
+                            if mode == 'benchmark' and local_ip == host:
+                                raise ValueError('Acceptance benchmark requires different Client and Server hosts')
                         except Exception as exc:
                             setup_error = str(exc) or type(exc).__name__
                         try:
@@ -228,7 +278,7 @@ def run_benchmark(host, port=5000, num_clients=(1, 5, 10), chunk_sizes=CHUNKS,
                                 if direction == 'upload':
                                     uploaded = success
                                 row.update(experiment_id=experiment, scenario_id=scenario,
-                                    repetition_index=repetition, commit=client_host['commit_sha'],
+                                    repetition_index=repetition, commit=client_host['commit_sha'], run_mode=mode,
                                     source_size_bytes=sizes[source.name],
                                     transferred_bytes=sizes[source.name] if success else None,
                                     validation_error=validation or (error if row.get('status') == 'SUCCESS' else '') or '')
@@ -266,7 +316,7 @@ def run_benchmark(host, port=5000, num_clients=(1, 5, 10), chunk_sizes=CHUNKS,
                         environment['client']['ip'] = environment['client_socket_ips'][0]
                     write_json(directory / 'environment.json', environment)
                     record = dict(scenario_id=scenario, repetition_index=repetition,
-                        session_id=session, environment_id=environment_id, makespan_s=wall,
+                        session_id=session, environment_id=environment_id, makespan_s=wall, run_mode=mode,
                         status='PASS' if all(r['status'] == 'PASS' for _, r in outcomes) and not any(r['validation_error'] for r in rows) else 'FAIL',
                         workers=[r for _, r in outcomes])
                     write_json(directory / 'repetition.json', record)
@@ -280,6 +330,9 @@ def run_benchmark(host, port=5000, num_clients=(1, 5, 10), chunk_sizes=CHUNKS,
         total_wall_clock_s=time.perf_counter() - experiment_started,
         makespan_definition='Per repetition: before worker pool setup through worker cleanup; includes connection, hashing and start barrier',
         configurations=summarize(all_rows, planned_keys), repetitions=repetitions)
+    summary.update(run_mode=mode, commit_check=commit_check,
+        acceptance_status=summary['status'] if mode == 'benchmark' else 'NOT_APPLICABLE',
+        result_classification='acceptance_benchmark' if mode == 'benchmark' else 'smoke_only')
     for config in summary['configurations']:
         matching = [r for r in repetitions if r['scenario_id'].startswith(f"c{config['num_clients']}-b{config['chunk_size_bytes']}-")
                     and sizes[r['scenario_id'].split('-', 2)[2]] == config['source_size_bytes']]
@@ -290,6 +343,8 @@ def run_benchmark(host, port=5000, num_clients=(1, 5, 10), chunk_sizes=CHUNKS,
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--mode', '--run-mode', choices=['smoke', 'benchmark'], default='smoke',
+                        help='smoke checks correctness only; benchmark enforces the acceptance matrix')
     parser.add_argument('--host', required=True)
     parser.add_argument('--port', type=int, default=5000)
     parser.add_argument('--num-clients', nargs='+', type=int, default=[1, 5, 10])
@@ -306,7 +361,9 @@ def main(argv=None):
         code, directory = run_benchmark(**vars(args))
     except (ValueError, OSError) as exc:
         parser.exit(2, f'Benchmark failed: {exc}\n')
-    print(f'Results: {directory}; {"PASS" if code == 0 else "FAIL"}')
+    if args.mode == 'smoke':
+        print('SMOKE ONLY: this run does not establish benchmark acceptance.')
+    print(f'Mode: {args.mode}; Results: {directory}; {"PASS" if code == 0 else "FAIL"}')
     return code
 
 

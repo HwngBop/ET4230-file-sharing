@@ -14,10 +14,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(ROOT / 'scripts'))
-from run_benchmark import run_benchmark, validate_row, summarize, main
+from run_benchmark import run_benchmark, validate_row, summarize, main, verify_commits, validate_acceptance_config
 from client.client import FileClient
 from server.server import FileServer
 from server.config import ServerConfig
+from common.environment import collect_host
+from unittest.mock import Mock, patch
 
 
 @pytest.fixture
@@ -181,7 +183,7 @@ def test_production_server_chunks_and_metadata(tmp_path, server_chunk):
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     metadata = tmp_path / 'server.json'
-    metadata.write_text(json.dumps(dict(role='server', ip='127.0.0.1', network_type='loopback', chunk_size_bytes=server_chunk)))
+    metadata.write_text(json.dumps(collect_host('server', '127.0.0.1', 'loopback', server_chunk)))
     try:
         code, root = run_benchmark('127.0.0.1', port=server.address[1], num_clients=[1, 5, 10],
             files_dir=files, results_dir=tmp_path / 'results', repeats=1, download=True,
@@ -255,3 +257,80 @@ def test_s301_rejects_variable_server_chunk_on_lan(setup, tmp_path):
         commit_sha='fixture', ram_bytes=1024, logical_cpu_count=1)))
     with pytest.raises(ValueError, match='fixed Server'):
         run_benchmark(**(setup | dict(host='192.0.2.1', network_type='Wi-Fi', server_metadata=metadata)))
+
+
+@pytest.mark.parametrize('server_sha', ['0' * 40, None, 'unknown', '446a32c', True])
+def test_server_commit_mismatch_or_missing_refused_before_connection(setup, tmp_path, server_sha):
+    metadata = collect_host('server', '127.0.0.1', 'loopback', 65536)
+    metadata['commit_sha'] = server_sha
+    path = tmp_path / 'server-commit.json'
+    path.write_text(json.dumps(metadata))
+    factory = Mock()
+    with pytest.raises(ValueError, match='commit SHA'):
+        run_benchmark(**setup, server_metadata=path, client_factory=factory)
+    factory.assert_not_called()
+    assert not setup['results_dir'].exists()
+
+
+def test_missing_client_commit_refused(setup, tmp_path):
+    metadata = collect_host('server', '127.0.0.1', 'loopback', 65536)
+    path = tmp_path / 'server-commit.json'
+    path.write_text(json.dumps(metadata))
+    client = collect_host('client', '127.0.0.1', 'loopback', 65536)
+    client['commit_sha'] = None
+    with patch('run_benchmark.collect_host', return_value=client):
+        with pytest.raises(ValueError, match='Client metadata'):
+            run_benchmark(**setup, server_metadata=path)
+
+
+def test_full_matching_commits_are_case_insensitive():
+    sha = 'a123456789' * 4
+    assert verify_commits({'commit_sha': sha}, {'commit_sha': sha.upper()}, required=True) == 'MATCH'
+    with pytest.raises(ValueError, match='Server metadata'):
+        verify_commits({'commit_sha': sha}, None, required=True)
+
+
+def test_smoke_pass_is_not_acceptance_pass(setup):
+    code, root = run_benchmark(**setup, num_clients=[1], chunk_sizes=[65536], repeats=1, download=True)
+    assert code == 0 and root.parent.name == 'smoke'
+    summary = json.loads((root / 'summary.json').read_text())
+    experiment = json.loads((root / 'experiment.json').read_text())
+    assert summary['status'] == 'PASS'
+    assert summary['acceptance_status'] == 'NOT_APPLICABLE'
+    assert summary['result_classification'] == 'smoke_only'
+    assert summary['run_mode'] == experiment['run_mode'] == 'smoke'
+    assert all(r['run_mode'] == 'smoke' for r in read_rows(root))
+
+
+@pytest.fixture
+def acceptance_config():
+    return dict(mode='benchmark', loopback=False, network_type='Wi-Fi',
+        server=dict(network_type='Ethernet', chunk_size_bytes=65536, working_tree_dirty=False, python_version='3.11.9'),
+        client=dict(working_tree_dirty=False, python_version='3.11.9'),
+        num_clients=[1, 5, 10], chunk_sizes=[16384, 65536, 262144],
+        sizes={'one.bin': 1_000_000, 'ten.bin': 10_000_000, 'fifty.bin': 50_000_000}, repeats=5, download=True)
+
+
+def test_acceptance_preflight_allows_complete_contract(acceptance_config):
+    validate_acceptance_config(**acceptance_config)
+
+
+@pytest.mark.parametrize('change', [dict(repeats=1), dict(download=False), dict(num_clients=[1]),
+    dict(chunk_sizes=[65536]), dict(loopback=True), dict(network_type='Ethernet'),
+    dict(sizes={'a.bin': 1048576, 'b.bin': 10485760, 'c.bin': 52428800}),
+    dict(client=dict(working_tree_dirty=True, python_version='3.11.9')),
+    dict(client=dict(working_tree_dirty=False, python_version='3.12.0')),
+    dict(server=dict(network_type='Wi-Fi', chunk_size_bytes=65536)),
+    dict(server=dict(network_type='Ethernet', chunk_size_bytes=16384)),
+    dict(server=dict(network_type='Ethernet', chunk_size_bytes=65536, working_tree_dirty=None, python_version='3.11.9'))])
+def test_incomplete_smoke_cannot_be_acceptance(acceptance_config, change):
+    with pytest.raises(ValueError):
+        validate_acceptance_config(**(acceptance_config | change))
+
+
+def test_benchmark_mode_rejected_before_connect_on_smoke_inputs(setup):
+    factory = Mock()
+    with pytest.raises(ValueError):
+        run_benchmark(**setup, mode='benchmark', num_clients=[1], chunk_sizes=[65536], repeats=1, client_factory=factory)
+    factory.assert_not_called()
+    assert not setup['results_dir'].exists()

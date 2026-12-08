@@ -31,31 +31,43 @@ conda activate et4230
 Trên PC Server, chọn **thư mục storage mới, rỗng** dành riêng đợt đo. Thư mục dưới đây chỉ là ví dụ; đổi tên cho đợt khác. Kiểm tra dung lượng trống trước khi chạy.
 
 ```powershell
-python scripts/collect_environment.py collect --role server --ip 192.168.1.10 --network-type Ethernet --chunk-size 65536 --output results/server-s3.json
-python -m server --host 0.0.0.0 --port 5000 --max-clients 10 --chunk-size 65536 --storage-dir ./benchmark-storage/s3-batch-01 --client-timeout 60
+python scripts/collect_environment.py collect --role server --ip 192.168.1.10 --network-type Ethernet --chunk-size 65536 --output ../et4230-benchmark-results/server-s3.json
+python -m server --host 0.0.0.0 --port 5000 --max-clients 10 --chunk-size 65536 --storage-dir ../et4230-benchmark-storage/s3-batch-01 --client-timeout 60
 ```
 
-Cho phép TCP port 5000 qua Windows Firewall trên mạng riêng. Chuyển `results/server-s3.json` từ PC Server sang laptop; không tạo metadata Server bằng cấu hình laptop. Metadata phải có role `server`, IP đúng `--host`, network type và chunk thực tế. Khi dùng Server PR #14, đối chiếu `chunk_size`/`max_clients` trong log `LISTENING` với lệnh khởi động và metadata. Metadata là khai báo của người vận hành; protocol hiện chưa cung cấp endpoint để runner đọc/xác minh trực tiếp cấu hình Server. Không thay IP hoặc chunk trong metadata để làm hợp lệ cấu hình sai.
+Cho phép TCP port 5000 qua Windows Firewall trên mạng riêng. Chuyển `../et4230-benchmark-results/server-s3.json` từ PC Server sang laptop; không tạo metadata Server bằng cấu hình laptop. Metadata phải có role `server`, IP đúng `--host`, network type và chunk thực tế. Khi dùng Server PR #14, đối chiếu `chunk_size`/`max_clients` trong log `LISTENING` với lệnh khởi động và metadata. Metadata là khai báo của người vận hành; protocol hiện chưa cung cấp endpoint để runner đọc/xác minh trực tiếp cấu hình Server. Không thay IP hoặc chunk trong metadata để làm hợp lệ cấu hình sai.
 
 Trên laptop, tạo file đúng **MB thập phân**: 1.000.000, 10.000.000, 50.000.000 byte. Chunk dùng **KiB nhị phân**: 16.384, 65.536, 262.144 byte.
 
 ```powershell
-python scripts/generate_test_files.py --output-dir client_data/s3-fixtures
+python scripts/generate_test_files.py --output-dir ../et4230-benchmark-fixtures
 Test-NetConnection 192.168.1.10 -Port 5000
 ```
 
 Generator không ghi đè nếu đã có file; chọn thư mục mới hoặc kiểm tra các file cũ. Runner lấy mọi `.bin` không rỗng trong `--files-dir`, vì vậy chỉ đặt các fixture cần đo tại đó. Manifest lưu kích thước và SHA-256 thực; không suy ra kích thước từ tên file.
+
+## Chọn chế độ và kiểm tra phiên bản
+
+`--mode smoke` (mặc định) kiểm tra tính đúng đắn, có thể chạy ít client/chunk/file hoặc một repetition; không đủ để nghiệm thu. `--mode benchmark` dùng cho đợt thu theo contract, bắt buộc đủ ma trận 1/5/10 Client × 16/64/256 KiB × đúng ba fixture 1/10/50 MB decimal, ít nhất 5 repeats, upload+download và Wi-Fi Client ↔ Ethernet Server. Benchmark mode không cho loopback.
+
+Cả LAN smoke và benchmark đều yêu cầu SHA đầy đủ 40 ký tự từ Git trên Client và metadata Server, và phải khớp nhau (không dùng SHA rút gọn). Nếu metadata Server được cung cấp cho loopback, SHA cũng phải khớp; loopback không metadata chỉ được chạy smoke và ghi `commit_check=UNVERIFIED`. Khi khác/mất SHA, runner dừng trước khi tạo worker hoặc ghi kết quả đo, exit 2.
+
+Chạy `git rev-parse HEAD` trên cả hai máy, checkout cùng commit rồi thu lại metadata Server bằng collector trên chính PC đang chạy Server. Không sửa tay SHA trong JSON để vượt kiểm tra. Benchmark mode còn yêu cầu `working_tree_dirty=false` và Python 3.11 ở cả hai đầu; SHA giống nhau nhưng source chưa commit vẫn không đủ điều kiện. Đặt fixture, storage, metadata và output runtime ngoài checkout hoặc dùng cấu hình ignore runtime phù hợp để giữ working tree sạch, không xóa dữ liệu cần lưu. Kiểm tra `git status --short` trước khi thu metadata.
+
+Đây là đối chiếu metadata, không phải handshake attestation từ Server: người vận hành vẫn phải bảo đảm JSON được thu từ đúng checkout đang khởi động Server, không dùng metadata cũ sau khi đổi phiên bản. Protocol hiện không có endpoint cung cấp commit của tiến trình từ xa.
+
+Các lệnh dưới đặt fixture, metadata, storage và kết quả ngoài checkout để không tự làm dirty working tree. Kiểm tra `git status --short` trên cả hai máy; giữ/lưu thay đổi mã nguồn và chuyển runtime chưa tracked ra nơi lưu ngoài repo trước khi thu lại metadata. Không xóa hoặc bỏ qua thay đổi source để vượt kiểm tra.
 
 ## Một lệnh chạy ma trận
 
 Sau khi Server sẵn sàng, trên laptop đã activate conda:
 
 ```powershell
-python scripts/run_benchmark.py --host 192.168.1.10 --port 5000 --num-clients 1 5 10 --chunk-size 16384 65536 262144 --files-dir client_data/s3-fixtures --results-dir results/sprint3 --repeats 5 --server-metadata results/server-s3.json --network-type Wi-Fi --download
+python scripts/run_benchmark.py --mode benchmark --host 192.168.1.10 --port 5000 --num-clients 1 5 10 --chunk-size 16384 65536 262144 --files-dir ../et4230-benchmark-fixtures --results-dir ../et4230-benchmark-results --repeats 5 --server-metadata ../et4230-benchmark-results/server-s3.json --network-type Wi-Fi --download
 $LASTEXITCODE
 ```
 
-Mỗi experiment có UUID và thư mục mới. Mỗi repetition tạo Client/socket mới, session/environment UUID mới, filename remote và download folder riêng. Không nối vào hay ghi đè baseline cũ. `--chunk-size-bytes` là alias của `--chunk-size`. Mặc định: cả ba cấu hình client/chunk và 5 repetitions; `--download` thêm download sau upload của từng worker. Khi thử nhanh có thể dùng `--num-clients 1 --chunk-size 65536 --repeats 1`; kết quả này không phải benchmark chính thức.
+Mỗi experiment có UUID và thư mục mới dưới `<results-dir>/<mode>/`; lệnh mẫu dùng `../et4230-benchmark-results` ngoài checkout. Nếu không truyền results-dir, mặc định là `results/sprint3`. Mỗi repetition tạo Client/socket mới, session/environment UUID mới, filename remote và download folder riêng. Không nối vào hay ghi đè baseline cũ. `--chunk-size-bytes` là alias của `--chunk-size`. Mặc định: cả ba cấu hình client/chunk và 5 repetitions; `--download` thêm download sau upload của từng worker. Khi thử nhanh có thể dùng `--num-clients 1 --chunk-size 65536 --repeats 1`; kết quả này không phải benchmark chính thức.
 
 Thứ tự cố định: số Client → chunk → filename (thứ tự chữ) → repetition. Mỗi worker upload rồi download cùng file nếu yêu cầu. Các worker có thể ở hai hướng khác nhau cùng lúc; đây là mixed workload, không phải hai pha upload/download tách biệt. Ghi điều kiện mạng, chương trình nền và thứ tự batch khi so sánh. Nếu cần đổi thứ tự để kiểm tra cache/thermal drift, chạy các cấu hình riêng theo kế hoạch đã ghi; không chọn bỏ lượt chậm.
 
@@ -81,11 +93,13 @@ Mbps là megabit/giây, không phải MB/s. Makespan mỗi repetition tính trư
 - `<scenario>/rep-NNN/raw.csv`, `repetition.json`: raw hợp nhất, trạng thái và makespan.
 - `raw.csv`, `summary.json`: dữ liệu toàn experiment và thống kê per-config/direction/size.
 
-Raw giữ các field Sprint 2 và thêm `experiment_id`, `scenario_id`, `repetition_index`, `commit`, `source_size_bytes`, `transferred_bytes`, `validation_error`. Schema benchmark riêng, không đưa field mới vào logger lịch sử. Parent writer ghi sau khi worker kết thúc; worker không chia sẻ CSV.
+Raw giữ các field Sprint 2 và thêm `run_mode` cùng `experiment_id`, `scenario_id`, `repetition_index`, `commit`, `source_size_bytes`, `transferred_bytes`, `validation_error`. Schema benchmark riêng, không đưa field mới vào logger lịch sử. Parent writer ghi sau khi worker kết thúc; worker không chia sẻ CSV.
 
 `source_size_bytes` là kích thước fixture, không phải bằng chứng số byte truyền được. Với FAILED hoặc kết quả không hợp lệ, `transferred_bytes` rỗng vì không biết chính xác partial bytes; không suy diễn từ source size. Lượt setup lỗi hoặc download bị skip có dòng FAILED giải thích, không có thời gian/throughput giả. Dữ liệu Client sai vẫn được giữ cùng validation_error và không được đưa vào mẫu SUCCESS.
 
 Summary đếm mọi attempted transfer, completed transfers hợp lệ, failures và error_rate (failures/attempted). Dòng sai num_clients/chunk/direction vẫn được tính là failure của cấu hình đã lên kế hoạch; raw giữ giá trị sai để truy vết. Mean/median/std tính throughput của SUCCESS hợp lệ theo từng số Client/chunk/size/direction; std là sample standard deviation (`n-1`), để null khi chưa đủ hai mẫu. Không có CI. Những mẫu này gồm nhiều Client của cùng repetition nên không được coi là quan sát thống kê độc lập để suy diễn CI.
+
+Manifest, environment, repetition và summary đều ghi `run_mode`. Summary ghi `result_classification=smoke_only` và `acceptance_status=NOT_APPLICABLE` cho smoke, kể cả khi `status=PASS`; benchmark dùng `result_classification=acceptance_benchmark`, `acceptance_status=PASS/FAIL`. Nhãn này đánh giá dữ liệu của đợt chạy, không tự đóng ticket hoặc bỏ qua review/test Windows. Raw/sample cũ giữ nguyên, không gán mode mới hoặc thêm cột bằng tay.
 
 Exit `0`: mọi worker/repetition PASS, UUID duy nhất, cấu hình và checksum/metric hợp lệ. Exit `1`: có transfer/worker thất bại hoặc dữ liệu không hợp lệ. Exit `2`: tham số, metadata hoặc I/O lỗi. Không chỉ đọc `status=SUCCESS`; phải kiểm tra `validation_error`, worker/repetition và exit code. Giữ nguyên FAILED khi gửi S3-06, không copy số đo để đủ repeat.
 
@@ -140,9 +154,9 @@ Lệnh smoke trên laptop sau khi chuẩn bị như các mục trên:
 
 ```powershell
 conda activate et4230
-New-Item -ItemType Directory -Force client_data/s3-lan-smoke | Out-Null
-Copy-Item client_data/s3-fixtures/test_1MB.bin client_data/s3-lan-smoke/test_1MB.bin
-python scripts/run_benchmark.py --host 192.168.1.10 --port 5000 --num-clients 1 --chunk-size 65536 --files-dir client_data/s3-lan-smoke --results-dir results/sprint3/lan-smoke --repeats 1 --server-metadata results/server-s3.json --network-type Wi-Fi --download
+New-Item -ItemType Directory -Force ../et4230-lan-smoke-fixtures | Out-Null
+Copy-Item ../et4230-benchmark-fixtures/test_1MB.bin ../et4230-lan-smoke-fixtures/test_1MB.bin
+python scripts/run_benchmark.py --mode smoke --host 192.168.1.10 --port 5000 --num-clients 1 --chunk-size 65536 --files-dir ../et4230-lan-smoke-fixtures --results-dir ../et4230-benchmark-results/lan-smoke --repeats 1 --server-metadata ../et4230-benchmark-results/server-s3.json --network-type Wi-Fi --download
 $LASTEXITCODE
 ```
 
@@ -155,10 +169,16 @@ Sau rebase, full suite **208 tests PASS trên Linux/Python 3.11.17**, gồm 32 t
 ```powershell
 conda activate et4230
 $env:PYTHONPATH = "src"
-New-Item -ItemType Directory -Force results/sprint3/windows-verification | Out-Null
+New-Item -ItemType Directory -Force ../et4230-benchmark-results/windows-verification | Out-Null
 python --version
-python -m pytest -q tests 2>&1 | Tee-Object -FilePath results/sprint3/windows-verification/pytest.txt
+python -m pytest -q tests 2>&1 | Tee-Object -FilePath ../et4230-benchmark-results/windows-verification/pytest.txt
 $LASTEXITCODE
 ```
 
 Giữ log cùng commit đã checkout (`git rev-parse HEAD`) và Python/OS thực tế. Không dùng số 208 trong tài liệu này thay cho output kiểm thử Windows; số lượng test có thể đổi khi code tiếp tục được cập nhật.
+
+## Cập nhật 08/12/2026
+
+Bổ sung kiểm tra SHA Client/Server trước khi tạo worker và hai chế độ smoke/benchmark tường minh. LAN smoke 1 repetition dù PASS vẫn có `acceptance_status=NOT_APPLICABLE`. Chỉ mode benchmark vượt đầy đủ preflight và hoàn thành mọi transfer hợp lệ mới có acceptance_status PASS. Không dùng exit 0 riêng lẻ để gộp smoke vào nghiệm thu. Kết quả đặt trong thư mục riêng theo mode; không sửa benchmark/raw/sample Sprint 1–2 hoặc dữ liệu lịch sử.
+
+Kiểm chứng bản sửa: **230 tests PASS trên Linux/Python 3.11.17**, gồm 54 test benchmark. [Log và source hashes](../results/sprint3/samples/verification-2026-12-08/manifest.json). Đây là regression loopback và preflight policy tests, không phải dữ liệu benchmark nghiệm thu LAN hoặc full test Windows.
