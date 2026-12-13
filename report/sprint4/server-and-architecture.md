@@ -110,7 +110,7 @@ stateDiagram-v2
 
 1. **Khởi tạo & Lắng nghe (`FileServer.start()`, [src/server/server.py#L59-L83](../../src/server/server.py#L59-L83)):**
    - Tạo socket TCP/IPv4 (`AF_INET`, `SOCK_STREAM`). Trên Windows bật `SO_EXCLUSIVEADDRUSE` để tránh tiến trình khác chiếm trùng cổng; trên POSIX bật `SO_REUSEADDR`.
-   - Gọi `listener.bind((host, port))` và `listener.listen(max(16, self.config.max_clients * 2))`. Backlog TCP của kernel được đặt tối thiểu `16` (lớn hơn `max_clients = 10`) để không rơi gói `SYN` khi nhiều Client kết nối đồng thời trước lúc vòng `accept()` xử lý tới.
+   - Gọi `listener.bind((host, port))` và `listener.listen(max(16, self.config.max_clients * 2))`. Tham số `backlog` được đặt tối thiểu `16` (lớn hơn `max_clients = 10`) nhằm yêu cầu tăng sức chứa hàng đợi kết nối chờ của kernel (trong giới hạn cho phép của hệ điều hành) khi nhiều Client kết nối đồng thời trước lúc vòng `accept()` kịp xử lý, chứ không phải cam kết tuyệt đối không rơi gói `SYN` nếu hàng đợi đầy.
    - Đặt `listener.settimeout(0.5)` giúp vòng lặp `serve_forever()` kiểm tra cờ `self.stopping` định kỳ thay vì bị treo vô hạn ở `accept()` khi shutdown.
 2. **Tiếp nhận & Điều phối (`FileServer._accept_client()`, [src/server/server.py#L103-L139](../../src/server/server.py#L103-L139)):**
    - Main thread **không xử lý truyền tệp trực tiếp**. Mỗi kết nối được cấp một mã định danh tăng dần `conn-<seq>` dưới khóa `self._lock`.
@@ -203,7 +203,7 @@ Một nguyên tắc cốt lõi của lập trình socket TCP trong hệ thống 
 | **Kích thước điển hình** | Cấu hình bởi phần mềm: `16384`, `65536`, `262144` byte | Giới hạn bởi MTU mạng (Ethernet chuẩn 1500 byte → IP+TCP header 40 byte → **MSS ≈ 1460 byte**; có thể gộp qua TSO/GSO ở NIC nhưng trên dây vẫn chia theo MTU) |
 | **Ranh giới dữ liệu** | Do ứng dụng tự kiểm soát thông qua trường `file_size` trong JSON header | **TCP là byte stream không bảo toàn ranh giới thông điệp:** một lần `sendall(65536)` tạo ra nhiều TCP segment; một lần `recv(65536)` có thể trả về ít hơn (1460 B, 4 KiB...) hoặc gộp dữ liệu nhiều lần gửi |
 | **Độc lập hai đầu** | Client gửi/nhận với `16384` hay `262144` vẫn làm việc bình thường với Server cấu hình `65536` | Hai đầu thương lượng MSS lúc bắt tay 3 bước (`SYN`/`SYN-ACK`) và dùng cửa sổ trượt TCP (`rwnd`, `cwnd`) độc lập với `chunk_size` của Python |
-| **Tệp không chia hết** | `min(remaining, self.config.chunk_size)` bảo đảm byte cuối cùng khớp chính xác `file_size` (ví dụ `1.000.000`, `10.000.000`, `50.000.000` byte) | Segment cuối cùng mang đúng phần dữ liệu còn lại + cờ `PSH`/`ACK` |
+| **Tệp không chia hết** | `min(remaining, self.config.chunk_size)` bảo đảm lần đọc/ghi cuối cùng ở tầng ứng dụng chỉ xử lý đúng phần byte dư để tổng khớp `file_size` (ví dụ `1.000.000`, `10.000.000`, `50.000.000` byte) | Stack TCP của hệ điều hành tự chia hoặc gộp các lần ghi của ứng dụng thành các segment phù hợp với MSS/cửa sổ trượt; tầng ứng dụng không kiểm soát hay đảm bảo segment cuối trên dây trùng khớp ranh giới phần dư đó |
 
 ---
 
