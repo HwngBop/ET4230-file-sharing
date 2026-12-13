@@ -17,38 +17,37 @@ Hệ thống được thiết kế theo mô hình **Client–Server qua TCP/IPv4
 - **Phía Client (Laptop nối Wi-Fi):** Chạy `FileClient` ([src/client/client.py](../../src/client/client.py)) hoặc runner đo đạc ([scripts/run_concurrent.py](../../scripts/run_concurrent.py), [scripts/run_benchmark.py](../../scripts/run_benchmark.py)). Một tiến trình runner hoặc nhiều người dùng có thể mở đồng thời từ 1, 5 đến 10 kết nối TCP độc lập tới cùng địa chỉ IPv4 LAN của PC Server.
 
 ```mermaid
-flowchart LR
+%%{init: {"themeVariables": {"fontSize": "18px"}, "flowchart": {"nodeSpacing": 35, "rankSpacing": 45}}}%%
+flowchart TD
     subgraph ClientSide["Laptop Client (Wi-Fi LAN)"]
-        C1["Client #1 / FileClient\nTCP Socket + Connection"]
-        C2["Client #2..#10\nMỗi worker 1 TCP Socket độc lập"]
-        C11["Client #11\n(Kết nối vượt max_clients)"]
+        direction LR
+        C1["Client #1..#10\nMỗi Worker 1 TCP Socket độc lập"]
+        C11["Client #11\nKết nối vượt max_clients"]
     end
 
-    subgraph Net["Mạng LAN (Switch / Wi-Fi Access Point)"]
-        LAN["TCP/IPv4 Byte Stream\n(Port 5000)"]
-    end
+    LAN["Mạng LAN (PC Ethernet <-> Laptop Wi-Fi)\nTCP/IPv4 Port 5000 | JSON UTF-8 + LF + Raw Payload"]
 
     subgraph ServerSide["PC Server (Ethernet LAN) — FileServer"]
+        direction TB
         Accept["Main Thread: serve_forever()\nlistener.accept()"]
-        Gate{"Admission Check\nactive_clients < max_clients (10)?"}
-        Busy["Reject Path: _reject_busy_client()\nGửi ERROR/SERVER_BUSY -> SHUT_WR + drain -> close()"]
-        Workers["Worker Threads (Bounded Thread-per-Connection)\n_client_worker() + Connection(client) + timeout"]
-        Storage["Shared FileStorage (1 instance dùng chung)\nFileLockManager.try_acquire(normcase(filename))"]
-        Disk[("Storage Directory\n.uploads/*.part -> os.replace() -> target")]
-        Log["EventFormatter -> stderr + logs/server.log"]
+        Gate{"active_clients < max_clients (10)?"}
+        Busy["_reject_busy_client()\nERROR/SERVER_BUSY\nSHUT_WR + drain -> close()"]
+        Workers["Worker Threads (Bounded)\n_client_worker()\nConnection(client) + timeout"]
+        Storage["Shared FileStorage (1 instance)\nFileLockManager.locked()\nFILE_BUSY nếu trùng tên tệp"]
+        Disk[("Storage Directory\n.uploads/*.part -> os.replace()")]
+        Log["Logging (EventFormatter)\nstderr + logs/server.log"]
     end
 
     C1 --> LAN
-    C2 --> LAN
     C11 --> LAN
     LAN --> Accept
     Accept --> Gate
-    Gate -- "Không (>= max_clients)" --> Busy
-    Gate -- "Có (< max_clients)" --> Workers
-    Workers -- "UPLOAD / DOWNLOAD / LIST / QUIT\n(JSON UTF-8 + LF + raw payload)" --> Storage
+    Gate -- "Không (>= 10)" --> Busy
+    Gate -- "Có (< 10)" --> Workers
+    Workers -- "UPLOAD / DOWNLOAD\nchunk = 65536 B" --> Storage
     Storage --> Disk
-    Workers -. "Ghi log theo connection_id" .-> Log
-    Busy -. "Ghi log SERVER_BUSY" .-> Log
+    Workers -. "connection_id" .-> Log
+    Busy -. "SERVER_BUSY" .-> Log
 ```
 
 ### Các lớp thành phần chính trên Server
@@ -93,16 +92,18 @@ Luồng byte TCP trên một kết nối:
 ## 3. Vòng đời TCP và Mô hình Multi-Client Worker/Thread
 
 ```mermaid
+%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
 stateDiagram-v2
-    [*] --> Listening: start() - socket, bind, listen(max(16, 2*max_clients))
+    direction TB
+    [*] --> Listening: start() - bind + listen
     Listening --> AcceptCheck: accept() nhận socket mới
     AcceptCheck --> BusyReject: active_clients >= max_clients
-    BusyReject --> Listening: _reject_busy_client() - gửi SERVER_BUSY, SHUT_WR + drain, close()
-    AcceptCheck --> WorkerActive: active_clients < max_clients - cấp conn-N & spawn Thread
-    WorkerActive --> HandleCommands: client.settimeout(client_timeout) + Connection(client)
-    HandleCommands --> HandleCommands: LIST / UPLOAD / DOWNLOAD / lỗi recoverable (FILE_BUSY, FILE_NOT_FOUND...)
-    HandleCommands --> Cleanup: QUIT / EOF / TIMEOUT / fatal ProtocolError / OSError
-    Cleanup --> [*]: finally - release_all(conn-N), đóng socket, xóa khỏi _active_clients & _workers
+    BusyReject --> Listening: SERVER_BUSY + drain + close()
+    AcceptCheck --> WorkerActive: active_clients < max_clients (cấp conn-N)
+    WorkerActive --> HandleCommands: settimeout + Connection(client)
+    HandleCommands --> HandleCommands: LIST / UPLOAD / DOWNLOAD / FILE_BUSY
+    HandleCommands --> Cleanup: QUIT / EOF / TIMEOUT / Fatal Error
+    Cleanup --> [*]: finally - release_all(conn-N) + close()
 ```
 
 ### 3.1. Vòng đời TCP của Main Thread và từng Worker
