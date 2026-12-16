@@ -560,9 +560,53 @@ Kết luận trung thực: một test Server có tính **không ổn định (fl
 
 ## 11. Đóng góp cá nhân và PR review
 
-> **Cần điền/duyệt thủ công.** Các dòng dưới được tổng hợp từ lịch sử git của repo (tác giả `AnhDuc289`). Những điều không có trong git (ví dụ nhận xét review trên GitHub, tỷ lệ công việc, thời gian bỏ ra) cần người viết tự bổ sung và kiểm lại.
+> **Cần duyệt.** Đóng góp được trình bày theo **nhiệm vụ được giao** (S1, S2, S3-03) và đối chiếu với code, test, lịch sử git của tác giả `AnhDuc289`. Hai phần không nằm trong git (thử nghiệm thủ công trên hai máy và nhận xét review trên GitHub) do tác giả khai báo hoặc điền, và phải đính kèm minh chứng trước khi nộp.
 
-**Đóng góp trong repo (git log, tác giả `AnhDuc289`):**
+### 11.1 Đối chiếu với nhiệm vụ được giao
+
+**Sprint 1: Basic TCP Client & Command Interface** (PR #1)
+
+| Yêu cầu / tiêu chí | Bằng chứng trong repo |
+| --- | --- |
+| `connect <ip> [port]`, không hard-code localhost; `upload`, `download`, `list`, `quit` | [client.py:500-532](../../src/client/client.py#L500-L532); `test_tc07_list_and_quit_like_sprint1` |
+| File local không tồn tại không làm Client crash | `test_missing_local_file_does_not_crash` |
+| Lệnh sai, Server không tồn tại, `FILE_NOT_FOUND` được báo rõ | `test_invalid_command_message`, `test_server_not_reachable`, `test_download_file_not_found_is_recoverable` (đầu ra thật ở mục 7.4) |
+| Download lưu vào thư mục riêng; `quit` đóng socket | `client_data/downloads/`; `test_connect_upload_list_download_quit_and_file_not_found` (Server thật) |
+| Tuân thủ protocol S1-01 | Mục 2 của chương này, [protocol.md](../protocol.md) |
+| Client kết nối tới Server trên **máy khác** | Do tác giả thử thủ công trên hai máy. **Minh chứng: <!-- TODO: đường dẫn ảnh/log, ngày, IP đã che -->** |
+
+Ghi chú: ví dụ trong đề dùng `Size: 10.0 MB`; Client in theo MiB (`Size: 9.5 MiB` cho 10 000 000 byte). Đây là khác biệt về cách ghi đơn vị, đã nêu ở mục 6.
+
+**Sprint 2: Client Reliability & Error Handling** (PR #8, PR #10)
+
+| Test case giao | Test tự động |
+| --- | --- |
+| TC01 upload bình thường | `test_tc01_normal_upload` |
+| TC02 `FILE_BUSY` trước `READY`, không gửi payload | `test_tc02_file_busy_before_ready_sends_no_payload` |
+| TC03 `SERVER_BUSY`, xử lý kết nối an toàn | `test_tc03_server_busy_is_reported_and_socket_closed` |
+| TC04 download ngắt giữa chừng, xóa `.part` | `test_tc04_interrupted_download_removes_part_file_and_keeps_old_file` |
+| TC05 checksum sai không ghi đè file cũ | `test_tc05_checksum_mismatch_does_not_overwrite_old_file` |
+| TC06 reconnect thủ công sau lỗi fatal | `test_tc06_reconnect_after_fatal_error` |
+| TC07 `LIST`/`QUIT` như Sprint 1 | `test_tc07_list_and_quit_like_sprint1` |
+| S2-FIX-03: cùng các tình huống với Server thật và TCP proxy cắt kết nối | `tests/test_client_real_server.py` (6 test) |
+
+Các tiêu chí còn lại: không in `SHA-256 MATCH` giả (`test_upload_success_with_wrong_server_hash_is_failed`, `test_download_missing_checksum_is_failed_not_match`), CSV `FAILED` không throughput (mục 7.4), một `FileClient` không dùng cho hai thread (`test_client_cannot_be_used_by_two_threads_at_once`). Kết quả chạy lại ngày 16/12/2026 ở mục 10. **Ảnh/log các tình huống lỗi** (deliverable của S2): mục 7.4 có đầu ra thật chạy lại ngày 16/12/2026; ảnh/log của chính Sprint 2 nếu còn thì đính kèm tại <!-- TODO: đường dẫn -->.
+
+**Sprint 3 S3-03: Client Configurable Transfer Chunk** (PR #15)
+
+| Test case giao | Test tự động (`tests/test_client_chunk_size.py`) |
+| --- | --- |
+| TC01 upload/download 1 MB và 10 MB với 16/64/256 KiB, hash đúng | `TC01_MatrixRoundtrip` |
+| TC02 kích thước không chia hết chunk | `TC02_SizesNotMultipleOfChunk` |
+| TC03 Client 16 KiB ↔ Server 64 KiB và ngược lại | `TC03_ClientAndServerChunksDiffer` (4 cặp cấu hình) |
+| TC04 `FAILED` không throughput, file cũ còn khi download lỗi | `TC04_FailedRowsAndOldFiles` |
+| TC05 không phá runner và full pytest | `TC05_RunnerAndCli`, `tests/test_client_runner_compat.py`; full suite ở mục 10 |
+
+Đường cấu hình chunk chính thức: `FileClient(chunk_size=...)`, `WorkerClient`, CLI `--chunk-size`; không sửa công thức Mbps hay header protocol.
+
+### 11.2 Lịch sử commit
+
+Nguồn: `git log`, tác giả `AnhDuc289`.
 
 | Ngày | Commit | Nội dung | Tích hợp qua |
 | --- | --- | --- | --- |
@@ -583,7 +627,7 @@ Tổng cộng 11 commit (không tính merge; `2bef227` và `4e5374f` là hai com
 - Ghi nhận hai điểm mà tài liệu cũ chưa nêu: Client tạo `results/environment*.json` làm working tree dirty, và lỗi pipe BOM trên Windows PowerShell 5.1 (mục 8).
 - Ghi nhận một test Server flaky trên Windows (mục 10) để chuyển cho người phụ trách.
 
-**PR review của tôi:**
+### 11.3 PR review của tôi
 
 <!-- TODO (người viết điền): liệt kê PR đã review, ví dụ số PR, người tạo, nhận xét chính, và kết quả (đã sửa/đã merge). Không để trống khi nộp. -->
 
