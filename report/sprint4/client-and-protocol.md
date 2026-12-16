@@ -560,7 +560,7 @@ Kết luận trung thực: một test Server có tính **không ổn định (fl
 
 ## 11. Đóng góp cá nhân và PR review
 
-> **Cần duyệt.** Đóng góp được trình bày theo **nhiệm vụ được giao** (S1, S2, S3-03) và đối chiếu với code, test, lịch sử git của tác giả `AnhDuc289`. Hai phần không nằm trong git (thử nghiệm thủ công trên hai máy và nhận xét review trên GitHub) do tác giả khai báo hoặc điền, và phải đính kèm minh chứng trước khi nộp.
+> **Cần duyệt.** Đóng góp được trình bày theo **nhiệm vụ được giao** (S1, S2, S3-03) và đối chiếu với code, test, lịch sử git của tác giả `AnhDuc289`. Phần thử nghiệm thủ công trên hai máy và phần rà soát/review lấy từ mô tả PR #8, #10, #15 do chính tác giả viết (ảnh minh chứng đính kèm trong các PR đó), không kiểm chứng lại được từ git.
 
 ### 11.1 Đối chiếu với nhiệm vụ được giao
 
@@ -573,7 +573,7 @@ Kết luận trung thực: một test Server có tính **không ổn định (fl
 | Lệnh sai, Server không tồn tại, `FILE_NOT_FOUND` được báo rõ | `test_invalid_command_message`, `test_server_not_reachable`, `test_download_file_not_found_is_recoverable` (đầu ra thật ở mục 7.4) |
 | Download lưu vào thư mục riêng; `quit` đóng socket | `client_data/downloads/`; `test_connect_upload_list_download_quit_and_file_not_found` (Server thật) |
 | Tuân thủ protocol S1-01 | Mục 2 của chương này, [protocol.md](../protocol.md) |
-| Client kết nối tới Server trên **máy khác** | Do tác giả thử thủ công trên hai máy. **Minh chứng: <!-- TODO: đường dẫn ảnh/log, ngày, IP đã che -->** |
+| Client kết nối tới Server trên **máy khác** | Tác giả đã test trên một máy và trên hai máy chung LAN (khai báo của tác giả; ảnh hai máy của Sprint 2 ở PR #10, xem dưới) |
 
 Ghi chú: ví dụ trong đề dùng `Size: 10.0 MB`; Client in theo MiB (`Size: 9.5 MiB` cho 10 000 000 byte). Đây là khác biệt về cách ghi đơn vị, đã nêu ở mục 6.
 
@@ -590,7 +590,19 @@ Ghi chú: ví dụ trong đề dùng `Size: 10.0 MB`; Client in theo MiB (`Size:
 | TC07 `LIST`/`QUIT` như Sprint 1 | `test_tc07_list_and_quit_like_sprint1` |
 | S2-FIX-03: cùng các tình huống với Server thật và TCP proxy cắt kết nối | `tests/test_client_real_server.py` (6 test) |
 
-Các tiêu chí còn lại: không in `SHA-256 MATCH` giả (`test_upload_success_with_wrong_server_hash_is_failed`, `test_download_missing_checksum_is_failed_not_match`), CSV `FAILED` không throughput (mục 7.4), một `FileClient` không dùng cho hai thread (`test_client_cannot_be_used_by_two_threads_at_once`). Kết quả chạy lại ngày 16/12/2026 ở mục 10. **Ảnh/log các tình huống lỗi** (deliverable của S2): mục 7.4 có đầu ra thật chạy lại ngày 16/12/2026; ảnh/log của chính Sprint 2 nếu còn thì đính kèm tại <!-- TODO: đường dẫn -->.
+Các tiêu chí còn lại: không in `SHA-256 MATCH` giả (`test_upload_success_with_wrong_server_hash_is_failed`, `test_download_missing_checksum_is_failed_not_match`), CSV `FAILED` không throughput (mục 7.4), một `FileClient` không dùng cho hai thread (`test_client_cannot_be_used_by_two_threads_at_once`). Kết quả chạy lại ngày 16/12/2026 ở mục 10. **Ảnh/log các tình huống lỗi** (deliverable của S2) nằm trong PR #10 (S2-FIX-03), kiểm thử thật trên hai máy cùng LAN, mỗi Client dùng `--csv` và `--download-dir` riêng:
+
+| Ca | Kết quả đã ghi trong PR #10 |
+| --- | --- |
+| A1 upload/download bình thường (file nhỏ và lớn) | `SHA-256 MATCH`; hash file gốc, file trên Server và file tải về trùng nhau; CSV `SUCCESS` có throughput |
+| A2 `FILE_NOT_FOUND` | Recoverable, `list` chạy ngay, CSV `FAILED` không throughput |
+| A3 sai port rồi nhập lại | Client không thoát, kết nối lại được |
+| B1 `SERVER_BUSY` (`--max-clients 2`) | `list` và `upload` báo `SERVER_BUSY`, Client đóng socket, Server không có file, CSV `FAILED`; có chỗ trống thì `connect` lại dùng được |
+| B2 `FILE_BUSY` | Không gửi payload, `list` chạy ngay, retry thành công; CSV `FAILED` rồi `SUCCESS` |
+| C1 upload bị ngắt mạng | `CONNECTION_OR_IO_ERROR` hoặc `TIMEOUT`, không `SHA-256 MATCH`, Server không có file dở hay `.part`, upload lại thành công |
+| C2 download bị ngắt mạng | `.part` bị xóa, hash file cũ không đổi, CSV `FAILED`, tải lại thành công |
+
+Các ca này có thể tái hiện bằng [client-guide.md §13](../client-guide.md). Mục 7.4 của chương bổ sung đầu ra thật chạy lại ngày 16/12/2026.
 
 **Sprint 3 S3-03: Client Configurable Transfer Chunk** (PR #15)
 
@@ -603,6 +615,8 @@ Các tiêu chí còn lại: không in `SHA-256 MATCH` giả (`test_upload_succes
 | TC05 không phá runner và full pytest | `TC05_RunnerAndCli`, `tests/test_client_runner_compat.py`; full suite ở mục 10 |
 
 Đường cấu hình chunk chính thức: `FileClient(chunk_size=...)`, `WorkerClient`, CLI `--chunk-size`; không sửa công thức Mbps hay header protocol.
+
+Chạy tay theo mô tả PR #15 (Windows, Python 3.11.9): Client `--chunk-size` 16384, 65536, 262144 với Server chunk mặc định 64 KiB (nên 16 KiB và 256 KiB là trường hợp Client và Server khác chunk), file 10 MiB, mỗi cỡ một lượt connect, upload, download, quit. Cả ba dòng CSV `SUCCESS`, `checksum_match=true`, `chunk_size_bytes` đúng cỡ đã đặt; hash file gốc và ba bản tải về giống nhau. `--chunk-size 1000` bị từ chối (`invalid choice`) và Client không khởi động; `download` file không tồn tại ở chunk 16384 ghi dòng `FAILED` đúng chunk, không throughput. Số throughput của các lượt này không dùng để so sánh chunk.
 
 ### 11.2 Lịch sử commit
 
@@ -627,13 +641,17 @@ Tổng cộng 11 commit (không tính merge; `2bef227` và `4e5374f` là hai com
 - Ghi nhận hai điểm mà tài liệu cũ chưa nêu: Client tạo `results/environment*.json` làm working tree dirty, và lỗi pipe BOM trên Windows PowerShell 5.1 (mục 8).
 - Ghi nhận một test Server flaky trên Windows (mục 10) để chuyển cho người phụ trách.
 
-### 11.3 PR review của tôi
+### 11.3 Review và rà soát trong các PR
 
-<!-- TODO (người viết điền): liệt kê PR đã review, ví dụ số PR, người tạo, nhận xét chính, và kết quả (đã sửa/đã merge). Không để trống khi nộp. -->
+Phần này lấy từ mục "Review / hạn chế", "Lỗi tìm thấy" và "Ghi chú cho người review" của mô tả PR do tác giả viết.
 
-| PR | Tác giả | Nhận xét chính của tôi | Kết quả |
-| --- | --- | --- | --- |
-| _chưa điền_ | | | |
+| PR | Nội dung rà soát / phát hiện của tác giả | Kết quả |
+| --- | --- | --- |
+| #8 (Client reliability) | Đối chiếu source với hợp đồng lỗi S2-01 và Backend đã merge (CN21-12 #7, CN21-10 #9). Tự nêu hạn chế: test dùng fake server loopback, chưa có CI, chưa nghiệm thu LAN/Windows Python 3.11. Lưu ý PR #6 của Hà Như Nguyệt cùng sửa `client.py`, tích hợp runner sau khi Client merge | Merged; hạn chế được xử lý bằng PR #10 |
+| #10 (S2-FIX-03) | Sau khi ghép PR #6 và #8, phát hiện `label_error()` vẫn in "within 30 s" dù `socket_timeout=0.4` (sai cả màn hình lẫn CSV `error_message`); sửa và có test đỏ trước, xanh sau. Mỗi test mới được kiểm tra bằng cách cố ý phá hành vi tương ứng rồi xác nhận test đỏ. Ghi chú cho reviewer: mã lỗi lạ coi là fatal; test `SERVER_BUSY` phụ thuộc Server gửi lỗi rồi `shutdown(SHUT_WR)` và đọc nốt trước khi đóng, nếu Server đóng socket thô thì trên Windows Client có thể nhận RST và báo `CONNECTION_OR_IO_ERROR` | Merged |
+| #15 (S3-03) | Rà soát `client.py`, `measurement.py`, `csv_logger.py`: chỉ `main()` còn so metadata với hằng 65536 và thiếu `--chunk-size`, còn lại không cần sửa. Cảnh báo cho S3-05: tại `main` `fdafef1`, `scripts/run_concurrent.py` vẫn cố định 65536 (kiểm CSV, metadata Server, `collect_host`, và không truyền `chunk_size` cho `client_factory`) | Merged |
+
+> Chương này chưa có mục nhận xét của tác giả cho PR **của thành viên khác** vì chưa có dữ liệu. Nếu tác giả đã review PR người khác thì bổ sung số PR, người tạo và nhận xét chính tại đây.
 
 PR của S4-02 sẽ được tạo **sau khi** người phụ trách duyệt nội dung; chưa có PR tại thời điểm viết.
 
