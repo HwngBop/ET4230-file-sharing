@@ -651,7 +651,7 @@ Phần này lấy từ mục "Review / hạn chế", "Lỗi tìm thấy" và "Gh
 | #10 (S2-FIX-03) | Sau khi ghép PR #6 và #8, phát hiện `label_error()` vẫn in "within 30 s" dù `socket_timeout=0.4` (sai cả màn hình lẫn CSV `error_message`); sửa và có test đỏ trước, xanh sau. Mỗi test mới được kiểm tra bằng cách cố ý phá hành vi tương ứng rồi xác nhận test đỏ. Ghi chú cho reviewer: mã lỗi lạ coi là fatal; test `SERVER_BUSY` phụ thuộc Server gửi lỗi rồi `shutdown(SHUT_WR)` và đọc nốt trước khi đóng, nếu Server đóng socket thô thì trên Windows Client có thể nhận RST và báo `CONNECTION_OR_IO_ERROR` | Merged |
 | #15 (S3-03) | Rà soát `client.py`, `measurement.py`, `csv_logger.py`: chỉ `main()` còn so metadata với hằng 65536 và thiếu `--chunk-size`, còn lại không cần sửa. Cảnh báo cho S3-05: tại `main` `fdafef1`, `scripts/run_concurrent.py` vẫn cố định 65536 (kiểm CSV, metadata Server, `collect_host`, và không truyền `chunk_size` cho `client_factory`) | Merged |
 
-> Chương này chưa có mục nhận xét của tác giả cho PR **của thành viên khác** vì chưa có dữ liệu. Nếu tác giả đã review PR người khác thì bổ sung số PR, người tạo và nhận xét chính tại đây.
+Tác giả **không review PR của thành viên khác**. Việc đọc code Server, runner và hợp đồng lỗi chỉ nhằm làm đúng phần Client được giao (đối chiếu giao thức, tìm lỗi ghép nối như `label_error()` ở PR #10). Các PR #8, #10, #15 của tác giả đều do nhóm trưởng merge (theo lịch sử git).
 
 PR của S4-02 sẽ được tạo **sau khi** người phụ trách duyệt nội dung; chưa có PR tại thời điểm viết.
 
