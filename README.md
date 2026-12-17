@@ -306,3 +306,9 @@ $LASTEXITCODE
 Trước khi nghiệm thu cần full pytest Windows/Python 3.11 và một smoke upload/download 1 MB qua **hai máy LAN thật**, lưu raw CSV/metadata/checksum/exit code. Lệnh LAN smoke và các bước chuẩn bị nằm trong runbook. Đối chiếu toàn văn comment Jira CN21-19 V1 và phối hợp schema với S3-06. Sau khi tích hợp PR #13, Hưng chạy Windows regression và LAN smoke/E2E rồi mới thu benchmark chính thức trên hai máy; không coi kết quả Linux loopback là bằng chứng đã nghiệm thu Sprint 3.
 
 Cập nhật 08/12/2026: kiểm tra SHA và phân tách smoke/benchmark có regression tests; full suite **230 tests PASS trên Linux/Python 3.11.17**. [Log và source hashes](results/sprint3/samples/verification-2026-12-08/manifest.json). Chưa có bằng chứng Windows/LAN: phải chạy và lưu kết quả thực tế trước khi đóng S3-07.
+
+## 12. Sprint 4 — trình bày kết quả và chuẩn bị bảo vệ
+
+[S4-04 benchmark results](report/sprint4/benchmark-results.md) có ma trận, định nghĩa n/error rate/aggregate/makespan và kế hoạch tích hợp ba hình; **chưa có kết quả cuối**, còn chờ pipeline CN21-24 và raw LAN audited CN21-25. Không dùng smoke/pytest làm benchmark nghiệm thu.
+
+[Bộ tài liệu bảo vệ](report/defense/README.md) gồm sổ tay bám code, bản đồ repo, 100 câu hỏi có trả lời mẫu/câu hỏi tiếp/dẫn chứng, và [quiz vấn đáp offline](report/defense/quiz.html). Tải HTML rồi mở bằng trình duyệt hoặc xem hướng dẫn chạy local trong bộ tài liệu. Script dựng học liệu chỉ định dạng nội dung ôn tập, không thay pipeline phân tích benchmark.

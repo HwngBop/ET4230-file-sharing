@@ -1,0 +1,30 @@
+# Kiểm chứng tài liệu và quiz
+
+Mã đối chiếu: `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`. Chỉ bổ sung tài liệu S4-04/học liệu và script dựng học liệu; không thay production Client/Server/Storage, runner, measurement/logger hoặc raw/log lịch sử.
+
+## Kiểm chứng nguồn
+
+Đã kiểm kê toàn bộ **81 file tracked** của snapshot: bytes/SHA-256, Python definitions, Markdown headings, CSV row counts. Đọc đường thực thi runtime, scripts, test groups, các tài liệu và manifest/log hiện có để lập bản đồ dẫn chứng. Kiểm tra cây remote branches không thấy pipeline/processed/plots CN21-24 hoặc raw LAN chính thức được audit CN21-25. Đây là kiểm tra repo, không phải kiểm toán Jira hoặc artifact ngoài repo.
+
+Subset thực đã chạy trên **Linux/Python 3.12.14**:
+
+```text
+PYTHONPATH=src python -m unittest -q tests.test_chunk_transfer tests.test_measurement tests.test_integrity
+Ran 27 tests in 5.070s
+OK
+```
+
+Đây là subset chức năng kiểm tra các chi tiết được giải thích (buffering, helpers, checksum, timer/CSV); không chạy lại full pytest, không phải chứng nhận Windows/Python3.11 hoặc LAN. Những số đếm test230/236 trong tài liệu lịch sử giữ nguyên scope/revision của chúng.
+
+## Kiểm chứng học liệu
+
+- 100 question IDs duy nhất; câu hỏi, trả lời, follow-up và dẫn chứng không rỗng; source path/line/symbol được đối chiếu bằng AST hoặc file thật. Câu lý thuyết chỉ rõ đâu là cơ chế code dùng qua OS, đâu là hướng phát triển/giả thuyết chưa đo.
+- Markdown links/line references và fences hợp lệ; 27 hàng cấu hình S4-04; không có số đo LAN hoặc hình hiệu năng được tạo để lấp dependency.
+- Dựng lại `quiz.html`/`question-bank.md` cho ra cùng nội dung; JSON nhúng đúng100 câu và không tải nguồn câu hỏi qua mạng.
+- Browser automation Chromium headless kiểm tra reveal, ghi chú/reload, tự chấm/ôn lại, bộ lọc/search/empty state, thi 10 câu không trùng và tổng điểm, hết thời gian, reset, viewport390px không tràn ngang, storage bị chặn vẫn hoạt động.
+- Không có JavaScript page errors hoặc request đến remote origin trong flow kiểm tra. Link source chỉ đi mạng khi người dùng chủ động mở. Tiến độ là tự chấm, không có automated correctness inference.
+- Chính sách Chromium của môi trường chặn `file://`; browser checks thực hiện qua HTTP loopback `127.0.0.1`, không vô hiệu hóa policy. Nội dung quiz nhúng sẵn; hướng dẫn có phương án HTTP local nếu máy người đọc cũng chặn file URL.
+
+## Phạm vi chưa hoàn tất
+
+S4-04 vẫn **BLOCKED_BY_CN21-24_AND_CN21-25**: chưa có thiết bị/UUID/raw/processed/plots chính thức để điền n, mean/median/std, error rate, quantitative conclusions và ≥3 chart có provenance. Ba vị trí chart trong báo cáo là kế hoạch, không phải ba chart đã tạo. Quiz và lý thuyết không thay evidence performance hoặc review Hưng.

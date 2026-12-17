@@ -1,0 +1,2031 @@
+{
+  "title": "ET4230 — Ngân hàng câu hỏi bảo vệ",
+  "base_commit": "fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda",
+  "questions": [
+    {
+      "id": "Q001",
+      "topic": "Mạng và TCP",
+      "level": 1,
+      "question": "Đề tài giải quyết bài toán gì?",
+      "answer": "Chia sẻ file nhị phân giữa Client và Server qua TCP/IPv4 bằng UPLOAD, DOWNLOAD, LIST, QUIT; kiểm tra đủ byte và SHA-256; Server phục vụ nhiều kết nối; runner ghi phép đo có thể truy vết. Chưa có TLS, phân quyền, resume hay GUI.",
+      "follow_up": "Nếu chỉ copy được file thì đóng góp của phần đo lường nằm ở đâu?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 244,
+          "symbol": "FileServer._handle_client"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        }
+      ]
+    },
+    {
+      "id": "Q002",
+      "topic": "Mạng và TCP",
+      "level": 1,
+      "question": "Vì sao dùng TCP thay vì UDP?",
+      "answer": "TCP cung cấp byte stream có thứ tự, phát hiện mất dữ liệu và truyền lại, flow/congestion control. Nó phù hợp truyền file tin cậy. UDP có thể dùng nhưng ứng dụng phải thiết kế lại sequencing, retransmission, congestion control và integrity; UDP không mặc nhiên nhanh hơn cho cùng mức tin cậy.",
+      "follow_up": "TCP đã tin cậy thì tại sao ứng dụng vẫn cần SHA-256?",
+      "sources": [
+        {
+          "path": "src/common/protocol.py",
+          "line": 23,
+          "symbol": "Connection"
+        },
+        {
+          "path": "src/client/client.py",
+          "line": 131,
+          "symbol": "verify_checksum"
+        }
+      ]
+    },
+    {
+      "id": "Q003",
+      "topic": "Mạng và TCP",
+      "level": 1,
+      "question": "Một sendall có tương ứng một recv hay một gói TCP không?",
+      "answer": "Không. TCP không giữ ranh giới write. Một sendall có thể bị chia thành nhiều segment; một recv có thể trả một phần hoặc gộp nhiều write. Repo dùng JSON+LF cho header và file_size để xác định payload; buffer giữ byte nhận dư.",
+      "follow_up": "Header và hai byte đầu file cùng về một recv thì xử lý thế nào?",
+      "sources": [
+        {
+          "path": "src/common/protocol.py",
+          "line": 29,
+          "symbol": "Connection.receive_header"
+        },
+        {
+          "path": "src/common/protocol.py",
+          "line": 57,
+          "symbol": "Connection.receive_chunk"
+        }
+      ]
+    },
+    {
+      "id": "Q004",
+      "topic": "Mạng và TCP",
+      "level": 2,
+      "question": "send và sendall khác nhau thế nào?",
+      "answer": "send trả số byte đã gửi vào socket và có thể ít hơn số yêu cầu, cần lặp. sendall cố gửi hết buffer hoặc ném lỗi. Thành công chỉ là giao cho socket stack theo cơ chế hệ điều hành, không xác nhận ứng dụng bên kia đã lưu file; vẫn phải chờ SUCCESS và checksum.",
+      "follow_up": "Nếu sendall lỗi giữa chừng, có biết chính xác bao nhiêu byte đã đến đích không?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 341,
+          "symbol": "FileClient._upload"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 348,
+          "symbol": "FileServer._download"
+        }
+      ]
+    },
+    {
+      "id": "Q005",
+      "topic": "Mạng và TCP",
+      "level": 2,
+      "question": "TCP handshake khác READY trong protocol thế nào?",
+      "answer": "SYN, SYN-ACK, ACK thiết lập kết nối transport. READY là response ứng dụng sau khi Server kiểm tra upload và chuẩn bị staging/lock. TCP connect thành công không chứng minh Server chấp nhận file hoặc còn slot ứng dụng.",
+      "follow_up": "Vì sao Client có thể in Connected rồi nhận SERVER_BUSY ở lệnh đầu?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 141,
+          "symbol": "FileServer._reject_busy_client"
+        },
+        {
+          "path": "src/client/client.py",
+          "line": 230,
+          "symbol": "FileClient._connect"
+        }
+      ]
+    },
+    {
+      "id": "Q006",
+      "topic": "Mạng và TCP",
+      "level": 1,
+      "question": "IP và port có vai trò gì? Nhiều Client có dùng chung port 5000 không?",
+      "answer": "IP định tuyến tới host; port xác định endpoint ứng dụng. Server lắng nghe TCP 5000. Mỗi kết nối được phân biệt bởi cặp endpoint, thường 4-tuple source IP/port và destination IP/port. Nhiều socket cùng laptop có source port khác nhau nên dùng chung Server:5000 được.",
+      "follow_up": "Cùng source IP có làm Server không phân biệt được 10 worker không?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 103,
+          "symbol": "FileServer._accept_client"
+        },
+        {
+          "path": "scripts/run_concurrent.py",
+          "line": 169,
+          "symbol": "run_scenario"
+        }
+      ]
+    },
+    {
+      "id": "Q007",
+      "topic": "Mạng và TCP",
+      "level": 1,
+      "question": "0.0.0.0, 127.0.0.1 và IP LAN khác nhau thế nào?",
+      "answer": "0.0.0.0 dùng bind để nghe mọi IPv4 interface, không phải IP đích cho Client. 127.0.0.1 đi loopback của chính máy. IP LAN thực dùng khi laptop kết nối PC. Smoke loopback không đi qua đường PC Ethernet ↔ Wi-Fi laptop.",
+      "follow_up": "Dùng 127.0.0.1 trên laptop có vào PC bên cạnh được không?",
+      "sources": [
+        {
+          "path": "src/server/config.py",
+          "line": 13,
+          "symbol": "ServerConfig"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        }
+      ]
+    },
+    {
+      "id": "Q008",
+      "topic": "Mạng và TCP",
+      "level": 2,
+      "question": "Flow control và congestion control khác gì nhau?",
+      "answer": "Flow control bảo vệ receiver qua advertised receive window; congestion control điều chỉnh lượng dữ liệu đang bay để tránh quá tải đường mạng. Cả hai có thể giới hạn throughput dù chunk ứng dụng lớn. Repo dùng TCP của OS, không tự cài thuật toán này.",
+      "follow_up": "Muốn khẳng định congestion là bottleneck cần evidence gì?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 59,
+          "symbol": "FileServer.start"
+        },
+        {
+          "path": "src/client/client.py",
+          "line": 230,
+          "symbol": "FileClient._connect"
+        }
+      ]
+    },
+    {
+      "id": "Q009",
+      "topic": "Mạng và TCP",
+      "level": 2,
+      "question": "Chunk 64 KiB có vượt MTU Ethernet và gây lỗi không?",
+      "answer": "Không. Chunk là lượng dữ liệu tối đa ứng dụng xử lý mỗi vòng. Stack TCP chia theo MSS/MTU và trạng thái mạng. MTU Ethernet thường 1500 byte nhưng không phải hằng do repo áp đặt; 65536 byte không có nghĩa một IP packet 65536 byte trên dây.",
+      "follow_up": "MSS còn phụ thuộc IP/TCP options và IPv6 không?",
+      "sources": [
+        {
+          "path": "src/common/transfer.py",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q010",
+      "topic": "Mạng và TCP",
+      "level": 3,
+      "question": "Bandwidth-delay product giúp giải thích throughput ra sao?",
+      "answer": "BDP = bandwidth × RTT, biểu thị lượng dữ liệu cần in flight để lấp đường truyền. Socket windows/cwnd quá nhỏ so với BDP có thể giới hạn throughput; tăng chunk Python không tự tăng cwnd. Không có RTT/window trace thì chỉ xem đây là một giả thuyết.",
+      "follow_up": "Vì sao đọc 256 KiB không đồng nghĩa có 256 KiB in flight?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 341,
+          "symbol": "FileClient._upload"
+        }
+      ]
+    },
+    {
+      "id": "Q011",
+      "topic": "Mạng và TCP",
+      "level": 2,
+      "question": "FIN, RST và TIME_WAIT liên quan demo thế nào?",
+      "answer": "FIN đóng có thứ tự; RST hủy kết nối và có thể làm bên kia không đọc được response cuối. TIME_WAIT là trạng thái TCP sau active close để xử lý segment muộn; không có nghĩa một worker vẫn đang truyền. Repo có nhánh drain khi SERVER_BUSY để giảm reset trên Windows.",
+      "follow_up": "SO_REUSEADDR có thay thế việc đóng socket/worker đúng cách không?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 141,
+          "symbol": "FileServer._reject_busy_client"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 199,
+          "symbol": "FileServer.close"
+        }
+      ]
+    },
+    {
+      "id": "Q012",
+      "topic": "Mạng và TCP",
+      "level": 3,
+      "question": "Nếu thầy hỏi DNS, ARP và OSI nằm ở đâu trong demo?",
+      "answer": "Protocol JSON/file là tầng ứng dụng; TCP ở transport, IPv4 ở network, Ethernet/Wi-Fi ở link. Dùng IPv4 literal thường không cần DNS để đổi tên. ARP tìm MAC next hop trên IPv4 LAN; khác subnet thì next hop là gateway. Tùy host/interface mà đường đi thực tế khác nhau, cần ipconfig/route/pcap để chứng minh.",
+      "follow_up": "Server nối dây thì tại sao Wi-Fi của laptop vẫn là yếu tố giới hạn?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 230,
+          "symbol": "FileClient._connect"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 59,
+          "symbol": "FileServer.start"
+        }
+      ]
+    },
+    {
+      "id": "Q013",
+      "topic": "Protocol và luồng byte",
+      "level": 1,
+      "question": "Wire format chính xác của repo là gì?",
+      "answer": "Một JSON object UTF-8 gọn kết thúc LF; sau đó đúng file_size byte binary nếu command có payload; rồi mới đến header tiếp theo. Không có length-prefix 4 byte, không base64 file và không dùng newline trong file làm delimiter.",
+      "follow_up": "Nếu file chứa LF hoặc byte 00 FF thì có bị chia header không?",
+      "sources": [
+        {
+          "path": "src/common/protocol.py",
+          "line": 73,
+          "symbol": "encode_header"
+        },
+        {
+          "path": "src/common/protocol.py",
+          "line": 29,
+          "symbol": "Connection.receive_header"
+        }
+      ]
+    },
+    {
+      "id": "Q014",
+      "topic": "Protocol và luồng byte",
+      "level": 2,
+      "question": "Nếu recv nhận nửa header thì sao?",
+      "answer": "receive_header thêm dữ liệu vào bytearray tới khi thấy LF, kiểm tra giới hạn rồi parse JSON object. Nếu socket đóng với buffer còn dở thì PeerDisconnected; nếu UTF-8/JSON sai thì INVALID_HEADER fatal. Chưa đủ header không được xử lý command.",
+      "follow_up": "Nếu peer không bao giờ gửi LF thì RAM có tăng vô hạn không?",
+      "sources": [
+        {
+          "path": "src/common/protocol.py",
+          "line": 29,
+          "symbol": "Connection.receive_header"
+        }
+      ]
+    },
+    {
+      "id": "Q015",
+      "topic": "Protocol và luồng byte",
+      "level": 2,
+      "question": "Nếu recv nhận header kèm payload thì có mất byte không?",
+      "answer": "Không nếu dùng cùng Connection. receive_header chỉ lấy tới LF và giữ phần sau trong buffer. receive_chunk lấy buffer trước socket. Dùng sock.recv trực tiếp cho payload sau khi Connection đã đọc dư có thể làm mất dấu các byte đó và treo.",
+      "follow_up": "Hai header LIST và QUIT gộp trong một TCP write thì sao?",
+      "sources": [
+        {
+          "path": "src/common/protocol.py",
+          "line": 57,
+          "symbol": "Connection.receive_chunk"
+        },
+        {
+          "path": "tests/test_server.py",
+          "line": 110,
+          "symbol": "ServerTests.test_multiple_requests_in_one_tcp_write"
+        }
+      ]
+    },
+    {
+      "id": "Q016",
+      "topic": "Protocol và luồng byte",
+      "level": 2,
+      "question": "Giới hạn header có bao gồm LF không?",
+      "answer": "Có: MAX_HEADER_BYTES=65536 bao gồm LF. receive_header và encode_header đều kiểm tra. Một JSON array cũng bị từ chối vì protocol yêu cầu object; file_size=True bị chặn ở Server dù bool là subclass int trong Python.",
+      "follow_up": "Tại sao dùng type(value) is int thay vì chỉ isinstance(value,int)?",
+      "sources": [
+        {
+          "path": "src/common/protocol.py",
+          "line": 29,
+          "symbol": "Connection.receive_header"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 299,
+          "symbol": "FileServer._upload"
+        }
+      ]
+    },
+    {
+      "id": "Q017",
+      "topic": "Protocol và luồng byte",
+      "level": 1,
+      "question": "Diễn giải toàn bộ một UPLOAD thành công.",
+      "answer": "Client mở/hash nguồn trước timer, gửi UPLOAD(filename,size,sha256); Server validate, lấy lock và mở staging, trả READY; Client gửi đúng size byte; Server nhận/ghi/hash, kiểm tra, replace đích rồi trả SUCCESS+sha256; Client kiểm tra hash trước khi Measurement được đánh SUCCESS và ghi CSV.",
+      "follow_up": "READY đã đủ để nói upload thành công chưa?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 341,
+          "symbol": "FileClient._upload"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 299,
+          "symbol": "FileServer._upload"
+        }
+      ]
+    },
+    {
+      "id": "Q018",
+      "topic": "Protocol và luồng byte",
+      "level": 1,
+      "question": "Diễn giải toàn bộ một DOWNLOAD thành công.",
+      "answer": "Client gửi DOWNLOAD; Server lấy lock, mở file, trả OK+file_size; gửi đúng size byte và SUCCESS+sha256. Client ghi/hash vào .part, đợi SUCCESS, so hash rồi rename sang đích; lỗi trước publish thì xóa .part và giữ file cũ.",
+      "follow_up": "Server báo SUCCESS có chứng minh laptop đã rename thành công không?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 409,
+          "symbol": "FileClient._download"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 348,
+          "symbol": "FileServer._download"
+        }
+      ]
+    },
+    {
+      "id": "Q019",
+      "topic": "Protocol và luồng byte",
+      "level": 2,
+      "question": "File rỗng có được hỗ trợ không?",
+      "answer": "Production protocol hỗ trợ size=0; không có payload nhưng vẫn có READY/OK và completion, SHA-256 của chuỗi rỗng. Runner benchmark giới hạn fixture không rỗng vì ma trận là 1/10/50 MB. Giới hạn runner không có nghĩa protocol không truyền file rỗng.",
+      "follow_up": "Có được gọi receive_chunk(0) cho file rỗng không?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 299,
+          "symbol": "FileServer._upload"
+        },
+        {
+          "path": "src/common/protocol.py",
+          "line": 57,
+          "symbol": "Connection.receive_chunk"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        }
+      ]
+    },
+    {
+      "id": "Q020",
+      "topic": "Protocol và luồng byte",
+      "level": 2,
+      "question": "Khi chunk hai đầu khác nhau hoặc file không chia hết chunk thì sao?",
+      "answer": "Vẫn đúng vì mỗi bên giới hạn min(chunk, remaining) và giảm remaining theo byte thực nhận/gửi. Byte stream không cần hai vòng lặp trùng nhau. Client 16 KiB và Server 64 KiB vẫn truyền cùng nội dung; CSV ghi chunk Client, metadata ghi Server.",
+      "follow_up": "File 1.000.000 byte có bao nhiêu vòng đọc 64 KiB nếu luôn nhận đủ chunk?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 299,
+          "symbol": "FileServer._upload"
+        },
+        {
+          "path": "tests/test_client_chunk_size.py",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q021",
+      "topic": "Protocol và luồng byte",
+      "level": 3,
+      "question": "Có thể chèn JSON ERROR vào giữa payload download không?",
+      "answer": "Không: Client đang đếm file_size byte nên JSON sẽ bị hiểu là dữ liệu file và làm lệch framing. Server dùng sending_payload để không gửi error header giữa payload; lỗi thì đóng socket/log, Client nhận thiếu byte và fail/cleanup.",
+      "follow_up": "Nếu nguồn file bị truncate trong lúc download, điều gì xảy ra?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 236,
+          "symbol": "FileServer._send_error"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 348,
+          "symbol": "FileServer._download"
+        }
+      ]
+    },
+    {
+      "id": "Q022",
+      "topic": "Protocol và luồng byte",
+      "level": 3,
+      "question": "Sender gửi thừa file_size byte thì repo làm gì?",
+      "answer": "Receiver chỉ tiêu thụ đúng file_size. Byte thừa còn trong stream có thể bị parser coi là đầu header tiếp theo và gây lỗi. Không thể lấy TCP làm ranh giới file tự động; phía gửi phải tuân size. Helper send_file_data có kiểm tra nguồn lớn/nhỏ hơn declared size; production Client có loop riêng, không được gán mọi kiểm tra helper cho production.",
+      "follow_up": "Nếu byte thừa tình cờ là một JSON command hợp lệ thì sao?",
+      "sources": [
+        {
+          "path": "src/common/transfer.py",
+          "line": 66,
+          "symbol": "send_file_data"
+        },
+        {
+          "path": "src/client/client.py",
+          "line": 341,
+          "symbol": "FileClient._upload"
+        },
+        {
+          "path": "src/common/protocol.py",
+          "line": 29,
+          "symbol": "Connection.receive_header"
+        }
+      ]
+    },
+    {
+      "id": "Q023",
+      "topic": "Protocol và luồng byte",
+      "level": 2,
+      "question": "LIST có phân trang không? File tạm có lộ qua LIST không?",
+      "answer": "Chưa phân trang. FileStorage.list_files chỉ liệt kê regular file hợp lệ và sắp tên, loại staging/symlink. Nếu JSON LIST vượt header limit, Server có thể trả HEADER_TOO_LARGE rồi đóng session; đây là giới hạn cần nêu.",
+      "follow_up": "Nâng cấp LIST nhiều file mà giữ tương thích cần thiết kế gì?",
+      "sources": [
+        {
+          "path": "src/server/storage.py",
+          "line": 294,
+          "symbol": "FileStorage.list_files"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 244,
+          "symbol": "FileServer._handle_client"
+        }
+      ]
+    },
+    {
+      "id": "Q024",
+      "topic": "Protocol và luồng byte",
+      "level": 3,
+      "question": "Client và Server có version handshake hoặc xác thực phiên bản từ xa không?",
+      "answer": "Chưa. verify_commits so HEAD Client với metadata Server do người vận hành thu độc lập, đòi full 40-char SHA khớp. Metadata có thể cũ; cần thu lại từ đúng checkout đang chạy. Không gọi đây là attestation của tiến trình từ xa.",
+      "follow_up": "Nếu metadata SHA đúng nhưng Server đã được restart bằng checkout khác thì sao?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 95,
+          "symbol": "verify_commits"
+        },
+        {
+          "path": "scripts/collect_environment.py",
+          "line": 12,
+          "symbol": "main"
+        }
+      ]
+    },
+    {
+      "id": "Q025",
+      "topic": "Concurrency và storage",
+      "level": 1,
+      "question": "Server dùng mô hình đồng thời gì?",
+      "answer": "Bounded thread-per-connection: accept loop nhận socket, tạo một worker cho session, các command trong một session tuần tự. Mặc định tối đa 10 active clients. Nhiều worker dùng chung một FileStorage, không phải mỗi request tạo một Server.",
+      "follow_up": "Một Client idle có cản Client khác không?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 103,
+          "symbol": "FileServer._accept_client"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 187,
+          "symbol": "FileServer._client_worker"
+        }
+      ]
+    },
+    {
+      "id": "Q026",
+      "topic": "Concurrency và storage",
+      "level": 2,
+      "question": "GIL có khiến nhiều thread vô ích không?",
+      "answer": "Không. Với CPython chuẩn, GIL hạn chế thực thi bytecode CPU-bound song song, nhưng chờ socket/file I/O có thể nhả GIL để worker khác chạy. Hashing thư viện có đặc tính riêng. Concurrency I/O có ích nhưng không được từ đó khẳng định CPU scaling tuyến tính.",
+      "follow_up": "Bằng chứng READY gate chứng minh CPU chạy song song hay điều gì?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 187,
+          "symbol": "FileServer._client_worker"
+        },
+        {
+          "path": "scripts/run_concurrent.py",
+          "line": 106,
+          "symbol": "ReadyGate.evidence"
+        }
+      ]
+    },
+    {
+      "id": "Q027",
+      "topic": "Concurrency và storage",
+      "level": 2,
+      "question": "max_clients khác listen backlog thế nào?",
+      "answer": "max_clients giới hạn active application sessions trong dictionary Server; listen backlog là hàng đợi kết nối của OS, không phải số worker cho phép. Repo listen(max(16,2*max_clients)); vượt active limit thì gửi SERVER_BUSY và đóng kết nối.",
+      "follow_up": "Tại sao connect vẫn có thể thành công khi ứng dụng đã đủ 10 Client?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 59,
+          "symbol": "FileServer.start"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 103,
+          "symbol": "FileServer._accept_client"
+        }
+      ]
+    },
+    {
+      "id": "Q028",
+      "topic": "Concurrency và storage",
+      "level": 2,
+      "question": "SERVER_BUSY và FILE_BUSY khác nhau thế nào?",
+      "answer": "SERVER_BUSY là quá số session, fatal vì Server đóng socket; Client cần connect lại. FILE_BUSY là xung đột cùng filename, recoverable và trả trước READY/OK, không gửi payload; có thể dùng session đó cho LIST hoặc retry sau khi lock được nhả.",
+      "follow_up": "Hai download cùng tên có cùng đọc được không?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 90,
+          "symbol": "ServerError"
+        },
+        {
+          "path": "src/server/storage.py",
+          "line": 308,
+          "symbol": "FileStorage.locked"
+        }
+      ]
+    },
+    {
+      "id": "Q029",
+      "topic": "Concurrency và storage",
+      "level": 2,
+      "question": "Global lock có bị giữ suốt lúc truyền không?",
+      "answer": "Không ở đường quản lý chung: Server lock bảo vệ dictionary active clients/workers; FileLockManager._guard bảo vệ thao tác dict _held. Quyền độc quyền filename được giữ bằng token trong lúc I/O, nhưng guard không bị giữ toàn bộ transfer; file khác tên không bị tuần tự hóa bởi guard đó.",
+      "follow_up": "Nếu dùng một global lock quanh mọi upload thì benchmark 10 Client sẽ ra sao?",
+      "sources": [
+        {
+          "path": "src/server/storage.py",
+          "line": 86,
+          "symbol": "FileLockManager.try_acquire"
+        },
+        {
+          "path": "src/server/storage.py",
+          "line": 308,
+          "symbol": "FileStorage.locked"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 103,
+          "symbol": "FileServer._accept_client"
+        }
+      ]
+    },
+    {
+      "id": "Q030",
+      "topic": "Concurrency và storage",
+      "level": 3,
+      "question": "Vì sao lock cần owner và token riêng?",
+      "answer": "Owner=connection_id giúp release_all khi session mất kết nối. Token phân biệt từng lần acquire; một finally muộn của owner cũ không được nhả nhầm lock mới đã được cấp sau cleanup. Đây là chống stale release, không phải quyền truy cập của người dùng.",
+      "follow_up": "UUID token có thay thế mutex bảo vệ _held không?",
+      "sources": [
+        {
+          "path": "src/server/storage.py",
+          "line": 95,
+          "symbol": "FileLockManager.release"
+        },
+        {
+          "path": "src/server/storage.py",
+          "line": 104,
+          "symbol": "FileLockManager.release_all"
+        }
+      ]
+    },
+    {
+      "id": "Q031",
+      "topic": "Concurrency và storage",
+      "level": 2,
+      "question": "Ai nhả lock và xóa .part khi upload bị cắt?",
+      "answer": "Context manager locked có finally nhả token; Server._upload có finally unlink staging; _handle_client cuối cùng release_all(connection_id). Nếu tiến trình chết cứng thì finally không chắc chạy; FileStorage có cleanup staging lúc khởi tạo. Không dùng chung staging cho nhiều Server đang chạy.",
+      "follow_up": "Client mất điện và Server bị kill có cùng cơ chế cleanup không?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 299,
+          "symbol": "FileServer._upload"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 244,
+          "symbol": "FileServer._handle_client"
+        },
+        {
+          "path": "src/server/storage.py",
+          "line": 348,
+          "symbol": "FileStorage.cleanup_staging"
+        }
+      ]
+    },
+    {
+      "id": "Q032",
+      "topic": "Concurrency và storage",
+      "level": 2,
+      "question": "os.replace đảm bảo điều gì? Có bảo đảm mất điện không?",
+      "answer": "Trong điều kiện filesystem/OS phù hợp và staging cùng filesystem, replace publish tên đích nguyên tử; không cho người đọc thấy file đang ghi dở qua đường ứng dụng. Nó không đồng nghĩa dữ liệu đã bền vững sau mất điện. Production Server flush/close nhưng không fsync đường upload này; một UploadSession khác có fsync song không phải đường Server đang dùng.",
+      "follow_up": "Tại sao cùng repo có fsync mà báo cáo vẫn nói không có durable-storage guarantee?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 299,
+          "symbol": "FileServer._upload"
+        },
+        {
+          "path": "src/server/storage.py",
+          "line": 275,
+          "symbol": "FileStorage.commit_upload"
+        },
+        {
+          "path": "src/server/storage.py",
+          "line": 154,
+          "symbol": "UploadSession.commit"
+        }
+      ]
+    },
+    {
+      "id": "Q033",
+      "topic": "Concurrency và storage",
+      "level": 2,
+      "question": "Filename được bảo vệ như thế nào?",
+      "answer": "Server chỉ chấp nhận một tên portable, chặn separator, dấu điều khiển, tên Windows reserved, tên dot/staging, symlink và target không phải regular file. Giới hạn 255 byte UTF-8. Đây là validation giảm path traversal, không phải sandbox hoàn hảo chống tiến trình ngoài thay file đồng thời.",
+      "follow_up": "Vì sao phải đếm byte UTF-8 thay vì chỉ số ký tự?",
+      "sources": [
+        {
+          "path": "src/server/storage.py",
+          "line": 255,
+          "symbol": "FileStorage.path_for"
+        }
+      ]
+    },
+    {
+      "id": "Q034",
+      "topic": "Concurrency và storage",
+      "level": 3,
+      "question": "Một user ngoài chương trình sửa trực tiếp storage có bị file lock chặn không?",
+      "answer": "Không. Lock manager là in-process, áp dụng cho các đường gọi FileStorage của Server này; không phải OS advisory/mandatory lock cho mọi tiến trình. Thay đổi ngoài hệ thống có thể làm sai giả định consistency hoặc TOCTOU; quy trình đo cần storage riêng được kiểm soát.",
+      "follow_up": "Nếu chạy hai tiến trình Server dùng chung storage thì lock có được chia sẻ không?",
+      "sources": [
+        {
+          "path": "src/server/storage.py",
+          "line": 73,
+          "symbol": "FileLockManager"
+        },
+        {
+          "path": "src/server/storage.py",
+          "line": 243,
+          "symbol": "FileStorage.__init__"
+        }
+      ]
+    },
+    {
+      "id": "Q035",
+      "topic": "Concurrency và storage",
+      "level": 3,
+      "question": "Server shutdown xử lý worker thế nào? daemon có đủ không?",
+      "answer": "close đặt stopping, đóng listener, shutdown/close active sockets để unblock I/O, rồi join các worker khác current thread với timeout. daemon không thay thế cleanup có chủ ý. Không tự hứa mọi external I/O hay worker đều kết thúc tức thì chỉ vì đã join có timeout.",
+      "follow_up": "Tại sao không join current thread?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 199,
+          "symbol": "FileServer.close"
+        }
+      ]
+    },
+    {
+      "id": "Q036",
+      "topic": "Concurrency và storage",
+      "level": 3,
+      "question": "Có giới hạn nào ở đường reject SERVER_BUSY cần thừa nhận?",
+      "answer": "Reject có drain bounded tối đa khoảng 1 giây để giảm RST Windows, và được gọi trực tiếp từ accept dispatch. Dưới nhiều kết nối bị từ chối, accept loop có thể tốn thời gian tại đó. Nếu worker.start lỗi, code cleanup rồi raise; có thể thoát serve loop. Đây là khả năng đọc từ code, không phải lỗi đã tái hiện hay metric hiệu năng đã đo.",
+      "follow_up": "Muốn tăng chịu tải vượt 10 Client sẽ ưu tiên thay đổi và đo gì?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 141,
+          "symbol": "FileServer._reject_busy_client"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 103,
+          "symbol": "FileServer._accept_client"
+        }
+      ]
+    },
+    {
+      "id": "Q037",
+      "topic": "Integrity và xử lý lỗi",
+      "level": 1,
+      "question": "TCP checksum khác SHA-256 thế nào?",
+      "answer": "TCP checksum bảo vệ transport theo cơ chế checksum 16-bit và không phải cryptographic file digest. SHA-256 kiểm tra nội dung file ở tầng ứng dụng giữa nguồn và đích sau đường xử lý. Đủ byte không đồng nghĩa đúng nội dung; hash cũng không tự đem lại xác thực.",
+      "follow_up": "Hai file cùng size nhưng khác một byte có qua kiểm tra size không?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 131,
+          "symbol": "verify_checksum"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 299,
+          "symbol": "FileServer._upload"
+        }
+      ]
+    },
+    {
+      "id": "Q038",
+      "topic": "Integrity và xử lý lỗi",
+      "level": 2,
+      "question": "SHA-256 có mã hóa file và ngăn MITM không?",
+      "answer": "Không. SHA-256 là hàm băm, 256 bit biểu diễn 64 hex ký tự, không mã hóa hay chứng minh danh tính. Kẻ tấn công kiểm soát payload và checksum có thể thay cả hai. Cần TLS và xác thực/authorization theo threat model nếu triển khai ngoài mạng tin cậy.",
+      "follow_up": "Hash giống nhau có phải chứng minh toán học tuyệt đối hai file giống nhau không?",
+      "sources": [
+        {
+          "path": "src/common/transfer.py",
+          "line": 41,
+          "symbol": "compare_checksums"
+        },
+        {
+          "path": "src/client/client.py",
+          "line": 131,
+          "symbol": "verify_checksum"
+        }
+      ]
+    },
+    {
+      "id": "Q039",
+      "topic": "Integrity và xử lý lỗi",
+      "level": 2,
+      "question": "Server có bắt buộc checksum upload cho mọi Client không?",
+      "answer": "Client production hiện luôn gửi SHA. Server vẫn nhận request thiếu sha256 để tương thích legacy; khi thiếu chỉ tính hash nhận được và không có expected source hash để đối chiếu. Không tuyên bố mọi legacy upload đã được end-to-end verified.",
+      "follow_up": "Nếu header có sha256 sai định dạng thì trả lỗi ở trước hay sau READY?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 299,
+          "symbol": "FileServer._upload"
+        },
+        {
+          "path": "tests/test_integrity.py",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q040",
+      "topic": "Integrity và xử lý lỗi",
+      "level": 2,
+      "question": "Upload gửi hết byte rồi mất SUCCESS thì có chắc thất bại ở Server không?",
+      "answer": "Không biết. Server có thể đã commit rồi response bị mất. Client phải ghi FAILED/unverified vì không đủ bằng chứng, không khẳng định Server chưa lưu. Protocol chưa có operation idempotency/query-status đảm bảo exactly-once; reconnect/LIST/kiểm tra hoặc retry là quyết định riêng.",
+      "follow_up": "Retry upload cùng tên có gây ghi đè một file đã commit không?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 341,
+          "symbol": "FileClient._upload"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 299,
+          "symbol": "FileServer._upload"
+        }
+      ]
+    },
+    {
+      "id": "Q041",
+      "topic": "Integrity và xử lý lỗi",
+      "level": 2,
+      "question": "Download lỗi có làm hỏng file cũ không?",
+      "answer": "Client viết vào filename.part, chỉ replace đích sau đủ byte, SUCCESS và valid matching hash. Lỗi trước publish sẽ cố xóa part và giữ đích cũ. Không hứa cleanup luôn thành công khi OS từ chối xóa; exception cleanup không được che mất lỗi chính.",
+      "follow_up": "Hai FileClient dùng chung download_dir và filename có an toàn không?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 409,
+          "symbol": "FileClient._download"
+        }
+      ]
+    },
+    {
+      "id": "Q042",
+      "topic": "Integrity và xử lý lỗi",
+      "level": 2,
+      "question": "Client tự reconnect và retry vô hạn không?",
+      "answer": "Không. Fatal error/drop cần connect lại; FILE_BUSY là recoverable nhưng caller quyết định retry. Runner không tự biến một transfer lỗi thành success bằng retry ẩn. Nếu bổ sung retry phải định nghĩa attempted count, backoff, timeout và idempotency.",
+      "follow_up": "Vì sao auto retry có thể làm sai benchmark?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 535,
+          "symbol": "run_safely"
+        },
+        {
+          "path": "src/client/client.py",
+          "line": 90,
+          "symbol": "ServerError"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        }
+      ]
+    },
+    {
+      "id": "Q043",
+      "topic": "Integrity và xử lý lỗi",
+      "level": 2,
+      "question": "Timeout 30 giây có phải tổng thời gian truyền tối đa không?",
+      "answer": "Không, đây là timeout cho socket operation/inactivity theo cấu hình; một file truyền lâu hơn vẫn có thể xong nếu mỗi I/O tiến triển trong ngưỡng. Wall-clock transfer và socket timeout là hai đại lượng khác. Client instance timeout được dùng trong thông báo lỗi.",
+      "follow_up": "Mạng rất chậm nhưng luôn gửi được dữ liệu có thể vượt 30 giây không?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 144,
+          "symbol": "label_error"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 187,
+          "symbol": "FileServer._client_worker"
+        },
+        {
+          "path": "tests/test_client_timeout_label.py",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q044",
+      "topic": "Integrity và xử lý lỗi",
+      "level": 3,
+      "question": "Một FileClient có thể chia sẻ cho nhiều worker không?",
+      "answer": "Không dùng đồng thời. exclusive dùng lock acquire nonblocking để phát hiện một instance bị hai thread thao tác cùng lúc. Runner cấp instance/socket/download folder riêng. Có thể chuyển instance giữa thread nếu không overlap, nhưng không multiplex request trên cùng stream.",
+      "follow_up": "Nếu hai thread cùng receive_header trên một socket thì lỗi gì có thể xảy ra?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 183,
+          "symbol": "FileClient.exclusive"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        }
+      ]
+    },
+    {
+      "id": "Q045",
+      "topic": "Integrity và xử lý lỗi",
+      "level": 2,
+      "question": "checksum_match rỗng có nghĩa false không?",
+      "answer": "Không. true là xác minh khớp; false là xác định mismatch; trống là chưa có đủ bằng chứng/giá trị hợp lệ. status FAILED có nhiều nguyên nhân khác nhau. Không đổi unknown thành mismatch hay tính throughput hợp lệ khi chưa verified.",
+      "follow_up": "Một response thiếu checksum có nhất thiết chứng minh payload sai không?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 196,
+          "symbol": "FileClient.measured_transfer"
+        },
+        {
+          "path": "src/common/measurement.py",
+          "line": 42,
+          "symbol": "Measurement.finish"
+        }
+      ]
+    },
+    {
+      "id": "Q046",
+      "topic": "Integrity và xử lý lỗi",
+      "level": 3,
+      "question": "Memory có tăng theo cả file 50 MB cho mỗi worker không?",
+      "answer": "Production transfer đọc/ghi/hash từng chunk nên working buffers chủ yếu theo số worker và chunk, cộng OS socket/page cache và runtime. Không phải lúc nào O(C×file_size). Nhưng recv_exact có thể giữ n byte nếu caller yêu cầu n lớn, và smoke_test giữ toàn payload trong RAM; không gán đặc tính helper/test cho mọi production path.",
+      "follow_up": "RSS đo trong integrity test có phải RAM riêng của Server không?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 409,
+          "symbol": "FileClient._download"
+        },
+        {
+          "path": "src/common/transfer.py",
+          "line": 50,
+          "symbol": "recv_exact"
+        },
+        {
+          "path": "scripts/smoke_test.py",
+          "line": 25,
+          "symbol": "main"
+        },
+        {
+          "path": "tests/test_sprint3_integrity.py",
+          "line": 97,
+          "symbol": "Sampler"
+        }
+      ]
+    },
+    {
+      "id": "Q047",
+      "topic": "Đo lường và provenance",
+      "level": 1,
+      "question": "Công thức throughput chính xác và đơn vị là gì?",
+      "answer": "Mbps = file_size_bytes×8/(transfer_time_s×1.000.000), chỉ tính trên SUCCESS hợp lệ. B là byte, t là giây. MB/s là byte/giây nên khác Mbps hệ số 8. Fixture MB thập phân khác MiB, chunk KiB nhị phân.",
+      "follow_up": "10.000.000 byte trong 2 giây bằng bao nhiêu Mbps? Đây là bài tính, không phải kết quả benchmark.",
+      "sources": [
+        {
+          "path": "src/common/measurement.py",
+          "line": 8,
+          "symbol": "throughput_mbps"
+        }
+      ]
+    },
+    {
+      "id": "Q048",
+      "topic": "Đo lường và provenance",
+      "level": 1,
+      "question": "Timer bắt đầu và kết thúc ở đâu?",
+      "answer": "Client start ngay trước request, kết thúc sau completion, checksum và rename download; CSV/print sau đo. Upload mở/hash nguồn trước timer, connection/metadata/barrier ngoài timer. Trong khoảng đo vẫn có headers, Server wait tự nhiên, payload, file I/O và streaming hash.",
+      "follow_up": "Đây là tốc độ network thuần hay application completion throughput?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 341,
+          "symbol": "FileClient._upload"
+        },
+        {
+          "path": "src/client/client.py",
+          "line": 409,
+          "symbol": "FileClient._download"
+        },
+        {
+          "path": "src/common/measurement.py",
+          "line": 17,
+          "symbol": "Measurement"
+        }
+      ]
+    },
+    {
+      "id": "Q049",
+      "topic": "Đo lường và provenance",
+      "level": 2,
+      "question": "Vì sao dùng perf_counter thay time.time?",
+      "answer": "perf_counter phù hợp đo khoảng thời gian, độ phân giải cao và tránh dùng wall clock có thể điều chỉnh. Timestamp UTC ISO8601 dùng cho ngày giờ/truy vết, còn duration là hiệu timer. Không so giá trị perf_counter tuyệt đối giữa hai máy.",
+      "follow_up": "Có lấy timestamp Server trừ timestamp Client để đo transfer time chính xác được không?",
+      "sources": [
+        {
+          "path": "src/common/measurement.py",
+          "line": 38,
+          "symbol": "Measurement.start"
+        },
+        {
+          "path": "src/common/measurement.py",
+          "line": 42,
+          "symbol": "Measurement.finish"
+        }
+      ]
+    },
+    {
+      "id": "Q050",
+      "topic": "Đo lường và provenance",
+      "level": 3,
+      "question": "S2 READY gate chứng minh đồng thời bằng cách nào?",
+      "answer": "Worker nhận READY cho first upload rồi cùng chờ barrier trước gửi payload. Gate chỉ qua nếu Server đã dispatch tất cả; evidence kiểm tra mọi READY trước release đầu và các cửa sổ READY/payload-release tới completion có giao chung dương. Server tuần tự có thể nhiều socket queued nhưng không qua gate được.",
+      "follow_up": "Điều này có chứng minh các packet cùng có mặt trên dây hoặc CPU song song không?",
+      "sources": [
+        {
+          "path": "scripts/run_concurrent.py",
+          "line": 106,
+          "symbol": "ReadyGate.evidence"
+        },
+        {
+          "path": "scripts/run_concurrent.py",
+          "line": 138,
+          "symbol": "WorkerClient.read_response"
+        }
+      ]
+    },
+    {
+      "id": "Q051",
+      "topic": "Đo lường và provenance",
+      "level": 3,
+      "question": "Vì sao S2 CSV không dùng trực tiếp so sánh hiệu năng S3?",
+      "answer": "First upload S2 timer bắt đầu trước request và bao gồm chờ READY gate nhân tạo. S3 đồng bộ trước request, không hook READY gate nên không cộng thời gian đó. Giữ S2 cho concurrency evidence, S3 cho benchmark timing; không trừ một số gate ước lượng để sửa raw lịch sử.",
+      "follow_up": "Nếu chỉ nhìn nhiều CONNECTED socket rồi kết luận concurrency thì thiếu gì?",
+      "sources": [
+        {
+          "path": "scripts/run_concurrent.py",
+          "line": 138,
+          "symbol": "WorkerClient.read_response"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        }
+      ]
+    },
+    {
+      "id": "Q052",
+      "topic": "Đo lường và provenance",
+      "level": 2,
+      "question": "UUID các loại có vai trò gì?",
+      "answer": "experiment_id gom cả đợt đo; scenario_id định danh cấu hình; session_id/repetition_index tách lần lặp; environment_id trỏ snapshot môi trường; run_id định danh từng transfer. client_id định danh worker trong session. UUID không xác thực dữ liệu, không phải checksum và không thay commit.",
+      "follow_up": "Muốn đi từ một điểm trên chart về một file raw cần thêm mapping nào?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        },
+        {
+          "path": "src/common/measurement.py",
+          "line": 18,
+          "symbol": "Measurement.__init__"
+        }
+      ]
+    },
+    {
+      "id": "Q053",
+      "topic": "Đo lường và provenance",
+      "level": 2,
+      "question": "Nhiều worker ghi CSV có race không?",
+      "answer": "Mỗi Client ghi CSV riêng, parent hợp nhất raw sau khi futures xong, ghi file mới exclusive. csv_logger bản thân chỉ dành single writer; không tự thread/process safe cho một shared file. Không được đổi thành mọi worker append cùng file mà bỏ đồng bộ.",
+      "follow_up": "CSV có đúng header mà sai num_clients/size thì tại sao vẫn phải FAIL?",
+      "sources": [
+        {
+          "path": "src/common/csv_logger.py",
+          "line": 15,
+          "symbol": "append_result"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 34,
+          "symbol": "write_csv"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 41,
+          "symbol": "validate_row"
+        }
+      ]
+    },
+    {
+      "id": "Q054",
+      "topic": "Đo lường và provenance",
+      "level": 2,
+      "question": "Vì sao giữ FAILED mà không điền throughput bằng 0?",
+      "answer": "FAILED chưa có verified completion và có thể không biết partial bytes, nên một Mbps thành công không xác định. Throughput để trống; source_size là kế hoạch chứ không phải transferred_bytes. Tính mean trên success hợp lệ nhưng báo failures/error rate/completeness cạnh nó.",
+      "follow_up": "Bỏ hết failed rows rồi công bố mean cao gây bias gì?",
+      "sources": [
+        {
+          "path": "src/common/measurement.py",
+          "line": 42,
+          "symbol": "Measurement.finish"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        }
+      ]
+    },
+    {
+      "id": "Q055",
+      "topic": "Đo lường và provenance",
+      "level": 2,
+      "question": "Hai bug review quan trọng của runner đã sửa là gì?",
+      "answer": "Một là so full SHA Client với Server metadata và từ chối mismatch/missing trước worker. Hai là tách smoke/benchmark: smoke PASS chỉ là correctness và acceptance_status NOT_APPLICABLE; benchmark preflight đòi đủ contract. Regression chống false PASS bảo vệ cả hai.",
+      "follow_up": "SHA giống nhau nhưng source chưa commit có đủ cho official mode không?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 95,
+          "symbol": "verify_commits"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 110,
+          "symbol": "validate_acceptance_config"
+        },
+        {
+          "path": "tests/test_benchmark_runner.py",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q056",
+      "topic": "Đo lường và provenance",
+      "level": 2,
+      "question": "Tại sao working tree phải sạch và runtime để ngoài checkout?",
+      "answer": "Cùng commit chưa đủ nếu source khác do local edits. collect_host ghi dirty state; benchmark đòi false rõ ràng. Collector tính cả untracked files nên runtime sinh trong repo cũng có thể làm dirty; để output/fixture/metadata ngoài checkout, không sửa JSON dirty=false để vượt kiểm tra.",
+      "follow_up": "Nếu branch chỉ đổi README mà SHA khác có qua check cùng commit không?",
+      "sources": [
+        {
+          "path": "src/common/environment.py",
+          "line": 17,
+          "symbol": "collect_host"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 110,
+          "symbol": "validate_acceptance_config"
+        }
+      ]
+    },
+    {
+      "id": "Q057",
+      "topic": "Đo lường và provenance",
+      "level": 1,
+      "question": "Smoke PASS, benchmark PASS và test PASS khác nhau thế nào?",
+      "answer": "Test PASS xác nhận các assertions ở môi trường test. Smoke PASS xác nhận lượt thử cấu hình có thể rút gọn; không nghiệm thu. Benchmark PASS là dataset vượt preflight và transfer validations cho cấu hình chính thức, vẫn không tự đóng ticket hoặc thay review/Windows evidence. Linux loopback không trở thành LAN chỉ vì đổi network_type trong JSON.",
+      "follow_up": "Nếu --repeats 1 trên Wi-Fi thì có được công bố official n=5 không?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 110,
+          "symbol": "validate_acceptance_config"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 344,
+          "symbol": "main"
+        }
+      ]
+    },
+    {
+      "id": "Q058",
+      "topic": "Đo lường và provenance",
+      "level": 3,
+      "question": "NaN/inf, size sai nhưng công thức Mbps nhất quán có qua được không?",
+      "answer": "Không: validate_row đối chiếu size fixture, cấu hình, identity, UUID/timestamp, checksum và finite duration/rate; size còn phải khớp biểu diễn byte nguyên. Nếu sửa size và Mbps cùng nhau vẫn phải bị chặn bởi source fixture. Summary đếm lỗi theo cấu hình planned, không nhóm nhầm vào giá trị bị hỏng.",
+      "follow_up": "Vì sao chỉ kiểm tra rate = size×8/time chưa đủ?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 41,
+          "symbol": "validate_row"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 72,
+          "symbol": "summarize"
+        },
+        {
+          "path": "tests/test_benchmark_runner.py",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q059",
+      "topic": "Thống kê và diễn giải",
+      "level": 1,
+      "question": "Có bao nhiêu cấu hình và lượt truyền theo contract?",
+      "answer": "3 số Client × 3 chunk × 3 file =27 cấu hình, 2 hướng=54 nhóm báo cáo. Với đúng 5 repeats có135 session repetitions. Số transfers dự kiến=5×(1+5+10)×3×3×2=1440, không phải 135 transfers. Đây là arithmetic thiết kế, không phải số đo đã quan sát.",
+      "follow_up": "Nhóm 10 Client, một chunk, một file, một direction có bao nhiêu transfer và bao nhiêu repetition?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q060",
+      "topic": "Thống kê và diễn giải",
+      "level": 3,
+      "question": "10 Client ×5 repeats có phải 50 mẫu độc lập không?",
+      "answer": "Có 50 planned transfers mỗi direction/config, nhưng chỉ 5 repetition clusters. Worker cùng một repetition chia sẻ NIC, AP, Server, disk nên tương quan. Báo n_transfer và R riêng; nếu suy luận uncertainty thì dùng statistic per repetition hoặc phương pháp cluster-aware đã review.",
+      "follow_up": "Lấy std/sqrt(50) có thể làm CI quá hẹp thế nào?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 72,
+          "symbol": "summarize"
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q061",
+      "topic": "Thống kê và diễn giải",
+      "level": 2,
+      "question": "Mean, median và sample std nói gì?",
+      "answer": "Mean nhạy outlier, median mô tả vị trí giữa; sample std đo độ phân tán quanh mean với mẫu số n−1. Std không phải error rate hoặc confidence interval. n=0 không có estimate, n=1 không có sample std; ghi NA/null thay vì tự gán 0.",
+      "follow_up": "Hai cấu hình cùng mean nhưng std khác nhau nên trình bày ra sao?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 72,
+          "symbol": "summarize"
+        }
+      ]
+    },
+    {
+      "id": "Q062",
+      "topic": "Thống kê và diễn giải",
+      "level": 3,
+      "question": "Vì sao mean của Mbps không bằng tổng byte chia tổng time?",
+      "answer": "Mean(B_i/t_i) và sum(B_i)/sum(t_i) dùng trọng số khác nhau; với nhiều Client chạy đồng thời, sum t_i còn double-count thời gian chồng lấn. Cần chọn estimand rõ ràng: mean per-transfer rate hoặc goodput theo một common wall-clock window.",
+      "follow_up": "Khi mọi file cùng size, mean rates và total sequential goodput liên quan mean điều hòa thế nào?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 72,
+          "symbol": "summarize"
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q063",
+      "topic": "Thống kê và diễn giải",
+      "level": 3,
+      "question": "Có lấy tổng Mbps từng Client làm aggregate được không?",
+      "answer": "Không mặc định: mỗi Client có khoảng đo riêng, durations không trùng nhau. Định nghĩa hợp lý cho batch là verified SUCCESS bytes toàn batch×8 chia common makespan×1e6, công bố mixed workload và failure accounting. Đây là chỉ số CN21-24 phải triển khai/review, không phải runner hiện đã tính aggregate sẵn.",
+      "follow_up": "Tại sao cộng cả upload+download rồi so với link speed một chiều dễ gây hiểu nhầm?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q064",
+      "topic": "Thống kê và diễn giải",
+      "level": 2,
+      "question": "Makespan hiện đo khoảng nào?",
+      "answer": "Per-repetition: từ trước worker pool đến khi workers cleanup xong; gồm connect, hashing, barrier, transfer, quit. Không bằng transfer_time_s và không đo riêng từng hướng. Parent còn làm CSV/environment/summary sau pool. Total experiment wall clock cũng chụp trước final summary write.",
+      "follow_up": "Có lấy batch makespan để thay từng Client transfer timer trong công thức cũ không?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        }
+      ]
+    },
+    {
+      "id": "Q065",
+      "topic": "Thống kê và diễn giải",
+      "level": 3,
+      "question": "Runner đo upload và download theo hai pha riêng không?",
+      "answer": "Không. Mỗi worker upload rồi download ngay; worker nhanh có thể download trong khi worker khác còn upload. Báo per-direction metrics trong mixed workload, không gọi throughput pha thuần. Raw không có monotonic start/end từng transfer để dựng chính xác active window theo hướng.",
+      "follow_up": "Muốn đo upload-only rồi download-only cần thiết kế lại thí nghiệm như thế nào?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        },
+        {
+          "path": "report/sprint3-benchmark-runbook.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q066",
+      "topic": "Thống kê và diễn giải",
+      "level": 2,
+      "question": "Error rate cần tính thế nào khi thiếu raw rows?",
+      "answer": "Tỷ lệ failed+invalid trên recorded attempts phải đi kèm số planned/recorded/missing và missing rate. Missing không có row có thể biến mất khỏi denominator nếu chỉ đếm CSV. Skipped download là failed planned attempt theo runner, không nhất thiết là network download đã bắt đầu.",
+      "follow_up": "Một worker chết trước khi xuất kết quả thì có được mặc định coi các lượt của nó thành công không?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q067",
+      "topic": "Thống kê và diễn giải",
+      "level": 3,
+      "question": "5 repeats có đủ để khẳng định chunk A tốt hơn B không?",
+      "answer": "Không tự bảo đảm. Cần xem effect size, dispersion, error/completeness, cách chọn batch và đơn vị độc lập; Wi-Fi/caches/order là confounders. Không thấy khác biệt không chứng minh bằng nhau; thấy mean khác không tự chứng minh có ý nghĩa thống kê hay nhân quả.",
+      "follow_up": "Nếu yêu cầu CI/t-test, cần kiểm tra giả định và clustering nào trước?",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q068",
+      "topic": "Thống kê và diễn giải",
+      "level": 2,
+      "question": "Wi-Fi, cache và disk I/O có thể làm sai diễn giải ra sao?",
+      "answer": "Wi-Fi chia sẻ airtime và đổi PHY rate; prehash/upload vừa ghi làm ấm page cache cho download; thứ tự cố định có drift/thermal/background effects; disk/hash CPU cùng nằm trong completion path. Không có trace/counters không xác định bottleneck chỉ từ một rate.",
+      "follow_up": "Tăng chunk mà rate không tăng có thể giải thích theo những giả thuyết nào?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 341,
+          "symbol": "FileClient._upload"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q069",
+      "topic": "Thống kê và diễn giải",
+      "level": 2,
+      "question": "Ba hình cuối cần có những gì để truy vết?",
+      "answer": "Ví dụ chunk-vs-rate, concurrency-vs-goodput/makespan và upload-vs-download: axes/units, điều kiện cấu hình, R/n, meaning of error bars, failures, raw UUID mapping, processed/script revision và lệnh tái tạo. Chỉ nhúng khi CN21-24/25 có nguồn đã audit; không tạo ba đường giả để đủ deliverable.",
+      "follow_up": "Nếu chart có std bars, tại sao không gọi nó là 95% CI?",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q070",
+      "topic": "Thống kê và diễn giải",
+      "level": 3,
+      "question": "Chưa có raw LAN chính thức thì kết luận định lượng thế nào?",
+      "answer": "Chưa kết luận chunk tối ưu, scalability LAN, error rate hoặc upload nhanh hơn download. Có thể trình bày kiến trúc đo và functional/loopback evidence đúng phạm vi. S4-04 vẫn draft/block bởi CN21-24 và CN21-25; giữ ô chưa đo khác 0.",
+      "follow_up": "Thầy yêu cầu chọn best chunk ngay thì nên trả lời dựa bằng chứng thế nào?",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        },
+        {
+          "path": "results/sprint3/samples/README.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q071",
+      "topic": "Demo, bằng chứng và phản biện",
+      "level": 1,
+      "question": "Một kịch bản demo ngắn có kiểm chứng nên đi qua bước nào?",
+      "answer": "Ghi revision và Python/OS; Server LISTENING; connect/LIST; upload file mới; download; verify SHA-256 nguồn/đích; chỉ raw CSV và metadata. Sau đó demo lỗi recoverable như FILE_NOT_FOUND/FILE_BUSY, cuối cùng nói giới hạn và điều kiện chưa đo. Không mở một benchmark 14GB đột xuất khi bảo vệ.",
+      "follow_up": "Nếu không có máy thứ hai hôm bảo vệ, nhãn evidence phải thay thế nào?",
+      "sources": [
+        {
+          "path": "report/sprint3-benchmark-runbook.md",
+          "line": 1,
+          "symbol": ""
+        },
+        {
+          "path": "scripts/smoke_test.py",
+          "line": 25,
+          "symbol": "main"
+        }
+      ]
+    },
+    {
+      "id": "Q072",
+      "topic": "Demo, bằng chứng và phản biện",
+      "level": 2,
+      "question": "Nhìn vào CSV cần kiểm tra gì trước khi đọc cột Mbps?",
+      "answer": "Mode/scope và metadata, commit/dirty, đúng fixture bytes/chunk/client/direction, UUID/repetition/completeness, SUCCESS+checksum và validation_error. Rate chỉ đáng đọc khi phép đo hợp lệ; nhanh nhưng sai checksum không được xem thành công.",
+      "follow_up": "Raw cũ không có run_mode thì có được sửa tay thành benchmark không?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 41,
+          "symbol": "validate_row"
+        },
+        {
+          "path": "results/sprint3/samples/README.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q073",
+      "topic": "Demo, bằng chứng và phản biện",
+      "level": 2,
+      "question": "Phần đóng góp của Nguyệt nên trình bày thế nào?",
+      "answer": "Dẫn các PR/file đã có: nền tảng measurement/logging và concurrent runner, benchmark runner S3-05, fix commit mismatch và phân loại smoke/acceptance; S4-04 là narrative tích hợp pipeline/raw của dependency. Nêu rõ Server/Client/Storage là công việc nhóm; không nhận là tự viết toàn hệ thống hoặc tự chạy LAN chưa có evidence.",
+      "follow_up": "Hãy mở một regression test do phần runner yêu cầu và giải thích trước/sau bug.",
+      "sources": [
+        {
+          "path": "tests/test_benchmark_runner.py",
+          "line": 1,
+          "symbol": ""
+        },
+        {
+          "path": "report/concurrent-csv-validation.md",
+          "line": 1,
+          "symbol": ""
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q074",
+      "topic": "Demo, bằng chứng và phản biện",
+      "level": 3,
+      "question": "Nếu thầy sửa raw num_clients hoặc throughput thành NaN thì sao?",
+      "answer": "Một CSV hỏng không được đưa thẳng vào tính mean. validate_row sẽ báo identity/configuration mismatch hoặc invalid metric; summary account lỗi theo planned configuration. Phải giữ artifact lỗi để audit, không sửa số cho pass. Dữ liệu chính thức vẫn cần pipeline CN21-24 kiểm tra lại đầu vào.",
+      "follow_up": "Nếu thầy thay size và throughput cùng lúc để công thức vẫn đúng thì kiểm tra nào bắt được?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 41,
+          "symbol": "validate_row"
+        },
+        {
+          "path": "tests/test_benchmark_runner.py",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q075",
+      "topic": "Demo, bằng chứng và phản biện",
+      "level": 2,
+      "question": "Nếu kết nối refused hoặc timeout trong demo thì chẩn đoán gì?",
+      "answer": "Refused thường không có listener hoặc bị reject; timeout có thể là routing/firewall/peer stall. Kiểm tra đúng host/port, LISTENING, cùng LAN/VLAN, firewall, Test-NetConnection và slot còn trống. Không đổi checksum/status hoặc tăng timeout vô hạn để che lỗi.",
+      "follow_up": "Có thể phân biệt chắc chắn firewall drop và host down chỉ bằng một timeout không?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 230,
+          "symbol": "FileClient._connect"
+        },
+        {
+          "path": "report/client-guide.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q076",
+      "topic": "Demo, bằng chứng và phản biện",
+      "level": 3,
+      "question": "Nếu hỏi “10 Client là 10 máy thật phải không?” thì trả lời gì?",
+      "answer": "Không. Runner tạo 10 FileClient/socket trên một laptop, đủ kiểm tra Server phục vụ session đồng thời và contention trên cùng NIC. Không mô phỏng 10 host độc lập có RSSI/AP/load riêng. Benchmark chỉ suy rộng trong topology đã đo.",
+      "follow_up": "Muốn nghiên cứu công bằng giữa nhiều laptop Wi-Fi cần bổ sung gì?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q077",
+      "topic": "Demo, bằng chứng và phản biện",
+      "level": 3,
+      "question": "Nếu thầy yêu cầu bảo đảm exactly-once, resume hoặc TLS ngay trong giải thích?",
+      "answer": "Nêu hiện chưa có. Exactly-once cần operation id, durable dedup/status và định nghĩa retry; resume cần offset/version/hash từng vùng; TLS cần certificates/verification và threat model. Đây là hướng mở rộng có trade-off, không được gọi là tính năng đã triển khai.",
+      "follow_up": "Có dùng QUIT thành công làm bằng chứng tất cả file đã durable được không?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 244,
+          "symbol": "FileServer._handle_client"
+        },
+        {
+          "path": "src/client/client.py",
+          "line": 469,
+          "symbol": "FileClient._quit"
+        }
+      ]
+    },
+    {
+      "id": "Q078",
+      "topic": "Demo, bằng chứng và phản biện",
+      "level": 2,
+      "question": "Làm thế nào chứng minh đã hiểu thay vì chỉ đọc thuộc?",
+      "answer": "Tự vẽ luồng header/payload, chỉ đúng hàm start/end/lock/finally, dự đoán kết quả khi ngắt mạng/mismatch và chạy test tương ứng; tự tính units/counts rồi giải thích một raw row qua UUID. Khi không có evidence, nêu giới hạn và phép đo cần làm tiếp.",
+      "follow_up": "Không nhìn tài liệu: tại sao không chèn ERROR giữa payload, tại sao không cộng Mbps, tại sao cùng SHA chưa là attestation?",
+      "sources": [
+        {
+          "path": "src/common/protocol.py",
+          "line": 23,
+          "symbol": "Connection"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 1,
+          "symbol": ""
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q079",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "TCP slow start, RTT và file nhỏ có thể ảnh hưởng benchmark ra sao?",
+      "answer": "File nhỏ có thể bị chi phối bởi request/response, scheduling và giai đoạn tăng congestion window; file lớn dễ amortize fixed overhead hơn. Không có pcap/RTT/cwnd evidence thì không khẳng định slow start là nguyên nhân duy nhất. Kết nối mới ở mỗi repetition cũng là một phần thiết kế.",
+      "follow_up": "Nếu tái dùng một connection cho mọi repetition thì estimand có thay đổi không?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        }
+      ]
+    },
+    {
+      "id": "Q080",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "Nagle/delayed ACK có được tắt trong repo không?",
+      "answer": "Code không cấu hình TCP_NODELAY; hành vi phụ thuộc mặc định OS. Headers nhỏ có thể tương tác Nagle/delayed ACK nhưng không được lấy đó làm giải thích chắc chắn cho mọi outlier. Muốn thử phải chốt config, capture và so bằng experiment có kiểm soát.",
+      "follow_up": "Tắt TCP_NODELAY có tự động làm upload 50 MB nhanh hơn không?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 230,
+          "symbol": "FileClient._connect"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 59,
+          "symbol": "FileServer.start"
+        }
+      ]
+    },
+    {
+      "id": "Q081",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "Có thể suy ra fairness từ aggregate throughput không?",
+      "answer": "Không. Aggregate tốt vẫn có thể một Client chiếm phần lớn băng thông. Cần xem phân phối per-client trong cùng repetition và có thể dùng một metric công bằng được định nghĩa trước; nêu shared NIC/topology. Repo chưa tính fairness index sẵn.",
+      "follow_up": "Nếu thêm Jain index thì phải chọn cùng cửa sổ và các rate hợp lệ thế nào?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 72,
+          "symbol": "summarize"
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q082",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "Thứ tự file có chắc 1 MB rồi 10 MB rồi 50 MB không?",
+      "answer": "Không. files được sorted theo tên; tên test_10MB.bin có thể đứng trước test_1MB.bin. Phải đọc manifest/ordering và source, không suy thứ tự numeric từ danh sách size. Fixed order và prehash có thể gây cache/order confounding.",
+      "follow_up": "Randomize order có phá tái lập không nếu lưu seed và actual ordering?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        },
+        {
+          "path": "scripts/generate_test_files.py",
+          "line": 12,
+          "symbol": "generate_files"
+        }
+      ]
+    },
+    {
+      "id": "Q083",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "Nếu file nguồn đổi sau bước prehash thì chuyện gì xảy ra?",
+      "answer": "Client gửi hash đã tính trước; nếu byte được gửi khác hash, Server với expected SHA sẽ reject và giữ file cũ. Không có snapshot lock nguồn giữa hash và send, nên đây là giả định cần kiểm soát. Runner kiểm tra fixture hash trước repetition nhưng không khóa mọi tiến trình ngoài.",
+      "follow_up": "Nếu source lớn thêm sau declared size, production Client và helper có cùng kiểm tra không?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 341,
+          "symbol": "FileClient._upload"
+        },
+        {
+          "path": "src/common/transfer.py",
+          "line": 66,
+          "symbol": "send_file_data"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        }
+      ]
+    },
+    {
+      "id": "Q084",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "Server log DOWNLOAD SUCCESS nhưng Client log FAILED có mâu thuẫn không?",
+      "answer": "Không nhất thiết. Server chỉ biết đã gửi bytes/completion; Client có thể lỗi disk, nhận không đủ, mất completion hoặc rename thất bại. Không có application ACK sau Client publish. Phải nêu ý nghĩa status tại từng endpoint, không ép log hai bên giống nhau.",
+      "follow_up": "Muốn Server xác nhận Client đã lưu xong phải mở rộng protocol gì?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 348,
+          "symbol": "FileServer._download"
+        },
+        {
+          "path": "src/client/client.py",
+          "line": 409,
+          "symbol": "FileClient._download"
+        }
+      ]
+    },
+    {
+      "id": "Q085",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "“Lock nonblocking nên không thể deadlock” có phải kết luận tuyệt đối không?",
+      "answer": "Không. Nonblocking filename acquisition tránh chu kỳ chờ file lock theo đường đó, nhưng hệ thống còn mutex, socket I/O, joins và external resources. Cần phân tích lock ordering và test timeout/shutdown, không suy an toàn mọi tình huống từ một policy.",
+      "follow_up": "Vì sao không giữ guard rồi chờ network?",
+      "sources": [
+        {
+          "path": "src/server/storage.py",
+          "line": 73,
+          "symbol": "FileLockManager"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 199,
+          "symbol": "FileServer.close"
+        }
+      ]
+    },
+    {
+      "id": "Q086",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "JSON parser thành công có nghĩa header hoàn toàn hợp lệ chưa?",
+      "answer": "Chưa. Parser chỉ kiểm tra decode/object và header bound; command, filename, size, checksum cần validation riêng. encode_header chặn nonfinite khi gửi, còn decoder không thay một schema validator tổng quát. Benchmark còn kiểm tra isfinite trên số đo.",
+      "follow_up": "Vì sao validate_row không chỉ dựa vào status SUCCESS từ Client?",
+      "sources": [
+        {
+          "path": "src/common/protocol.py",
+          "line": 29,
+          "symbol": "Connection.receive_header"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 299,
+          "symbol": "FileServer._upload"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 41,
+          "symbol": "validate_row"
+        }
+      ]
+    },
+    {
+      "id": "Q087",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 2,
+      "question": "Giới hạn max_file_size có phải giới hạn RAM hoặc quota ổ đĩa không?",
+      "answer": "Không. Nó từ chối upload lớn hơn limit trước READY. Nó không reserve disk space, không đặt tổng quota nhiều file và không bảo đảm còn đủ dung lượng cho 1440 transfers. Disk full vẫn có thể xảy ra trong write và phải fail/cleanup.",
+      "follow_up": "Trước ma trận cần dự tính storage bao nhiêu và ai được xóa?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 299,
+          "symbol": "FileServer._upload"
+        },
+        {
+          "path": "src/server/config.py",
+          "line": 13,
+          "symbol": "ServerConfig"
+        },
+        {
+          "path": "report/sprint3-benchmark-runbook.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q088",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "Số 64 KiB của header và chunk có cùng ý nghĩa không?",
+      "answer": "Không. MAX_HEADER_BYTES giới hạn một JSON frame gồm LF, còn chunk_size giới hạn buffer vòng đọc/ghi binary. Cùng mặc định 65536 chỉ là hai lựa chọn khác nhau; đổi Client chunk không đổi wire header limit.",
+      "follow_up": "LIST lớn có được chữa bằng cách tăng --chunk-size Client không?",
+      "sources": [
+        {
+          "path": "src/common/protocol.py",
+          "line": 1,
+          "symbol": ""
+        },
+        {
+          "path": "src/client/client.py",
+          "line": 154,
+          "symbol": "FileClient.__init__"
+        }
+      ]
+    },
+    {
+      "id": "Q089",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 2,
+      "question": "Chạy Server từ thư mục khác thì đường dẫn JSON được hiểu thế nào?",
+      "answer": "load_config lấy config mặc định theo project root, resolve storage_dir/log_file trong JSON tương đối với thư mục file config; CLI overrides được Path resolve từ môi trường gọi. Cần nêu đúng lệnh và cwd để tái lập, không chỉ copy một folder.",
+      "follow_up": "Vì sao chỉ ghi tên storage-dir mà thiếu cwd có thể gây nhầm dữ liệu?",
+      "sources": [
+        {
+          "path": "src/server/config.py",
+          "line": 44,
+          "symbol": "load_config"
+        }
+      ]
+    },
+    {
+      "id": "Q090",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "Tại sao một thay đổi chỉ ở tài liệu vẫn làm SHA mismatch?",
+      "answer": "Check đang so full repository commit, không so riêng source binaries. Đó là policy bảo thủ để chốt cùng revision reproducible; hai commit khác dù runtime trông giống nhau vẫn bị từ chối. Muốn nới thành source fingerprint cần contract mới và audit riêng, không sửa metadata để lách.",
+      "follow_up": "Nếu hai checkout cùng SHA nhưng dirty state khác nhau thì benchmark mode làm gì?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 95,
+          "symbol": "verify_commits"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 110,
+          "symbol": "validate_acceptance_config"
+        }
+      ]
+    },
+    {
+      "id": "Q091",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 2,
+      "question": "Packet Wireshark lớn hơn MTU có chứng minh chunk gửi thành packet lớn không?",
+      "answer": "Không. Capture trên host có thể chịu offload/coalescing như TSO/GSO/GRO, hoặc ở vị trí khác trên đường mạng. Phân biệt host capture và frames thực trên wire; cần ghi vị trí capture và offload setting nếu diễn giải segment size.",
+      "follow_up": "Phân biệt TCP retransmission và app gửi lại toàn file dựa vào đâu?",
+      "sources": [
+        {
+          "path": "src/client/client.py",
+          "line": 341,
+          "symbol": "FileClient._upload"
+        },
+        {
+          "path": "src/common/protocol.py",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q092",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 2,
+      "question": "Ping thất bại có đủ kết luận TCP Server không dùng được không?",
+      "answer": "Không. ICMP có thể bị chặn trong khi TCP port vẫn mở; ping thành công cũng không chứng minh có listener ở port 5000. Kiểm tra TCP bằng Test-NetConnection, LISTENING, IP/route/firewall và response application.",
+      "follow_up": "Vì sao IP đúng nhưng khác VLAN/client isolation vẫn không kết nối được?",
+      "sources": [
+        {
+          "path": "report/client-guide.md",
+          "line": 1,
+          "symbol": ""
+        },
+        {
+          "path": "src/client/client.py",
+          "line": 230,
+          "symbol": "FileClient._connect"
+        }
+      ]
+    },
+    {
+      "id": "Q093",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 2,
+      "question": "UUID, IP và filename có phải cơ chế xác thực người dùng không?",
+      "answer": "Không. Chúng phục vụ định danh/truy vết hoặc routing; không chứng minh quyền upload/download. Repo chưa có login/authorization. SHA file và SHA commit cũng không cấp quyền. Khi bảo vệ phải phân biệt integrity, authenticity và confidentiality.",
+      "follow_up": "Nếu cần nhiều user riêng biệt thì thêm policy ở những bước nào?",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 244,
+          "symbol": "FileServer._handle_client"
+        },
+        {
+          "path": "src/server/storage.py",
+          "line": 255,
+          "symbol": "FileStorage.path_for"
+        }
+      ]
+    },
+    {
+      "id": "Q094",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "Metadata có CPU/RAM vậy đã mô tả đầy đủ thiết bị benchmark chưa?",
+      "answer": "Chưa. Collector ghi tài nguyên OS nhìn thấy, có thể là VM/container; chưa tự ghi đủ model disk, Wi-Fi band/channel/RSSI, AP, power plan và background load. Cần nhật ký vận hành bổ sung; không lấy cấu hình máy khác để lấp trường unknown.",
+      "follow_up": "Thiếu psutil thì collector làm gì và có được tự bịa RAM không?",
+      "sources": [
+        {
+          "path": "src/common/environment.py",
+          "line": 17,
+          "symbol": "collect_host"
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q095",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "Nếu upload thất bại rồi download bị skipped, báo lỗi theo hướng thế nào?",
+      "answer": "Runner tạo một FAILED record cho download dự kiến bị bỏ qua, không có thời gian/rate giả. Báo attempted/planned policy và skipped riêng để người đọc không nghĩ đã có một network download rồi lỗi. Summary failures vẫn phải phản ánh batch không hoàn chỉnh.",
+      "follow_up": "Nếu chỉ giữ các download đã thực sự bắt đầu thì mẫu số planned completeness cần đổi ra sao?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q096",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "Kết quả best chunk từ một file có suy ra mọi size và số Client không?",
+      "answer": "Không. Fixed overhead, CPU/hash, disk/cache và contention có thể làm interaction giữa size, chunk và C. Trình bày theo config/direction, effect size và uncertainty; không gộp tùy ý 1/10/50 MB rồi công bố một winner phổ quát.",
+      "follow_up": "Nếu mean cao hơn nhưng failures cũng cao hơn thì nên đề xuất kết luận gì?",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q097",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 2,
+      "question": "Nếu không có đủ hai sample thành công thì std xử lý thế nào?",
+      "answer": "n=0 không có mean/median/std; n=1 chỉ mô tả được một rate, sample std chưa xác định. Giữ NA/null, kèm failed/missing counts. Không điền std=0 hoặc copy mẫu cũ để đủ n.",
+      "follow_up": "Một config toàn FAIL có được vẽ cột 0 Mbps như một đo throughput thành công không?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 72,
+          "symbol": "summarize"
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q098",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "Có thể dùng combined bytes/makespan để đánh giá đường truyền full-duplex không?",
+      "answer": "Có thể báo combined application goodput nếu định nghĩa rõ cả hai hướng và common window, nhưng không gọi đó là tốc độ vật lý một chiều. Workload có protocol/hash/disk và mixed scheduling. Để nghiên cứu duplex riêng cần thí nghiệm/telemetry phù hợp, không suy từ tổng CSV rates.",
+      "follow_up": "Vì sao makespan giữ setup/hash có thể làm aggregate thấp hơn trực giác?",
+      "sources": [
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q099",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "Phân biệt điều đã chứng minh, giả thuyết và hướng phát triển thế nào?",
+      "answer": "Điều đã chứng minh cần code/test hoặc raw evidence đúng scope; giả thuyết bottleneck cần phép đo xác nhận; hướng phát triển như TLS/resume/selector chưa có trong main. Một câu trả lời tốt chỉ rõ ba mức, không biến ý tưởng thành chức năng đã làm.",
+      "follow_up": "Nếu chưa từng chạy LAN, mở bằng chứng nào để trình bày đúng mức hiện có?",
+      "sources": [
+        {
+          "path": "results/sprint3/samples/README.md",
+          "line": 1,
+          "symbol": ""
+        },
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q100",
+      "topic": "Câu hỏi nâng cao và tình huống",
+      "level": 3,
+      "question": "Nếu thầy đưa một câu hỏi chưa chuẩn bị thì suy luận theo khung nào?",
+      "answer": "Xác định tầng và endpoint, trạng thái trước/sau lỗi, byte/lock/file ownership, timer và evidence cần thiết. Dẫn hàm liên quan, nêu điều chắc từ code rồi phần cần thử nghiệm. Có thể nói chưa có số liệu thay vì phỏng đoán; đề xuất một test có expected result rõ ràng.",
+      "follow_up": "Hãy áp dụng khung đó cho “mất điện ngay sau replace nhưng trước SUCCESS”.",
+      "sources": [
+        {
+          "path": "src/server/server.py",
+          "line": 299,
+          "symbol": "FileServer._upload"
+        },
+        {
+          "path": "src/client/client.py",
+          "line": 341,
+          "symbol": "FileClient._upload"
+        }
+      ]
+    }
+  ]
+}
