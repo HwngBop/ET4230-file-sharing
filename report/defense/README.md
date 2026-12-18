@@ -12,6 +12,7 @@ Mã đối chiếu: main `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`. Bộ này d
 | [Bản đồ repo](repository-map.md) | Module và test nào chứng minh điều gì, chỗ tài liệu lịch sử khác code hiện tại |
 | [Kiểm kê snapshot](source-inventory.json) | Tất cả file tracked của main tham chiếu, dung lượng và SHA-256; không phải inventory raw LAN mới |
 | [S4-04 benchmark results](../sprint4/benchmark-results.md) | Khung báo cáo kết quả; chờ CN21-24 và CN21-25, chưa có số/hình chính thức |
+| [Đối chiếu báo cáo Sprint 4](../sprint4/report-integration.md) | Phân chia nội dung giữa S4-01/S4-02/S4-04; bằng chứng Windows mới từ PR #20 và câu hỏi phản biện |
 | [Kiểm chứng bộ tài liệu](verification.md) | Phạm vi kiểm tra link, dữ liệu câu hỏi, browser và subset tests thực đã chạy |
 
 ## Dùng quiz trên Windows

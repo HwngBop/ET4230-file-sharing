@@ -28,3 +28,9 @@ OK
 ## Phạm vi chưa hoàn tất
 
 S4-04 vẫn **BLOCKED_BY_CN21-24_AND_CN21-25**: chưa có thiết bị/UUID/raw/processed/plots chính thức để điền n, mean/median/std, error rate, quantitative conclusions và ≥3 chart có provenance. Ba vị trí chart trong báo cáo là kế hoạch, không phải ba chart đã tạo. Quiz và lý thuyết không thay evidence performance hoặc review Hưng.
+
+## Cập nhật đối chiếu S4-02
+
+Đọc PR #20 tại `38bd81f512f5a8cfc087e8e90ae94c2a593f64dc`; main vẫn `fc4d43f`. Bổ sung liên kết nguồn cố định, bảng phân chia nội dung và câu hỏi về test không ổn định, metadata demo/clean tree, encoding PowerShell và giới hạn SHA-256. Kết quả Windows được dẫn là báo cáo của tác giả PR, không nhận là đã chạy lại.
+
+Kiểm tra lần cập nhật này: liên kết file cục bộ của các tài liệu sửa đều tồn tại; Markdown fences cân bằng; giữ đủ 27 cấu hình; giữ trạng thái BLOCKED và cả lần pytest lỗi; dựng lại học liệu giữ nguyên byte của quiz/question bank; `git diff --check` qua. Chỉ thay tài liệu, không chạy lại suite runtime hoặc tạo dữ liệu đo mới.

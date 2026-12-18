@@ -4,6 +4,8 @@
 
 Mục tiêu là tự suy luận từ luồng byte, trạng thái, file/lock, timer và bằng chứng. Câu trả lời mẫu chỉ là điểm xuất phát: trước khi bảo vệ cần tự chạy thao tác, chỉ được hàm xử lý và giải thích điều gì xảy ra nếu một bước thất bại. Không tài liệu nào bảo đảm đoán hết câu hỏi; cách hiểu có cấu trúc giúp xử lý câu hỏi mới. Không nhận đã tự chạy phép đo hoặc viết module của thành viên khác khi chưa có thực tế tương ứng.
 
+Cập nhật tài liệu liên quan: [đối chiếu PR #20 và bố cục báo cáo](../sprint4/report-integration.md). Chương S4-02 đang review được dùng làm nguồn bổ sung có ghi revision; không làm thay đổi snapshot mã hoặc trạng thái benchmark LAN.
+
 ## 1. Mở đầu trong 90 giây
 
 “Hệ thống chia sẻ file nhị phân qua TCP/IPv4 với bốn command UPLOAD, DOWNLOAD, LIST, QUIT. TCP cung cấp luồng byte tin cậy có thứ tự nhưng không giữ ranh giới thông điệp. Vì vậy nhóm dùng JSON UTF-8 kết thúc LF cho header và đúng file_size byte cho payload. Server tạo worker theo kết nối, giới hạn số session, khóa độc quyền từng filename và ghi upload vào staging trước khi publish. Client kiểm tra completion và SHA-256, tải vào .part rồi mới rename.

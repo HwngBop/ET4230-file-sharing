@@ -16,7 +16,7 @@ Câu hỏi: với Server cố định 64 KiB, thay đổi chunk Client và số 
 | [Mẫu Sprint 3](../../results/sprint3/samples/README.md) | Smoke loopback, một repetition/config trong batch lịch sử | Benchmark nghiệm thu trên PC Ethernet ↔ laptop Wi-Fi |
 | Raw LAN CN21-25 + pipeline CN21-24 đã review | Nguồn cần thiết cho phần kết quả cuối dưới đây | Chưa được bàn giao ở snapshot này |
 
-Con số 236 pytest PASS được nhắc trong tài liệu của nhánh báo cáo Server là kết quả chức năng được tác giả báo; không dùng làm sample size hiệu năng hoặc thay log Windows/Python 3.11. Dữ liệu chưa có ghi `NOT_MEASURED`/`PENDING`, tuyệt đối không ghi 0, không nội suy từ smoke.
+PR #20 (S4-02), chưa merge, bổ sung báo cáo kiểm chứng Windows 11/Python 3.11.9 trên main `fc4d43f`: lần đầu 235 passed/1 failed, lần hai 236 passed; test Server lỗi ở lần đầu chạy riêng 3 lần đều qua. Đây là kết quả do tác giả tài liệu báo, chưa được chạy lại trong S4-04; không dùng làm sample size hiệu năng hoặc nghiệm thu LAN. Xem [đối chiếu nguồn và bố cục báo cáo](report-integration.md). Dữ liệu chưa có ghi `NOT_MEASURED`/`PENDING`, tuyệt đối không ghi 0, không nội suy từ smoke.
 
 ## 2. Thiết kế thực nghiệm đã chốt
 
