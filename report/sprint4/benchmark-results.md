@@ -87,7 +87,9 @@ Upload không luôn chậm hơn download: 1 Client/16 KiB/50 MB, download 182,04
 
 **Hình 4.** Tổng verified bytes hai chiều / full repetition makespan; mean ± sample SD qua 5 repetitions; panel theo size, đường theo chunk. Nguồn aggregate.csv và repetition manifests; đây là combined application goodput, không đối chiếu trực tiếp với tốc độ NIC một chiều.
 
-Với 50 MB/256 KiB, combined goodput tăng 212,761→266,886 Mbps khi C=1→5, nhưng C=10 đạt 262,615 Mbps, thấp hơn C=5 khoảng 1,6%; makespan tương ứng 3,761/15,015/30,555 s cho khối lượng tăng theo C. Ở 16/64 KiB, combined cũng gần plateau quanh 249–251 Mbps giữa 5 và 10 Client. Dataset gợi ý **5 Client/256 KiB** phù hợp nếu ưu tiên combined goodput file lớn; **1 Client/256 KiB** phù hợp nếu ưu tiên tốc độ một upload lớn. Không gọi đây là cấu hình tối ưu phổ quát hoặc khác biệt có ý nghĩa thống kê khi chưa có kiểm định/CI được chốt.
+Với 50 MB/256 KiB, combined goodput tăng 212,761→266,886 Mbps khi C=1→5, nhưng C=10 đạt 262,615 Mbps, thấp hơn C=5 khoảng 1,6%; makespan tương ứng 3,761/15,015/30,555 s cho khối lượng tăng theo C. Ở 16/64 KiB, combined cũng gần plateau quanh 249–251 Mbps giữa 5 và 10 Client. Khi tăng từ 5 lên 10 kết nối, trung bình giảm 4,271 Mbps nhưng trung vị tăng từ 269,102 lên 270,764 Mbps. Độ lệch chuẩn mẫu giữa các phiên lần lượt là 12,526 và 15,528 Mbps. Với 5 phiên mỗi cấu hình, dữ liệu chưa cho thấy lợi thế rõ ràng của một trong hai mức tải.
+
+Giữ tổng lượng dữ liệu ở 100 MB hai chiều và bộ đệm 256 KiB, một kết nối truyền tệp 50 MB mất trung bình 3,761 giây. Năm kết nối cùng laptop, mỗi kết nối truyền tệp 10 MB, mất 3,003 giây cho cả phiên. Thời gian giảm 20,2% nhưng kích thước từng tệp cũng thay đổi. Cần giữ nguyên danh sách tệp để tách riêng tác động của số kết nối.
 
 ## 5. Biến động, điểm nghẽn và giới hạn
 
@@ -111,3 +113,5 @@ python scripts/analyze_benchmark.py --source results/sprint4/official/source --o
 Chờ Hưng review pipeline, bảng, provenance, diễn giải và việc nghiệm thu raw theo quy trình nhóm trước khi đánh dấu Done. [Bộ ôn bảo vệ](../defense/README.md) được cập nhật để giải thích số liệu thật và giới hạn.
 
 Bản Word/PDF để đọc và ghép báo cáo: [final/README.md](final/README.md). Nội dung được dựng từ cùng processed CSV, có phụ lục 54 nhóm và hình rút gọn theo cấu hình đã ghi; không thêm raw hoặc số đo mới.
+
+[Đối chiếu nhật ký từng luồng](../../results/sprint4/official/worker-audit.txt) xác nhận 720 cặp CSV/JSON khớp với 1.440 lượt truyền. [Mã kiểm tra](../../scripts/audit_worker_evidence.py) chỉ đối chiếu với ZIP, không thêm mẫu vào thống kê.

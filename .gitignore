@@ -40,3 +40,5 @@ Thumbs.db
 
 # Local analysis rendering cache
 results/sprint4/official/processed/.mpl-cache/
+
+/build/reports/

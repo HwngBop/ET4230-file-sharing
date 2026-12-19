@@ -1,35 +1,29 @@
 {
   "experiment_id": "0d359eac-31ec-4af1-b65f-fab529391dd5",
-  "source": "results/sprint4/official/processed",
-  "status": "Pending reviewer acceptance",
   "review": [
     {
       "file": "Bao_cao_TCP_tong_hop",
-      "pages": 15,
-      "font": "Times New Roman",
-      "body_pt": 13,
-      "figures": 4,
+      "pages": 14,
       "statistics_rows": 54,
-      "toc_checked": true
+      "body_pt": 13,
+      "charts": 4
     },
     {
       "file": "S4_04_Nguyet_ket_qua_va_danh_gia",
       "pages": 11,
-      "font": "Times New Roman",
-      "body_pt": 13,
-      "figures": 4,
       "statistics_rows": 54,
-      "toc_checked": true
+      "body_pt": 13,
+      "charts": 4
     }
   ],
   "output_sha256": {
-    "figure-size.png": "1de98d18921422ab59790b2c1adb9b7dfcd89f7373020318ea538e71f743287d",
-    "Bao_cao_TCP_tong_hop.pdf": "ae69efb3e30e189e9709be8ee0dea6677ad09fb98d66a575d9cc2cdd42cfd6d3",
-    "figure-aggregate.png": "49fc4d46c45c406d739d9c3c6dc2453c7c17f7a09b07b18af75ad5057a8d75b0",
-    "S4_04_Nguyet_ket_qua_va_danh_gia.docx": "e348bf81155af6613e282a736af9457b5b6b94e78c05020d02386f7351a75732",
-    "figure-clients.png": "c93c871d78541d79dadd80ae45cc6d9d308b82b69fd9e32c64da9e653a59f74b",
-    "figure-chunk.png": "ece40610b9e80bbcbdeaef08d8d068d6b14110f099ef8cc9628b6203ec403d57",
-    "S4_04_Nguyet_ket_qua_va_danh_gia.pdf": "c4212da38b1cf00b5722e170610cbfc531fb3c0a56bbfed0301dde63ac047ce2",
-    "Bao_cao_TCP_tong_hop.docx": "d9b724b4de42d4e6baa0042063e72a540b3af6b1211c842a5721ad034e78a5c0"
+    "Bao_cao_TCP_tong_hop.docx": "2d32d46be931be897ce40f462c01b9f5c8565e28418deedc02eac35de0f58288",
+    "Bao_cao_TCP_tong_hop.pdf": "ec9e2613e484b3c12c892b0c37087a7f6315a537931986984f5ef51ae009306e",
+    "S4_04_Nguyet_ket_qua_va_danh_gia.docx": "1804edfcc2739d23854cf6e3fe2adc2bebc9c0a2e6272f43c1d5c8f92fdc427c",
+    "S4_04_Nguyet_ket_qua_va_danh_gia.pdf": "941bdd6657fca2b8f80c2895b7dc37310ac6689321cac45f6a5124ca7ef178ad",
+    "figure-aggregate.png": "c4baf267731f11e49d9c74cf1e99eca4b7adf15827ea205f3ef151a9870054fa",
+    "figure-chunk.png": "0561dc1a6dc631bc3467b87cbd7aa7017e9091ae7960327a154a86a819c7da90",
+    "figure-clients.png": "7b544acceed73c3332a8f895281ab1a248fdb80a6f118476c54b567ca44e8495",
+    "figure-size.png": "0e87a26a5338045b6ec588c534341ea72b0090b984adba368373c35b30ed3c00"
   }
 }

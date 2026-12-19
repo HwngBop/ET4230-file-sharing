@@ -1,25 +1,19 @@
-# Bản Word/PDF hoàn thiện để review
+# Báo cáo ET4230
 
-- `Bao_cao_TCP_tong_hop.docx` / `.pdf`: báo cáo tổng hợp 15 trang, từ cơ sở/thiết kế tới benchmark, kết luận và phụ lục.
-- `S4_04_Nguyet_ket_qua_va_danh_gia.docx` / `.pdf`: phần thực nghiệm độc lập 11 trang để ghép vào báo cáo nhóm. Giữ số Bảng 2/3 và A1 như bản tổng hợp để thuận tiện ghép; không đưa cả hai bản vào cùng báo cáo.
+[Báo cáo tổng hợp](Bao_cao_TCP_tong_hop.pdf) gồm 14 trang, có sơ đồ giao thức, bố trí mạng và nhật ký kiểm tra cục bộ. [Bản Word](Bao_cao_TCP_tong_hop.docx) ghi thông tin và phần việc của Hà Như Nguyệt. Danh sách đầy đủ của nhóm do người tổng hợp bổ sung khi ghép bài.
 
-Times New Roman, body 13 pt theo cỡ nội dung chủ yếu của Word tham khảo; A4, lề trái 2,5 cm, phải 2 cm, trên/dưới 2 cm, line spacing 1,15. Bảng 10,5 pt, caption 11 pt. Bố cục được rút gọn cho đề tài TCP, không sao chép lý thuyết/kết quả CSMA/CD từ mẫu. Chưa đọc đầy đủ tài liệu Drive bị chặn tải nên không khẳng định mô phỏng mọi chi tiết của nguồn đó.
+[Phần thực nghiệm](S4_04_Nguyet_ket_qua_va_danh_gia.pdf) gồm 11 trang. [Bản Word riêng](S4_04_Nguyet_ket_qua_va_danh_gia.docx) dùng để ghép vào báo cáo nhóm. Hai bản cùng sử dụng thí nghiệm LAN 0d359eac-31ec-4af1-b65f-fab529391dd5. Dữ liệu kiểm tra cục bộ chỉ minh họa chức năng.
 
-Hai bản dùng dataset LAN 0d359eac-31ec-4af1-b65f-fab529391dd5. Chỉ raw tổng duy nhất; không nối smoke/raw con. Phụ lục 54 nhóm lấy tự động từ statistics.csv, kiểm tới sai số làm tròn 0,0005 Mbps. Hình trong Word là các lát cắt có ghi rõ cấu hình để đọc rõ ở khổ A4; PNG đầy đủ ma trận vẫn ở `results/sprint4/official/processed/`. Cả hai đều chờ Hưng review; trang bìa tổng hợp còn chỗ điền nhóm/giảng viên theo danh sách chính thức.
+## Tái lập
 
-Dựng lại từ gốc repo trong môi trường có python-docx và matplotlib (phiên bản dựng: python-docx 1.2.0, matplotlib 3.10.8):
+Từ thư mục gốc, chạy [quy trình phân tích](../../../results/sprint4/official/README.md) trước. Để kiểm tra nhật ký phụ, truyền đường dẫn đến ZIP gốc được bàn giao. Bước này độc lập với bước tính thống kê.
 
 ```powershell
+python scripts/audit_worker_evidence.py ET4230_BENCHMARK_FINAL.zip
+python -m pip install python-docx==1.2.0
 python scripts/build_final_report.py
 ```
 
-Xuất PDF từ Word hoặc LibreOffice. Mục lục dùng số trang đã đối chiếu PDF, không phải trường tự cập nhật trong Word. Nếu sửa nội dung hoặc thay font/máy làm đổi phân trang, xuất PDF trước, rồi dùng PyMuPDF để cập nhật chỉ mục:
+Script dùng hai DOCX đã biên tập làm mẫu, đối chiếu 54 hàng phụ lục với statistics.csv và dựng lại bốn biểu đồ từ repetitions.csv và aggregate.csv. Kết quả nằm trong build/reports. Bản dùng để kiểm tra chạy với Matplotlib 3.10.8. Nếu thay dữ liệu, cần rà lại nội dung diễn giải trước khi xuất.
 
-```powershell
-python scripts/build_final_report.py --index-from-pdf
-python scripts/build_final_report.py
-```
-
-Xuất lại PDF, đối chiếu mục lục; lặp nếu số trang thay đổi. Trong Word có thể thay mục lục tĩnh bằng mục lục tự động theo Heading 1/2 khi nhóm chỉnh sửa bản tổng hợp. Không dùng số trang cũ nếu đã đổi layout.
-
-`verification.json` lưu hash bản giao và kết quả kiểm font, 54 dòng, 4 ảnh, số trang/mục lục. Đây là kiểm định dạng và đối chiếu nội dung, không thay review khoa học. `page-index.json` là chỉ mục trang cho lần dựng hiện tại.
+Trong Word, cập nhật mục lục sau khi sửa hoặc ghép chương rồi xuất PDF. page-index.json ghi số trang của PDF hiện tại. verification.json lưu SHA-256 của các bản giao. [Kết quả đối chiếu nhật ký](../../../results/sprint4/official/worker-audit.txt) và [báo cáo phương pháp](../benchmark-results.md) đi kèm để phục vụ review.
