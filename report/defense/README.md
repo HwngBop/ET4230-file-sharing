@@ -7,11 +7,11 @@ Mã đối chiếu: main `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`. Bộ này d
 | Tài liệu | Mục đích |
 | --- | --- |
 | [Sổ tay bảo vệ](defense-guide.md) | Nền tảng mạng/TCP, framing, upload/download, thread/lock, integrity, measurement, thống kê, demo và giới hạn |
-| [100 câu hỏi có lời giải](question-bank.md) | Câu trả lời mẫu, câu hỏi truy vấn tiếp, file/hàm dẫn chứng; ba mức độ sâu |
+| [101 câu hỏi có lời giải](question-bank.md) | Câu trả lời mẫu, câu hỏi truy vấn tiếp, file/hàm dẫn chứng; ba mức độ sâu |
 | [Quiz vấn đáp offline](quiz.html) | Lọc chủ đề/độ sâu, tìm kiếm, thi thử 10 câu/10 phút, tự chấm, lưu ghi chú/câu cần ôn |
 | [Bản đồ repo](repository-map.md) | Module và test nào chứng minh điều gì, chỗ tài liệu lịch sử khác code hiện tại |
 | [Kiểm kê snapshot](source-inventory.json) | Tất cả file tracked của main tham chiếu, dung lượng và SHA-256; không phải inventory raw LAN mới |
-| [S4-04 benchmark results](../sprint4/benchmark-results.md) | Khung báo cáo kết quả; chờ CN21-24 và CN21-25, chưa có số/hình chính thức |
+| [S4-04 benchmark results](../sprint4/benchmark-results.md) | Kết quả LAN 1.440 lượt, 54 nhóm, 4 hình và pipeline tái lập; chờ Hưng review |
 | [Đối chiếu báo cáo Sprint 4](../sprint4/report-integration.md) | Phân chia nội dung giữa S4-01/S4-02/S4-04; bằng chứng Windows mới từ PR #20 và câu hỏi phản biện |
 | [Kiểm chứng bộ tài liệu](verification.md) | Phạm vi kiểm tra link, dữ liệu câu hỏi, browser và subset tests thực đã chạy |
 
@@ -33,7 +33,7 @@ Mở `http://127.0.0.1:8765/report/defense/quiz.html`; khi xong Ctrl+C để d�
 
 ## Tạo lại học liệu
 
-`question-bank.json` là nội dung nguồn của100 câu. Chỉnh nội dung/nguồn tại đó, rồi từ gốc repo chạy:
+`question-bank.json` là nội dung nguồn của101 câu. Chỉnh nội dung/nguồn tại đó, rồi từ gốc repo chạy:
 
 ```powershell
 python scripts/build_defense_materials.py
@@ -43,4 +43,4 @@ Script chỉ dựng `quiz.html` và `question-bank.md` từ nội dung học li�
 
 ## Tình trạng deliverable
 
-Bộ ôn có thể dùng ngay. **S4-04 chưa Done**: chưa có raw LAN chính thức được audit hoặc processed/plots đã review trên snapshot repo. Không nhúng hình giả, không đổi nhãn smoke/test thành benchmark, không nhận đã tự chạy LAN nếu chưa có bằng chứng. Hưng cần review kết quả cuối sau khi dependency được bàn giao.
+Bộ ôn và kết quả phân tích LAN có thể review. Dataset `0d359eac-31ec-4af1-b65f-fab529391dd5` được bàn giao qua ZIP: chỉ raw tổng 1.440 lượt, 135 session, 0 lỗi quan sát; summary đối chiếu khớp. Script, processed CSV, bốn hình và provenance đã có. **Chưa tự đánh dấu Done** trước Hưng review; không nhận đã tự chạy LAN, không gộp smoke vào số liệu.

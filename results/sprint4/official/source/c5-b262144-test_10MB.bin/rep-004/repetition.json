@@ -1,0 +1,41 @@
+{
+  "scenario_id": "c5-b262144-test_10MB.bin",
+  "repetition_index": 4,
+  "session_id": "bd943ba6-7d31-45a5-be97-c0b7eb734760",
+  "environment_id": "2ce3f50e-461f-43e6-9d72-550aa88be2ba",
+  "makespan_s": 2.8993918999995003,
+  "run_mode": "benchmark",
+  "status": "PASS",
+  "workers": [
+    {
+      "client_id": "client-01",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    },
+    {
+      "client_id": "client-02",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    },
+    {
+      "client_id": "client-03",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    },
+    {
+      "client_id": "client-04",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    },
+    {
+      "client_id": "client-05",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    }
+  ]
+}

@@ -31,7 +31,7 @@ Theo mục 10 của chương tại revision nêu trên:
 | Demo upload/download với Client chunk 16/64/256 KiB đều SHA-256 MATCH | Bằng chứng chức năng loopback do tác giả báo; không chứng minh chunk tối ưu |
 | Số đo loopback một lần và hash minh họa | Không đưa vào mean/std của benchmark LAN, không đổi nhãn thành nghiệm thu |
 
-Đây là đối chiếu nội dung PR, không phải log test mới do phần S4-04 tự chạy. Chưa thấy bàn giao được review của CN21-24 hoặc raw LAN được audit của CN21-25; trạng thái kết quả cuối vẫn BLOCKED.
+Đây là đối chiếu nội dung PR, không phải log test mới do phần S4-04 tự chạy. Sau lần đối chiếu PR #20, nhóm đã bàn giao ZIP benchmark LAN `0d359eac-31ec-4af1-b65f-fab529391dd5` và giao bổ sung pipeline phân tích. [Kết quả S4-04](benchmark-results.md) đã cập nhật từ raw tổng duy nhất, đang chờ Hưng review; không tự xác nhận trạng thái nghiệm thu Jira.
 
 ## Điểm cần giải thích khi bảo vệ
 

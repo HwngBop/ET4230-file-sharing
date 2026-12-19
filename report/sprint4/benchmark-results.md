@@ -1,150 +1,111 @@
-# S4-04 — Kết quả benchmark và diễn giải thống kê
+# S4-04 — Kết quả benchmark LAN và diễn giải thống kê
 
-**Trạng thái: DRAFT — BLOCKED_BY_CN21-24_AND_CN21-25.**
+**Trạng thái: kết quả đã phân tích, chờ Hưng review.** Dataset được bàn giao trực tiếp trong `ET4230_BENCHMARK_FINAL.zip`; không còn dùng smoke để thay dữ liệu thực nghiệm. Việc nhận dataset và phân tích không tự xác nhận các task Jira dependency đã được nghiệm thu.
 
-Nguồn mã đối chiếu: main `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`. Bản này chuẩn bị phần trình bày S4-04; chưa phải báo cáo kết quả hiệu năng cuối. Tại snapshot này chưa thấy raw benchmark LAN chính thức được audit (CN21-25) hoặc script phân tích/processed CSV/plots đã review (CN21-24). Không thay thế hai dependency bằng một pipeline khác trong S4-04.
+## 1. Dữ liệu, thiết kế và kiểm tra
 
-## 1. Câu hỏi nghiên cứu và trạng thái bằng chứng
+Dùng duy nhất `benchmark/0d359eac-31ec-4af1-b65f-fab529391dd5/raw.csv` của ZIP. Bản sao byte gốc nằm ở [source/raw.csv](../../results/sprint4/official/source/raw.csv). Không nối raw con hoặc smoke. Experiment UUID: **0d359eac-31ec-4af1-b65f-fab529391dd5**; thời điểm raw bắt đầu 19/12/2026 04:29 UTC; mã hai phía `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`, metadata ghi clean tree và `commit_check=MATCH`.
 
-Câu hỏi: với Server cố định 64 KiB, thay đổi chunk Client và số Client ảnh hưởng như thế nào đến application throughput, độ phân tán, tỷ lệ lỗi và thời gian hoàn thành của cùng khối lượng file? Upload và download khác nhau ra sao trong workload thực tế?
+Ma trận 1/5/10 Client × 16/64/256 KiB Client buffer × 1/10/50 MB thập phân, upload và download, **5 session repetitions/config**. Server chunk giữ 64 KiB. Mỗi worker upload rồi download; các worker có thể ở khác hướng cùng lúc: đây là mixed workload, không phải hai pha thuần một chiều. Thứ tự batch cố định clients → chunk → filename → repetition.
 
-| Bằng chứng | Có thể kết luận | Không thể kết luận |
+Kết quả kiểm tra: **27 cấu hình, 54 nhóm cấu hình×hướng, 135 session, 1.440 run_id duy nhất; 1.440 SUCCESS, 0 FAILED, 0 invalid, 0 missing**, checksum flag đều true, byte count khớp, duration/Mbps finite và đúng công thức. Mỗi nhóm có n=5/25/50 transfer theo C=1/5/10, nhưng chỉ R=5 repetitions. Không gọi 50 transfer là 50 lần lặp độc lập. Pipeline kiểm metadata/UUID/run_mode, completeness và so [summary.json](../../results/sprint4/official/source/summary.json): mọi mean/median/sample std/error rate/count và tổng repetition makespan khớp trong tolerance 1e-9. [Bảng đối chiếu](../../results/sprint4/official/processed/summary-comparison.csv).
+
+Checksum flag là kết quả verifier lúc truyền được lưu trong raw, không phải lần hash lại payload trong bước phân tích: ZIP không cần chứa file nhị phân nguồn/tải về. Manifest chứa fixture SHA-256 và liên kết run/session/environment. Hash artifact bảo vệ việc đối chiếu dữ liệu, không phải chứng thực từ xa quá trình Server.
+
+## 2. Thiết bị và điều kiện
+
+| Thuộc tính | Laptop Client | PC Server |
 | --- | --- | --- |
-| Test chức năng / pytest PASS | Những kịch bản được test đã qua ở revision/môi trường ghi trong log | Ma trận hiệu năng LAN đã được đo đủ |
-| LAN smoke 1/10 Client, nếu được bàn giao | Đường đi mạng và chức năng của đúng lượt smoke | Mean/std của ít nhất 5 repeats/config hoặc chunk tối ưu |
-| [Mẫu Sprint 2](../../results/sprint2-samples/README.md) | Dispatch/I/O concurrency trên loopback có bằng chứng READY gate | Throughput LAN; upload đầu còn bao gồm gate wait |
-| [Mẫu Sprint 3](../../results/sprint3/samples/README.md) | Smoke loopback, một repetition/config trong batch lịch sử | Benchmark nghiệm thu trên PC Ethernet ↔ laptop Wi-Fi |
-| Raw LAN CN21-25 + pipeline CN21-24 đã review | Nguồn cần thiết cho phần kết quả cuối dưới đây | Chưa được bàn giao ở snapshot này |
+| OS string nguyên bản | Windows-10-10.0.26200-SP0 | Windows-10-10.0.26300-SP0 |
+| Python | 3.11.18 | 3.11.18 |
+| CPU OS-visible | Intel64 Family 6 Model 126 Stepping 5 | Intel64 Family 6 Model 151 Stepping 5 |
+| Logical CPU | 8 | 12 |
+| RAM bytes (~GiB) | 16.934.588.416 (~15,77) | 34.164.097.024 (~31,82) |
+| Kết nối theo metadata | Wi-Fi | Ethernet |
+| IP socket / port | 192.168.1.215 | 192.168.1.115:5000 |
+| Buffer ứng dụng | 16/64/256 KiB | 64 KiB cố định |
 
-PR #20 (S4-02), chưa merge, bổ sung báo cáo kiểm chứng Windows 11/Python 3.11.9 trên main `fc4d43f`: lần đầu 235 passed/1 failed, lần hai 236 passed; test Server lỗi ở lần đầu chạy riêng 3 lần đều qua. Đây là kết quả do tác giả tài liệu báo, chưa được chạy lại trong S4-04; không dùng làm sample size hiệu năng hoặc nghiệm thu LAN. Xem [đối chiếu nguồn và bố cục báo cáo](report-integration.md). Dữ liệu chưa có ghi `NOT_MEASURED`/`PENDING`, tuyệt đối không ghi 0, không nội suy từ smoke.
+Nguồn: [experiment](../../results/sprint4/official/source/experiment.json) và các environment/repetition manifests cùng thư mục. Client IP trong experiment là `unknown`, còn environment và worker socket ghi 192.168.1.215; không tự sửa metadata gốc. OS string không tự suy thành tên thương mại Windows. Không có model ổ đĩa, RSSI/band/channel/AP/link speed, CPU/disk counters, cache-reset log hay pcap đủ để xác nhận bottleneck vật lý. Giá trị CPU/RAM là OS-visible theo collector.
 
-## 2. Thiết kế thực nghiệm đã chốt
+## 3. Chỉ số và cửa sổ thời gian
 
-- PC Server Ethernet; laptop Client Wi-Fi; Python 3.11, môi trường `et4230`; hai checkout cùng full commit SHA và clean tree.
-- Server chunk cố định **65536 byte**. Client chunk **16384/65536/262144 byte** (16/64/256 KiB).
-- **1/5/10 Client**, fixture **1.000.000/10.000.000/50.000.000 byte** (MB thập phân), upload + download, tối thiểu 5 repetitions độc lập/config.
-- [`run_benchmark.py`](../../scripts/run_benchmark.py): `--mode benchmark`; barrier trước request, ngoài transfer timer. `--mode smoke` có `acceptance_status=NOT_APPLICABLE` ngay cả khi PASS.
-- Mỗi repetition một session/environment, mỗi worker một socket/Client/CSV, file remote và thư mục download riêng. Runner không tự xóa storage Server.
-- Thứ tự hiện tại: số Client → chunk → tên file sắp chữ → repetition. Trong mỗi worker: upload rồi download. Hai hướng có thể chồng nhau giữa các worker; đây là **mixed workload**, không phải hai pha thuần upload và download tách rời.
+**Per-client application throughput**: `8 × file_size_bytes / (1.000.000 × transfer_time_s)` Mbps. Timer Client từ trước request đến completion, kiểm checksum và rename download. Không gồm source prehash upload, setup connection, start barrier, metadata và CSV. Không tương đương MB/s, wire rate, hoặc tốc độ ghi đĩa bền vững.
 
-Với đúng 5 repeats: 27 cấu hình, 54 nhóm cấu hình×hướng, **135 session repetitions**, và **1440 lượt truyền dự kiến** khi đủ cả upload/download: `5 × (1+5+10) × 3 chunks × 3 files × 2`. Đây là số đếm theo thiết kế, không phải số đo đã thu được. Nếu chạy nhiều hơn 5 repeats phải công bố R thực tế.
+[statistics.csv](../../results/sprint4/official/processed/statistics.csv) tính mean, median và **sample standard deviation (ddof=1)** trên SUCCESS hợp lệ từng cấu hình×hướng; [bảng đầy đủ 54 dòng](../../results/sprint4/official/processed/statistics.md). Error rate = FAILED/recorded attempted, giữ failure trong mẫu số; invalid evidence làm pipeline dừng, không âm thầm bỏ dòng. Missing báo riêng và cũng làm pipeline dừng. Error rate quan sát ở mọi nhóm là **0%**, không chứng minh xác suất lỗi bằng 0 ngoài lần đo này.
 
-### Thiết bị và điều kiện mạng chính thức
+Worker cùng session chia sẻ mạng/Server nên phụ thuộc nhau. Biểu đồ vẽ mean của 5 **repetition means**, error bar là sample SD giữa 5 repetition means, **không phải CI**, không dùng pooled transfer std làm sai số giữa các lần chạy. Vì dataset đầy đủ và cùng số worker mỗi repetition, mean hai cách bằng nhau; std hai cách khác nhau. [repetitions.csv](../../results/sprint4/official/processed/repetitions.csv) chứa cả hai hướng và combined, session/environment UUID; [transfers.csv](../../results/sprint4/official/processed/transfers.csv) giữ từng run_id/client_id. Client-01 ở session khác không mặc định là cùng một thiết bị độc lập.
 
-| Thuộc tính | PC Server | Laptop Client | Nguồn phải đối chiếu |
-| --- | --- | --- | --- |
-| OS / Python patch / Conda | NOT_MEASURED | NOT_MEASURED | metadata hai máy |
-| CPU / logical cores / RAM | NOT_MEASURED | NOT_MEASURED | metadata, không lấy cấu hình container thay máy thật |
-| Model ổ đĩa, vị trí storage, free disk | NOT_MEASURED | NOT_MEASURED | nhật ký vận hành; collector chưa ghi đủ thông tin đĩa |
-| NIC / link speed; Wi-Fi band/channel/RSSI/AP | NOT_MEASURED | NOT_MEASURED | công cụ OS/AP + nhật ký; không suy ra từ trường network_type |
-| Network type | Chờ xác nhận Ethernet thực | Chờ xác nhận Wi-Fi thực | snapshot + kiểm tra vận hành |
-| IP / port | NOT_MEASURED | NOT_MEASURED | metadata + địa chỉ socket |
-| Commit / dirty / UUID | PENDING | PENDING | HEAD SHA, manifest, environment |
-| Client/Server chunk | Server 65536 theo thiết kế | 16384/65536/262144 theo thiết kế | CLI, LISTENING, metadata và raw |
-| Nguồn điện, tác vụ nền, cache, thời gian batch | NOT_MEASURED | NOT_MEASURED | nhật ký vận hành |
+**Combined verified batch goodput** mỗi repetition = `8 × tổng byte SUCCESS upload+download / (1.000.000 × makespan_s)`. Makespan lấy từ repetition.json, từ trước tạo worker pool tới cleanup; có connect, prehash, barrier, hai hướng và worker cleanup. Không cộng các Mbps riêng có cửa sổ khác nhau. Chia riêng upload/download bytes cho cùng makespan chỉ là đóng góp theo hướng trong mixed batch, không phải throughput pha thuần upload/download. Không cộng lặp makespan hai hướng. [aggregate.csv](../../results/sprint4/official/processed/aggregate.csv) tính thống kê combined qua R=5.
 
-## 3. Hợp đồng provenance để điền kết quả
+`summary.total_wall_clock_s = 952,9997212 s` là thời gian toàn experiment theo runner, rộng hơn tổng các cửa sổ transfer; không dùng nó thay makespan từng config hoặc suy active per-direction window từ timestamp không đầy đủ. Tất cả cửa sổ đo là phía Client; không so perf_counter giữa hai máy.
 
-CN21-25 bàn giao raw, experiment/environment/repetition/worker manifests, log và audit record. CN21-24 bàn giao script entrypoint, revision, lệnh tái tạo chính xác, processed CSV, plots và cách lọc/nhóm. Không tự đoán tên script hay tạo link giả đến đường dẫn chưa tồn tại.
+## 4. Kết quả chính
 
-| Mục | Giá trị hiện tại |
-| --- | --- |
-| Raw LAN artifact / SHA-256 / nơi lưu | PENDING_CN21-25 |
-| experiment_id / environment_id / session_id / run_id được sử dụng | PENDING_CN21-25 |
-| Audit record và người duyệt raw | PENDING_CN21-25 |
-| Script CN21-24 + commit + command + dependency versions | PENDING_CN21-24 |
-| Processed CSV + hash + schema | PENDING_CN21-24 |
-| Plot files + hash + mapping đến processed/raw UUID | PENDING_CN21-24 |
-| Hưng review báo cáo cuối | PENDING |
+Bảng dưới trích file **50 MB**, Mean ± pooled transfer sample SD, Mbps; median và toàn bộ cấu hình ở bảng 54 dòng. Mỗi ô U/D có n=5/25/50 theo số Client; R=5, error rate=0%.
 
-Chuỗi truy vết phải là **hình/caption → dòng processed → tập run_id/repetition_index → raw + environment/experiment UUID → cùng commit và điều kiện LAN**. UUID định danh, không chứng minh toàn vẹn hoặc xác thực; cần lưu hash artifact và audit. SHA commit trong metadata là snapshot do người vận hành thu, không phải attestation từ tiến trình Server qua protocol.
+| C | KiB | Upload mean ± std | Download mean ± std | Combined goodput mean (Mbps) | Makespan mean (s) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 16 | 141,062 ± 5,032 | 182,048 ± 2,663 | 155,893 | 5,134 |
+| 1 | 64 | 184,452 ± 17,230 | 181,470 ± 3,123 | 176,577 | 4,539 |
+| 1 | 256 | 270,588 ± 11,906 | 183,333 ± 4,791 | 212,761 | 3,761 |
+| 5 | 16 | 53,465 ± 2,190 | 47,841 ± 1,447 | 248,264 | 16,117 |
+| 5 | 64 | 56,653 ± 1,789 | 46,319 ± 5,723 | 250,460 | 16,067 |
+| 5 | 256 | 60,554 ± 6,936 | 50,267 ± 2,387 | 266,886 | 15,015 |
+| 10 | 16 | 28,906 ± 0,890 | 22,384 ± 1,063 | 248,648 | 32,195 |
+| 10 | 64 | 29,409 ± 1,237 | 22,431 ± 0,820 | 251,484 | 31,837 |
+| 10 | 256 | 31,422 ± 4,207 | 23,819 ± 1,591 | 262,615 | 30,555 |
 
-Trước khi dùng một dataset: kiểm tra `run_mode=benchmark`, cấu hình, SHA/dirty/Python/mạng, các UUID hợp lệ/không trùng, operation dự kiến, checksum, finite timing/Mbps, số repetition và mọi failure/missing record. Không loại cả experiment FAIL để làm error rate đẹp. Raw thiếu một phần không được bù bằng mẫu giả; ghi riêng số planned, recorded, invalid, skipped và missing.
+### Số Client
 
-## 4. Đơn vị phân tích, n và công thức
+![Ảnh hưởng số Client](../../results/sprint4/official/processed/clients.png)
 
-### Per-client throughput và n
+**Hình 1.** Per-client throughput theo C, giữ file size/chunk cố định ở mỗi panel; tách upload/download. Đơn vị Mbps; điểm=mean của R=5 repetition means, bar=sample SD giữa repetitions; n transfer/hướng=5/25/50, không failure/missing. Nguồn: experiment UUID ở mục 1 → repetitions.csv → run_id trong transfers.csv; input/output hashes và script hash ở provenance.json.
 
-Mỗi transfer thành công hợp lệ có `r_i = 8B_i/(10^6 t_i)` Mbps, t là request đến completion+checksum (+rename download). Upload source hashing, connection setup, barrier wait và CSV nằm ngoài t. Không nhầm Mbps với MB/s; không coi đây là wire bit rate hoặc durable disk write throughput.
+Với 50 MB/256 KiB, tăng 1→5→10 Client làm upload mỗi Client giảm 270,588→60,554→31,422 Mbps, download giảm 183,333→50,267→23,819 Mbps. Nhiều kết nối chia sẻ tài nguyên, không nhân băng thông mỗi Client. Tổng lượng byte batch cũng tăng theo C, nên makespan tăng không tự chứng minh Server xử lý tuần tự.
 
-Với C Client và R repetitions, mỗi nhóm size×chunk×C×direction có **R×C planned transfers**; R=5 thì là 5/25/50. Nhưng C worker trong cùng repetition chia sẻ Wi-Fi/Server nên các transfer **không độc lập**. “Độc lập” của runner là session/UUID mới; còn độc lập thống kê giữa repetitions vẫn là giả định cần xem xét cache, thứ tự và drift. Báo `R_planned`, `R_observed`, `R_complete`, `n_attempted`, `n_success`, `n_failed`, `n_invalid`, `n_missing` và unit of analysis. Không gọi 50 Client-transfers là 50 repetitions độc lập.
+### Chunk size
 
-Bảng per-client mô tả mean/median/sample std trên những transfer SUCCESS hợp lệ. Mean = sum(r)/n; median là trung vị; sample std = sqrt(sum((r-mean)^2)/(n-1)). Với n=0: không có estimate; n=1: std `NA`, không ghi 0 để ngụ ý ổn định. Luôn đưa error rate cạnh mean thành công để tránh survivor bias.
+![Ảnh hưởng chunk](../../results/sprint4/official/processed/chunk.png)
 
-Để diễn giải biến thiên giữa lần chạy, CN21-24 cần xuất thêm một statistic per repetition (ví dụ mean per-client throughput hoặc aggregate goodput theo định nghĩa bên dưới), rồi tính mean/median/std qua R repetition tương ứng. Không gộp hai loại std vào một cột. Không tự tính CI như thể các worker độc lập; nếu cần CI, nhóm phân tích phải chốt phương pháp theo repetition, n nhỏ và giả định rõ ràng. 5 repeats là tối thiểu của contract, không bảo đảm ý nghĩa thống kê hoặc phân phối chuẩn.
+**Hình 2.** Client buffer 16/64/256 KiB, Server cố định 64 KiB; cùng định nghĩa điểm/error bar/n/provenance như Hình 1. Panel giữ C và size; không trộn các kích thước file thành một mean.
 
-### Failure accounting
+Một Client/50 MB: upload 256 KiB đạt 270,588 so với 141,062 Mbps ở 16 KiB (tăng khoảng 91,8%). Download cùng cấu hình gần 181–183 Mbps, không có lợi ích lớn tương tự. Ở 5/10 Client, lợi ích upload của chunk lớn nhỏ hơn về mức tuyệt đối. Giảm số syscall/vòng lặp là cơ chế khả dĩ, chưa được profile để xác nhận nhân quả; không khẳng định chunk lớn luôn tốt nhất cho mọi môi trường.
 
-`error_rate = (recorded FAILED + invalid recorded rows) / recorded attempted rows`, với mỗi row chỉ đếm một lần. Ngoài error rate này, báo riêng `missing_rate = missing planned operations / planned operations` và completeness; missing không có row không được âm thầm biến mất khỏi mẫu số. `skipped download` do upload lỗi được đếm theo chính sách attempted của runner và phải giải thích; không gọi nó là lỗi đường truyền download đã thực sự xảy ra. Không đặt throughput FAILED bằng 0 để tính mean thành công; không dùng source_size làm transferred_bytes của partial transfer.
+### File size và hướng truyền
 
-### Aggregate và makespan
+![Ảnh hưởng file size và hai hướng](../../results/sprint4/official/processed/size.png)
 
-Không lấy `sum(throughput_mbps)` làm aggregate khi các t_i khác nhau. Đề xuất CN21-24 công bố **batch verified goodput** mỗi repetition: `8 × sum(verified SUCCESS bytes)/(10^6 × repetition.makespan_s)`. Mẫu số là cùng một cửa sổ wall-clock cho toàn batch, kể cả các worker lỗi; numerator chỉ những byte đã xác minh. Phải ghi rõ đây là chỉ số suy ra cần pipeline triển khai/review, chưa phải field aggregate mà runner hiện tính sẵn.
+**Hình 3.** File 1/10/50 MB thập phân, panel giữ C/chunk; upload/download trên cùng trục Mbps. Điểm và bar theo R=5 như Hình 1; đầy đủ 54 nhóm, 0% lỗi quan sát. Mỗi hình có thể tạo lại bằng một lệnh ở mục 6.
 
-`makespan_s` hiện tính trước tạo worker pool đến hoàn tất cleanup: gồm setup/connect, hashing, barrier, upload + download nếu bật, và quit/worker-result writing; không gồm mọi thao tác tổng hợp của parent sau pool. `total_wall_clock_s` bao quát vòng điều phối experiment đến điểm chụp số đo summary, không phải sum transfer times và không phải đo end-to-end cả startup/preflight/final summary write.
+Một Client/256 KiB, upload tăng 181,993→251,526→270,588 Mbps khi file tăng 1→10→50 MB: phù hợp với việc overhead cố định bị phân bổ trên nhiều byte hơn. Đây là quan sát, không tách được ảnh hưởng cache và thứ tự. Nhóm 1 Client/64 KiB/1 MB download có mean 96,648, median 86,034, std 38,256 Mbps (CV khoảng 39,6%), cho thấy file nhỏ có biến động tương đối lớn; không xóa lượt chậm như outlier khi chưa có quy tắc định trước.
 
-Vì runner có workload mixed, tổng byte upload+download chia makespan là **combined application goodput** có thể đếm cả hai chiều. Không so thẳng với link speed một chiều. Nếu chia riêng verified upload bytes hoặc download bytes cho cùng makespan, phải gọi là contribution theo hướng trong mixed batch, không gán thành throughput pha thuần một chiều. Per-direction active makespan chuẩn cần timestamp bắt đầu/kết thúc các transfer cùng đồng hồ; raw hiện chỉ có duration và wall timestamp, không lưu monotonic intervals trong benchmark. Không suy active intervals chính xác bằng cách so perf_counter giữa hai máy.
+Upload không luôn chậm hơn download: 1 Client/16 KiB/50 MB, download 182,048 > upload 141,062; 1 Client/256 KiB/50 MB thì upload 270,588 > download 183,333. Ở 5/10 Client và 50 MB, upload mean cao hơn download ở cả ba chunk. [upload-download.csv](../../results/sprint4/official/processed/upload-download.csv) lưu paired repetition means và chênh download−upload, tránh ghép nhầm session. Các khác biệt mô tả workload hiện tại, không phải thử nghiệm thuần một chiều độc lập.
 
-## 5. Bảng kết quả chờ dữ liệu chính thức
+### Throughput tổng và cấu hình phù hợp
 
-Bảng dưới có 27 cấu hình. Với **từng hướng upload/download**, các cột cuối phải được thay bằng `R observed/complete; attempted/success/fail/invalid/missing; mean; median; sample std; error rate`, đơn vị Mbps cho thống kê throughput. `PENDING` là chưa có dataset; không phải n=0 được quan sát.
+![Combined goodput theo Client](../../results/sprint4/official/processed/aggregate.png)
 
-| Client | Client KiB | File MB decimal | Planned transfers/hướng khi R=5 | Upload: n, mean/median/std, error | Download: n, mean/median/std, error |
-| ---: | ---: | ---: | ---: | --- | --- |
-| 1 | 16 | 1 | 5 (thiết kế) | PENDING | PENDING |
-| 1 | 16 | 10 | 5 (thiết kế) | PENDING | PENDING |
-| 1 | 16 | 50 | 5 (thiết kế) | PENDING | PENDING |
-| 1 | 64 | 1 | 5 (thiết kế) | PENDING | PENDING |
-| 1 | 64 | 10 | 5 (thiết kế) | PENDING | PENDING |
-| 1 | 64 | 50 | 5 (thiết kế) | PENDING | PENDING |
-| 1 | 256 | 1 | 5 (thiết kế) | PENDING | PENDING |
-| 1 | 256 | 10 | 5 (thiết kế) | PENDING | PENDING |
-| 1 | 256 | 50 | 5 (thiết kế) | PENDING | PENDING |
-| 5 | 16 | 1 | 25 (thiết kế) | PENDING | PENDING |
-| 5 | 16 | 10 | 25 (thiết kế) | PENDING | PENDING |
-| 5 | 16 | 50 | 25 (thiết kế) | PENDING | PENDING |
-| 5 | 64 | 1 | 25 (thiết kế) | PENDING | PENDING |
-| 5 | 64 | 10 | 25 (thiết kế) | PENDING | PENDING |
-| 5 | 64 | 50 | 25 (thiết kế) | PENDING | PENDING |
-| 5 | 256 | 1 | 25 (thiết kế) | PENDING | PENDING |
-| 5 | 256 | 10 | 25 (thiết kế) | PENDING | PENDING |
-| 5 | 256 | 50 | 25 (thiết kế) | PENDING | PENDING |
-| 10 | 16 | 1 | 50 (thiết kế) | PENDING | PENDING |
-| 10 | 16 | 10 | 50 (thiết kế) | PENDING | PENDING |
-| 10 | 16 | 50 | 50 (thiết kế) | PENDING | PENDING |
-| 10 | 64 | 1 | 50 (thiết kế) | PENDING | PENDING |
-| 10 | 64 | 10 | 50 (thiết kế) | PENDING | PENDING |
-| 10 | 64 | 50 | 50 (thiết kế) | PENDING | PENDING |
-| 10 | 256 | 1 | 50 (thiết kế) | PENDING | PENDING |
-| 10 | 256 | 10 | 50 (thiết kế) | PENDING | PENDING |
-| 10 | 256 | 50 | 50 (thiết kế) | PENDING | PENDING |
+**Hình 4.** Tổng verified bytes hai chiều / full repetition makespan; mean ± sample SD qua 5 repetitions; panel theo size, đường theo chunk. Nguồn aggregate.csv và repetition manifests; đây là combined application goodput, không đối chiếu trực tiếp với tốc độ NIC một chiều.
 
-Bảng aggregate/makespan cần một dòng/cấu hình: R observed/complete, verified bytes từng repetition, batch goodput mean/median/std (Mbps), makespan mean/median/std (s), failures và danh sách UUID. Hiện **PENDING_CN21-24_AND_CN21-25**; không tự trích mean của smoke để lấp bảng.
+Với 50 MB/256 KiB, combined goodput tăng 212,761→266,886 Mbps khi C=1→5, nhưng C=10 đạt 262,615 Mbps, thấp hơn C=5 khoảng 1,6%; makespan tương ứng 3,761/15,015/30,555 s cho khối lượng tăng theo C. Ở 16/64 KiB, combined cũng gần plateau quanh 249–251 Mbps giữa 5 và 10 Client. Dataset gợi ý **5 Client/256 KiB** phù hợp nếu ưu tiên combined goodput file lớn; **1 Client/256 KiB** phù hợp nếu ưu tiên tốc độ một upload lớn. Không gọi đây là cấu hình tối ưu phổ quát hoặc khác biệt có ý nghĩa thống kê khi chưa có kiểm định/CI được chốt.
 
-## 6. Tích hợp tối thiểu ba hình có provenance
+## 5. Biến động, điểm nghẽn và giới hạn
 
-Chưa nhúng hình vì chưa có plot đã review và raw LAN tương ứng. Đây là ba vị trí có kế hoạch, không phải ba hình kết quả đã hoàn thành:
+Plateau tổng và giảm throughput mỗi Client phù hợp với một tài nguyên chia sẻ bị giới hạn: Wi-Fi/AP airtime, đường mạng, xử lý hash/CPU, I/O đĩa hoặc scheduling. Không có counters/profile/pcap để chọn một nguyên nhân đã được chứng minh. TCP congestion/flow control và OS buffering cũng có thể góp phần.
 
-| Hình | Nội dung dự kiến | Caption bắt buộc khi điền |
-| --- | --- | --- |
-| F1 — Client buffer và throughput | x=16/64/256 KiB, y=Mbps; tách C, file size và direction; không nối nhầm các nhóm | Network/máy, Server=64KiB, n_success và R, thống kê được vẽ, ý nghĩa error bars (std per-transfer hay per-repetition; không tự gọi CI), error rate, dataset UUID, script/processed/hash |
-| F2 — Concurrency và aggregate/makespan | x=1/5/10 Client; y=verified batch goodput Mbps và/hoặc makespan s trong panels riêng | Định nghĩa numerator/window, workload mixed, R và failures, byte count, UUID và pipeline provenance; không dùng sum Mbps |
-| F3 — Upload so với download | Panels matched theo cùng cấu hình, box/points từ đơn vị đã thống nhất, hoặc matched repetition means | Hướng truyền, đơn vị, matched n/R, missing/skipped, điều kiện cache/Wi-Fi và provenance; không suy diễn pha thuần từ mixed workload |
+Prehash upload có thể làm ấm cache, download sau upload có thể đọc page cache. Thứ tự chạy không random khiến chunk/C/size chịu drift theo thời gian; không có bằng chứng cold-cache/reset disk. Không coi đổi thư mục storage là flush cache. Thời gian gồm I/O/hash ứng dụng nhưng không fsync: SUCCESS không bảo đảm dữ liệu bền vững sau mất điện.
 
-Mỗi hình cuối phải liên kết tới đúng file đã có từ CN21-24 và một provenance record. Lệnh tạo lại nguyên văn đặt ngay cạnh hình hoặc trong phụ lục; chạy từ raw đã audit cho ra processed/plot cùng nội dung. Không vẽ biểu đồ 0, đường giả, hoặc dùng illustration lý thuyết làm kết quả.
+Một laptop tạo nhiều socket vẫn dùng chung NIC; khác 5/10 laptop Wi-Fi. Chỉ một cặp máy, một LAN/batch, R=5; không đủ khái quát cho mạng khác. Error rate 0% trong 1.440 lượt là kết quả quan sát, không phải bảo đảm không lỗi. Metadata mạng/commit là dữ liệu do vận hành thu, không attestation. Các log Windows chức năng trong PR #20 vẫn giữ cả lần fail; không cộng số test hoặc smoke vào n benchmark.
 
-## 7. Mẫu diễn giải và giới hạn
+## 6. Tái lập và review
 
-Mẫu câu chỉ được điền sau khi có dữ liệu: “Ở [C, size, direction], chunk [A] có [mean/median] = [x] Mbps, so với [B] = [y]; mức thay đổi `(x-y)/y×100%` khi y>0, dựa trên [R] repetitions và [n_success/n_attempted] hợp lệ, error rate [e]. Std [s] được tính trên [unit]. Kết quả trong [điều kiện] chưa chứng minh nhân quả/ưu thế phổ quát.” Không để bracket đã điền bằng số phỏng đoán.
+[Hướng dẫn chạy pipeline và mô tả artifacts](../../results/sprint4/official/README.md). Một lệnh từ gốc checkout sau khi cài dependencies:
 
-- Wi-Fi: shared airtime, interference, RSSI, rate adaptation, AP contention và vị trí; nhiều socket trên một laptop chia sẻ một NIC, không mô phỏng nhiều máy Wi-Fi độc lập.
-- Cache và thứ tự cố định: prehash upload làm ấm OS cache; download sau upload có thể đọc page cache; repetition sau chịu cache/thermal/background drift. Thay đổi storage folder không tự flush cache. Chỉ gọi cold-cache nếu thực sự có phương pháp và evidence.
-- Disk/CPU: throughput gồm application I/O/hash, không đo riêng mạng. Production path không fsync mỗi transfer; success không chứng minh dữ liệu đã bền vững sau mất điện. RSS trong integrity test là combined Client+Server process, không phải Server-only RAM benchmark.
-- Congestion/flow control của TCP, OS buffering, delayed ACK/Nagle và scheduling có thể ảnh hưởng; chưa có pcap/counters thì chỉ đưa giả thuyết, không xác nhận bottleneck.
-- FAIL/missing và n nhỏ: công bố completeness, reason, retry policy và mọi batch; không lựa chọn batch nhanh nhất rồi gọi đại diện. Không suy rằng chunk lớn luôn tốt hơn, 10 Client nhanh gấp 10 hoặc download nhất định nhanh hơn upload.
+```powershell
+conda activate et4230
+python scripts/analyze_benchmark.py --source results/sprint4/official/source --output results/sprint4/official/processed
+```
 
-## 8. Kết luận hiện tại và điều kiện đóng S4-04
+[provenance.json](../../results/sprint4/official/processed/provenance.json) liên kết script/input/output SHA-256 và toàn bộ run_id; [script](../../scripts/analyze_benchmark.py) đọc duy nhất root raw. Manifest con chỉ cung cấp metadata/makespan; descendant CSV không được đọc. Không sửa raw/summary để tạo khớp; mismatch, invalid, duplicate hoặc missing làm exit nonzero.
 
-Hiện chỉ kết luận được công cụ đo/kiểm tra và thiết kế thí nghiệm đã có trong code. **Chưa có cơ sở định lượng chính thức để chọn chunk tốt nhất, nhận xét scalability LAN, so upload/download hoặc khẳng định error rate thực nghiệm.** Không đánh dấu Done.
-
-Đóng S4-04 sau khi: CN21-25 audit raw LAN; CN21-24 review pipeline/processed/plots; thay PENDING bằng bảng đối chiếu raw và R/n/failure rõ ràng; tích hợp ≥3 hình tái tạo được; giải thích aggregate/makespan đúng cửa sổ; nêu giới hạn; Hưng review. Việc đọc hiểu mã và chuẩn bị tài liệu bảo vệ nằm trong [bộ ôn bảo vệ](../defense/README.md), không thay thế nghiệm thu benchmark.
+Chờ Hưng review pipeline, bảng, provenance, diễn giải và việc nghiệm thu raw theo quy trình nhóm trước khi đánh dấu Done. [Bộ ôn bảo vệ](../defense/README.md) được cập nhật để giải thích số liệu thật và giới hạn.

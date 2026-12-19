@@ -2026,6 +2026,22 @@
           "symbol": "FileClient._upload"
         }
       ]
+    },
+    {
+      "id": "Q101",
+      "topic": "Kết quả LAN thực nghiệm",
+      "level": 3,
+      "question": "Số liệu LAN thật cho thấy tăng Client có làm hệ thống nhanh hơn không?",
+      "answer": "Dataset 0d359eac có 1.440 SUCCESS/135 session, 27 cấu hình, R=5. File 50 MB/256 KiB: C=1/5/10 cho upload mỗi Client 270,588/60,554/31,422 Mbps; combined batch goodput 212,761/266,886/262,615 Mbps. Tăng Client giảm tốc độ từng Client và tổng gần plateau từ 5 lên 10. Combined là tổng verified bytes upload+download/full repetition makespan, có setup/cleanup; không sum Mbps. Chưa có counters để kết luận Wi-Fi hay CPU/disk là nghẽn.",
+      "follow_up": "Tại sao n=50 transfer của cấu hình 10 Client không phải 50 repetitions độc lập? Vì worker trong cùng 5 session chia sẻ tài nguyên. Error bars của hình là sample SD của 5 repetition means, không CI.",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 1,
+          "symbol": "Kết quả LAN và cửa sổ thời gian",
+          "url": "https://github.com/HwngBop/ET4230-file-sharing/blob/ha-nguyet-s4-results-defense/report/sprint4/benchmark-results.md"
+        }
+      ]
     }
   ]
 }

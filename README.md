@@ -16,7 +16,7 @@ Hệ thống truyền tệp qua TCP socket, có các lệnh `UPLOAD`, `DOWNLOAD`
 | Chunked file transfer | 64 KiB mặc định |
 | SHA-256 upload/download | Đã tích hợp và có regression tests |
 | Multi-client đồng thời | Đã tích hợp Server concurrent và runner Sprint 2 |
-| Benchmark tham số hóa | Runner Sprint 3; chưa có nghiệm thu Windows/LAN |
+| Benchmark tham số hóa | Runner Sprint 3; dataset LAN và phân tích S4 đang chờ review |
 
 **Lưu ý:** SHA-256 kiểm tra toàn vẹn dữ liệu, **không phải mã hóa**, không tạo quyền truy cập hay xác thực người gửi. Không truyền dữ liệu nhạy cảm qua mạng chưa tin cậy.
 
@@ -309,8 +309,8 @@ Cập nhật 08/12/2026: kiểm tra SHA và phân tách smoke/benchmark có regr
 
 ## 12. Sprint 4 — trình bày kết quả và chuẩn bị bảo vệ
 
-[S4-04 benchmark results](report/sprint4/benchmark-results.md) có ma trận, định nghĩa n/error rate/aggregate/makespan và kế hoạch tích hợp ba hình; **chưa có kết quả cuối**, còn chờ pipeline CN21-24 và raw LAN audited CN21-25. Không dùng smoke/pytest làm benchmark nghiệm thu.
+[S4-04 benchmark results](report/sprint4/benchmark-results.md) đã phân tích dataset LAN được bàn giao: 1.440 transfer, 135 session, 54 nhóm và 4 hình. [Pipeline và artifacts](results/sprint4/official/README.md) chỉ đọc raw tổng experiment `0d359eac-31ec-4af1-b65f-fab529391dd5`, đối chiếu summary, giữ provenance; chờ Hưng review trước khi chốt Done. Không cộng smoke hoặc CSV con vào số liệu.
 
-[Bộ tài liệu bảo vệ](report/defense/README.md) gồm sổ tay bám code, bản đồ repo, 100 câu hỏi có trả lời mẫu/câu hỏi tiếp/dẫn chứng, và [quiz vấn đáp offline](report/defense/quiz.html). Tải HTML rồi mở bằng trình duyệt hoặc xem hướng dẫn chạy local trong bộ tài liệu. Script dựng học liệu chỉ định dạng nội dung ôn tập, không thay pipeline phân tích benchmark.
+[Bộ tài liệu bảo vệ](report/defense/README.md) gồm sổ tay bám code, bản đồ repo, 101 câu hỏi có trả lời mẫu/câu hỏi tiếp/dẫn chứng, và [quiz vấn đáp offline](report/defense/quiz.html). Tải HTML rồi mở bằng trình duyệt hoặc xem hướng dẫn chạy local trong bộ tài liệu. Script dựng học liệu chỉ định dạng nội dung ôn tập, không thay pipeline phân tích benchmark.
 
 [Đối chiếu và ghép báo cáo Sprint 4](report/sprint4/report-integration.md) phân định nội dung S4-01/S4-02/S4-04, ghi nhận kết quả Windows do PR #20 báo cáo cùng lần test lỗi trước đó, và các điểm cần giải thích khi bảo vệ. PR #20 chưa merge; kết quả đó không thay raw benchmark LAN chính thức.

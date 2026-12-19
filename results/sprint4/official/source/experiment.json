@@ -1,0 +1,66 @@
+{
+  "experiment_id": "0d359eac-31ec-4af1-b65f-fab529391dd5",
+  "client": {
+    "role": "client",
+    "collected_at": "2026-12-19T04:29:13.191153+00:00",
+    "os": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.18",
+    "cpu": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "logical_cpu_count": 8,
+    "ram_bytes": 16934588416,
+    "hardware_scope": "OS-visible resources; may describe a container/VM",
+    "ip": "unknown",
+    "network_type": "Wi-Fi",
+    "chunk_size_bytes": null,
+    "commit_sha": "fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda",
+    "working_tree_dirty": false
+  },
+  "server": {
+    "role": "server",
+    "collected_at": "2026-12-19T03:13:00.953400+00:00",
+    "os": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.11.18",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "logical_cpu_count": 12,
+    "ram_bytes": 34164097024,
+    "hardware_scope": "OS-visible resources; may describe a container/VM",
+    "ip": "192.168.1.115",
+    "network_type": "Ethernet",
+    "chunk_size_bytes": 65536,
+    "commit_sha": "fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda",
+    "working_tree_dirty": false
+  },
+  "host": "192.168.1.115",
+  "port": 5000,
+  "repeats": 5,
+  "chunk_sizes": [
+    16384,
+    65536,
+    262144
+  ],
+  "num_clients": [
+    1,
+    5,
+    10
+  ],
+  "files": {
+    "test_10MB.bin": 10000000,
+    "test_1MB.bin": 1000000,
+    "test_50MB.bin": 50000000
+  },
+  "fixture_sha256": {
+    "test_10MB.bin": "ddbe2840a9ba9c19c05215eaada3fdbeb8ced8a9c7874f6b119f1c58cc658294",
+    "test_1MB.bin": "5bdd8203c65fd0167e115da5f606bde4f352e46cd0601d86790f9d6a54781f5b",
+    "test_50MB.bin": "a392e4d2e4bd19b31e27865cb678509fcc455365edb81214e516020921451200"
+  },
+  "timing_method": "Client perf_counter: before request through completion response, checksum verification and download .part rename. Upload source hashing, CSV writing, metadata and connection setup excluded. No fsync/durable-storage guarantee.",
+  "server_metadata_complete": true,
+  "run_mode": "benchmark",
+  "commit_check": "MATCH",
+  "timing_method_detail": "Start barrier before requests; no READY gate",
+  "scope": "LAN",
+  "server_chunk_policy": "S3-01: LAN Server fixed at 65536; vary Client buffers only. Other Server chunks are loopback correctness tests.",
+  "contract_reference": "CN21-19 V1; owner decision recorded in PR13 review on 2026-12-05",
+  "ordering": "clients, chunk, filename, repetition; workers upload then optional download",
+  "storage_policy": "Unique remote names retained; no automatic server deletion"
+}

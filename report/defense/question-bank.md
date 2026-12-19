@@ -1,4 +1,4 @@
-# 100 câu hỏi bảo vệ ET4230
+# 101 câu hỏi bảo vệ ET4230
 
 Mã đối chiếu: `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`. Trả lời trước khi mở đáp án; câu hỏi tiếp dùng để kiểm tra chiều sâu.
 
@@ -1024,4 +1024,15 @@ Xác định tầng và endpoint, trạng thái trước/sau lỗi, byte/lock/fi
 **Dẫn chứng:**
 - [src/server/server.py:299](../../src/server/server.py#L299) — `FileServer._upload`
 - [src/client/client.py:341](../../src/client/client.py#L341) — `FileClient._upload`
+
+## Kết quả LAN thực nghiệm
+
+### Q101 · Mức 3 · Số liệu LAN thật cho thấy tăng Client có làm hệ thống nhanh hơn không?
+
+Dataset 0d359eac có 1.440 SUCCESS/135 session, 27 cấu hình, R=5. File 50 MB/256 KiB: C=1/5/10 cho upload mỗi Client 270,588/60,554/31,422 Mbps; combined batch goodput 212,761/266,886/262,615 Mbps. Tăng Client giảm tốc độ từng Client và tổng gần plateau từ 5 lên 10. Combined là tổng verified bytes upload+download/full repetition makespan, có setup/cleanup; không sum Mbps. Chưa có counters để kết luận Wi-Fi hay CPU/disk là nghẽn.
+
+**Hỏi tiếp:** Tại sao n=50 transfer của cấu hình 10 Client không phải 50 repetitions độc lập? Vì worker trong cùng 5 session chia sẻ tài nguyên. Error bars của hình là sample SD của 5 repetition means, không CI.
+
+**Dẫn chứng:**
+- [report/sprint4/benchmark-results.md:1](../../report/sprint4/benchmark-results.md#L1) — `Kết quả LAN và cửa sổ thời gian`
 
