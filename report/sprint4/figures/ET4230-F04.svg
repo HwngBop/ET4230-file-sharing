@@ -1,149 +1,147 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1290" viewBox="0 0 960 1290" role="img">
-<title>Hình 3.4. Xử lý đồng thời và vòng đời kết nối (ET4230-F04)</title>
-<rect x="0" y="0" width="960" height="1290" rx="0" fill="white" stroke="none" stroke-width="2"/>
-<text x="28" y="36" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#175C87" text-anchor="start">ET4230  /  ĐỀ 13    •    CHƯƠNG 3</text>
-<text x="932" y="36" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#175C87" text-anchor="end">HÌNH 3.4    /    F04</text>
-<text x="28" y="80" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#102F50" text-anchor="start">Xử lý đồng thời và vòng đời kết nối</text>
-<text x="28" y="112" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="400" fill="#345169" text-anchor="start">Kiểm soát giới hạn kết nối, nhánh SERVER_BUSY / FILE_BUSY, vòng đời khóa và dẫn chứng LAN B01</text>
-<text x="28" y="148" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#102F50" text-anchor="start">01   Tiếp nhận và kiểm tra giới hạn kết nối (Main Thread)</text>
-<rect x="28" y="164" width="212" height="108" rx="9" fill="#EBF4FA" stroke="#175C87" stroke-width="2"/>
-<text x="134" y="193" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#102F50" text-anchor="middle">listener.accept()</text>
-<text x="134" y="219" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#345169" text-anchor="middle">Nhận kết nối TCP mới</text>
-<text x="134" y="243" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#345169" text-anchor="middle">Vào khóa self._lock</text>
-<rect x="282" y="164" width="294" height="108" rx="9" fill="#DCEAF4" stroke="#102F50" stroke-width="2"/>
-<text x="429" y="193" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#102F50" text-anchor="middle">Kiểm tra giới hạn kết nối</text>
-<text x="429" y="219" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#175C87" text-anchor="middle">active_clients &lt; max_clients (10)?</text>
-<text x="429" y="244" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#345169" text-anchor="middle">Cấp mã tuần tự conn-N</text>
-<rect x="636" y="164" width="296" height="108" rx="9" fill="#FDECEC" stroke="#B42318" stroke-width="2.2"/>
-<text x="784" y="190" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#B42318" text-anchor="middle">ERROR / SERVER_BUSY (Fatal)</text>
-<text x="784" y="214" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#102F50" text-anchor="middle">_reject_busy_client() • Không tạo Worker</text>
-<text x="784" y="236" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#345169" text-anchor="middle">SHUT_WR + drain ≤ 1 s → đóng socket</text>
-<text x="784" y="258" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#B42318" text-anchor="middle">Client cần connect() lại thủ công</text>
-<line x1="240.0" y1="218.0" x2="272.0" y2="218.0" stroke="#102F50" stroke-width="2.6" stroke-dasharray="8 5"/>
-<polygon points="282.0,218.0 272.0,223.5 272.0,212.5" fill="#102F50"/>
-<line x1="576.0" y1="218.0" x2="626.0" y2="218.0" stroke="#B42318" stroke-width="2.6" stroke-dasharray="8 5"/>
-<polygon points="636.0,218.0 626.0,223.5 626.0,212.5" fill="#B42318"/>
-<text x="606" y="207" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#B42318" text-anchor="middle">≥ 10</text>
-<line x1="429.0" y1="272.0" x2="429.0" y2="316.0" stroke="#102F50" stroke-width="2.8" stroke-dasharray="8 5"/>
-<polygon points="429.0,326.0 423.5,316.0 434.5,316.0" fill="#102F50"/>
-<rect x="442" y="284" width="488" height="28" rx="6" fill="#EBF4FA" stroke="#175C87" stroke-width="1.2"/>
-<text x="686" y="303" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#102F50" text-anchor="middle">&lt; 10: đăng ký _active_clients, _workers → mở Worker</text>
-<text x="28" y="344" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#102F50" text-anchor="start">02   Worker riêng và vòng đời khóa theo tên tệp</text>
-<rect x="28" y="358" width="904" height="474" rx="12" fill="#F4F8FB" stroke="#175C87" stroke-width="2"/>
-<rect x="66" y="374" width="848" height="54" rx="8" fill="#102F50" stroke="none" stroke-width="2"/>
-<text x="490" y="397" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="white" text-anchor="middle">Khởi tạo Worker: settimeout(30 s mặc định / 60 s ở B01) • Connection(client) buffer riêng</text>
-<text x="490" y="418" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#CFE7F7" text-anchor="middle">Vòng lặp _handle_client(): đọc từng header JSON UTF-8 + LF trên cùng một socket TCP</text>
-<rect x="66" y="456" width="208" height="114" rx="9" fill="white" stroke="#175C87" stroke-width="1.8"/>
-<text x="170" y="482" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#102F50" text-anchor="middle">Lệnh LIST / QUIT</text>
-<text x="170" y="505" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#345169" text-anchor="middle">Không chiếm khóa tệp</text>
-<text x="170" y="527" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#345169" text-anchor="middle">LIST → OK, chờ lệnh tiếp</text>
-<text x="170" y="550" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#175C87" text-anchor="middle">QUIT → OK, sang dọn dẹp</text>
-<rect x="298" y="456" width="304" height="114" rx="9" fill="#E1F4EE" stroke="#00695F" stroke-width="2"/>
-<text x="450" y="481" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#00695F" text-anchor="middle">UPLOAD / DOWNLOAD</text>
-<text x="450" y="503" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#345169" text-anchor="middle">Validate tên, size, định dạng SHA-256</text>
-<text x="450" y="527" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#102F50" text-anchor="middle">CHIẾM KHÓA: storage.locked()</text>
-<text x="450" y="550" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#00695F" text-anchor="middle">owner=conn-N • trước READY / OK</text>
-<rect x="644" y="456" width="270" height="114" rx="9" fill="#FFF4E5" stroke="#B45309" stroke-width="2.2"/>
-<text x="779" y="481" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#B45309" text-anchor="middle">ERROR / FILE_BUSY</text>
-<text x="779" y="503" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#102F50" text-anchor="middle">(Recoverable — giữ kết nối)</text>
-<text x="779" y="527" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#345169" text-anchor="middle">Trùng tên đang đọc / ghi (normcase)</text>
-<text x="779" y="550" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#345169" text-anchor="middle">Không gửi payload • Thử lại sau</text>
-<line x1="170.0" y1="428.0" x2="170.0" y2="446.0" stroke="#102F50" stroke-width="2.4" stroke-dasharray="8 5"/>
-<polygon points="170.0,456.0 164.5,446.0 175.5,446.0" fill="#102F50"/>
-<line x1="450.0" y1="428.0" x2="450.0" y2="446.0" stroke="#102F50" stroke-width="2.4" stroke-dasharray="8 5"/>
-<polygon points="450.0,456.0 444.5,446.0 455.5,446.0" fill="#102F50"/>
-<line x1="602.0" y1="513.0" x2="634.0" y2="513.0" stroke="#B45309" stroke-width="2.6" stroke-dasharray="8 5"/>
-<polygon points="644.0,513.0 634.0,518.5 634.0,507.5" fill="#B45309"/>
-<text x="623" y="502" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#B45309" text-anchor="middle">Bận</text>
-<path d="M 779.0 456.0 L 779.0 442.0 L 674.0 442.0 L 674.0 438.0" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5"/>
-<polygon points="674.0,428.0 679.5,438.0 668.5,438.0" fill="#B45309"/>
-<text x="848" y="447" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#B45309" text-anchor="middle">Giữ phiên</text>
-<rect x="104" y="602" width="498" height="118" rx="9" fill="#EBF4FA" stroke="#175C87" stroke-width="2.2"/>
-<text x="120" y="626" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#102F50" text-anchor="start">Truyền dữ liệu ngoài self._lock (giữ khóa tệp suốt phiên)</text>
-<text x="120" y="650" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12.8" font-weight="400" fill="#345169" text-anchor="start">• UPLOAD: READY → nhận 64 KiB → .part → SHA-256 → os.replace()</text>
-<text x="120" y="672" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12.8" font-weight="400" fill="#345169" text-anchor="start">• DOWNLOAD: OK → đọc 64 KiB → gửi payload → băm SHA-256</text>
-<text x="120" y="698" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#00695F" text-anchor="start">NHẢ KHÓA (thoát with): trước SUCCESS / CHECKSUM_MISMATCH</text>
-<rect x="644" y="602" width="270" height="118" rx="9" fill="#FDECEC" stroke="#B42318" stroke-width="2"/>
-<text x="779" y="626" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#B42318" text-anchor="middle">Nhánh ngắt / Lỗi Fatal</text>
-<text x="779" y="649" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#102F50" text-anchor="middle">TIMEOUT • EOF • FileServer.close()</text>
-<text x="779" y="671" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#345169" text-anchor="middle">INVALID_HEADER • HEADER_TOO_LARGE</text>
-<text x="779" y="694" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#345169" text-anchor="middle">TRANSFER_INCOMPLETE • IO_ERROR</text>
-<line x1="450.0" y1="570.0" x2="450.0" y2="592.0" stroke="#175C87" stroke-width="3.5"/>
-<polygon points="450.0,602.0 444.5,592.0 455.5,592.0" fill="#175C87"/>
-<text x="462" y="591" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#175C87" text-anchor="start">Chiếm khóa OK (dữ liệu 64 KiB)</text>
-<line x1="602.0" y1="661.0" x2="634.0" y2="661.0" stroke="#B42318" stroke-width="2.4" stroke-dasharray="8 5"/>
-<polygon points="644.0,661.0 634.0,666.5 634.0,655.5" fill="#B42318"/>
-<path d="M 104.0 661.0 L 46.0 661.0 L 46.0 401.0 L 56.0 401.0" fill="none" stroke="#00695F" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 5"/>
-<polygon points="66.0,401.0 56.0,406.5 56.0,395.5" fill="#00695F"/>
-<path d="M 170.0 570.0 L 170.0 586.0 L 82.0 586.0 L 82.0 736.0" fill="none" stroke="#102F50" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="8 5"/>
-<polygon points="82.0,746.0 76.5,736.0 87.5,736.0" fill="#102F50"/>
-<text x="130" y="581" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#102F50" text-anchor="middle">QUIT</text>
-<rect x="66" y="746" width="848" height="70" rx="9" fill="#DCEAF4" stroke="#102F50" stroke-width="2"/>
-<text x="490" y="773" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#102F50" text-anchor="middle">Giải phóng khóa và đóng socket (khối finally — luôn chạy khi kết thúc phiên)</text>
-<text x="490" y="799" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#345169" text-anchor="middle">1. storage.release_all(conn-N)  •  2. Xóa tệp .part dang dở  •  3. Đóng socket &amp; gỡ conn-N khỏi _active_clients, _workers</text>
-<line x1="779.0" y1="720.0" x2="779.0" y2="736.0" stroke="#B42318" stroke-width="2.6" stroke-dasharray="8 5"/>
-<polygon points="779.0,746.0 773.5,736.0 784.5,736.0" fill="#B42318"/>
-<text x="28" y="868" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#102F50" text-anchor="start">03   Minh họa LAN B01 (19/12/2026)</text>
-<rect x="640" y="842" width="292" height="34" rx="7" fill="#E1F4EE" stroke="none" stroke-width="2"/>
-<text x="786" y="865" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#00695F" text-anchor="middle">10 socket cùng 1 Laptop Wi-Fi</text>
-<rect x="28" y="886" width="904" height="298" rx="12" fill="white" stroke="#175C87" stroke-width="2"/>
-<rect x="44" y="900" width="872" height="50" rx="8" fill="#F4F8FB" stroke="#CBD5E1" stroke-width="1.2"/>
-<text x="60" y="921" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#102F50" text-anchor="start">Phiên c10-b262144-test_50MB.bin / rep-005  •  session 86b16e16-a84f-4ea6-82a1-3e43f3e7319d</text>
-<text x="60" y="942" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#345169" text-anchor="start">Laptop Wi-Fi 192.168.1.215 (10 socket) → PC Ethernet 192.168.1.115:5000 (chunk 64 KiB, --client-timeout 60)</text>
-<text x="172" y="972" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#175C87" text-anchor="middle">CONNECT</text>
-<text x="172" y="988" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#175C87" text-anchor="middle">11:44:07</text>
-<rect x="228" y="962" width="248" height="26" rx="5" fill="#EBF4FA" stroke="none" stroke-width="2"/>
-<text x="352" y="980" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#102F50" text-anchor="middle">10 kết nối song song (29,55 s)</text>
-<text x="530" y="972" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#00695F" text-anchor="middle">QUIT</text>
-<text x="530" y="988" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#00695F" text-anchor="middle">11:44:35–36</text>
-<line x1="172" y1="994" x2="172" y2="1170" stroke="#175C87" stroke-width="2" stroke-dasharray="6 4"/>
-<line x1="530" y1="994" x2="530" y2="1170" stroke="#00695F" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="46" y="1015" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#102F50" text-anchor="start">conn-732</text>
-<rect x="172" y="1000" width="176" height="20" rx="4" fill="#175C87" stroke="none" stroke-width="2"/>
-<rect x="352" y="1000" width="176" height="20" rx="4" fill="#00695F" stroke="none" stroke-width="2"/>
-<text x="260.0" y="1014.5" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">UPLOAD 50 MB</text>
-<text x="440.0" y="1014.5" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">DOWNLOAD 50 MB</text>
-<text x="46" y="1043" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#102F50" text-anchor="start">conn-733</text>
-<rect x="172" y="1028" width="180" height="20" rx="4" fill="#175C87" stroke="none" stroke-width="2"/>
-<rect x="356" y="1028" width="180" height="20" rx="4" fill="#00695F" stroke="none" stroke-width="2"/>
-<text x="262.0" y="1042.5" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">UPLOAD 50 MB</text>
-<text x="446.0" y="1042.5" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">DOWNLOAD 50 MB</text>
-<text x="46" y="1071" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#102F50" text-anchor="start">conn-734</text>
-<rect x="172" y="1056" width="178" height="20" rx="4" fill="#175C87" stroke="none" stroke-width="2"/>
-<rect x="354" y="1056" width="178" height="20" rx="4" fill="#00695F" stroke="none" stroke-width="2"/>
-<text x="261.0" y="1070.5" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">UPLOAD 50 MB</text>
-<text x="443.0" y="1070.5" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">DOWNLOAD 50 MB</text>
-<text x="46" y="1099" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#345169" text-anchor="start">conn-735..739</text>
-<rect x="172" y="1084" width="362" height="20" rx="4" fill="#EBF4FA" stroke="#175C87" stroke-width="1.2" stroke-dasharray="5 3"/>
-<text x="353.0" y="1098.5" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#102F50" text-anchor="middle">5 kết nối song song (UPLOAD + DOWNLOAD)</text>
-<text x="46" y="1127" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#102F50" text-anchor="start">conn-740</text>
-<rect x="172" y="1112" width="177" height="20" rx="4" fill="#175C87" stroke="none" stroke-width="2"/>
-<rect x="353" y="1112" width="177" height="20" rx="4" fill="#00695F" stroke="none" stroke-width="2"/>
-<text x="260.5" y="1126.5" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">UPLOAD 50 MB</text>
-<text x="441.5" y="1126.5" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">DOWNLOAD 50 MB</text>
-<text x="46" y="1155" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#102F50" text-anchor="start">conn-741</text>
-<rect x="172" y="1140" width="181" height="20" rx="4" fill="#175C87" stroke="none" stroke-width="2"/>
-<rect x="357" y="1140" width="181" height="20" rx="4" fill="#00695F" stroke="none" stroke-width="2"/>
-<text x="262.5" y="1154.5" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">UPLOAD 50 MB</text>
-<text x="447.5" y="1154.5" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">DOWNLOAD 50 MB</text>
-<rect x="596" y="964" width="320" height="204" rx="10" fill="#E1F4EE" stroke="#00695F" stroke-width="1.8"/>
-<text x="614" y="991" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#00695F" text-anchor="start">Kết quả đối chiếu B01 (UTC+7)</text>
-<text x="614" y="1018" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#102F50" text-anchor="start">• 10 upload + 10 download × 50 MB</text>
-<text x="614" y="1042" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#102F50" text-anchor="start">• 20 / 20 lượt khớp SHA-256 (0 lỗi)</text>
-<text x="614" y="1072" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#345169" text-anchor="start">Goodput 1 phiên (rep-005):</text>
-<text x="614" y="1096" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#102F50" text-anchor="start">270,764 Mbps (1 phiên mẫu)</text>
-<text x="614" y="1126" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#345169" text-anchor="start">Trung bình 5 phiên cùng cấu hình:</text>
-<text x="614" y="1150" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#00695F" text-anchor="start">262,615 Mbps (SD ±15,528)</text>
-<rect x="28" y="1198" width="904" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-<line x1="44.0" y1="1223.0" x2="76.0" y2="1223.0" stroke="#175C87" stroke-width="3.2"/>
-<polygon points="86.0,1223.0 76.0,1228.5 76.0,1217.5" fill="#175C87"/>
-<text x="94" y="1228" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#102F50" text-anchor="start">Dữ liệu (liền)</text>
-<line x1="226.0" y1="1223.0" x2="258.0" y2="1223.0" stroke="#102F50" stroke-width="2.6" stroke-dasharray="8 5"/>
-<polygon points="268.0,1223.0 258.0,1228.5 258.0,1217.5" fill="#102F50"/>
-<text x="276" y="1228" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#102F50" text-anchor="start">Điều khiển / Khóa (đứt)</text>
-<rect x="490" y="1212" width="20" height="20" rx="4" fill="#FDECEC" stroke="#B42318" stroke-width="1.8"/>
-<text x="518" y="1228" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#B42318" text-anchor="start">SERVER_BUSY (Fatal)</text>
-<rect x="708" y="1212" width="20" height="20" rx="4" fill="#FFF4E5" stroke="#B45309" stroke-width="1.8"/>
-<text x="736" y="1228" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#B45309" text-anchor="start">FILE_BUSY (Giữ phiên)</text>
-<text x="28" y="1274" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#175C87" text-anchor="start">Nguồn: src/server/{server,storage}.py • CN21-26 • CN21-38 • B01 (0d359eac-31ec-4af1-b65f-fab529391dd5)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1050" viewBox="0 0 960 1050" role="img">
+<title>Xử lý đồng thời và vòng đời kết nối</title>
+<rect x="0" y="0" width="960" height="1050" rx="0" fill="white" stroke="none" stroke-width="0"/>
+<text x="28" y="42" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" fill="#102F50" text-anchor="start">Xử lý đồng thời và vòng đời kết nối</text>
+<text x="28" y="66" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#333333" text-anchor="start">Kiểm soát giới hạn 10 kết nối, nhánh SERVER_BUSY / FILE_BUSY, vòng đời khóa và dẫn chứng LAN B01</text>
+<text x="28" y="96" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">1. Tiếp nhận và kiểm tra giới hạn kết nối (Main Thread)</text>
+<rect x="28" y="108" width="212" height="86" rx="6" fill="white" stroke="#222222" stroke-width="1.3"/>
+<text x="134" y="132" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#111111" text-anchor="middle">listener.accept()</text>
+<text x="134" y="154" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#333333" text-anchor="middle">Nhận kết nối TCP mới</text>
+<text x="134" y="174" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#333333" text-anchor="middle">Vào khóa nhẹ self._lock</text>
+<rect x="282" y="108" width="294" height="86" rx="6" fill="white" stroke="#222222" stroke-width="1.4"/>
+<text x="429" y="132" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#111111" text-anchor="middle">Kiểm tra giới hạn kết nối</text>
+<text x="429" y="154" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="middle">active_clients &lt; max_clients (10)?</text>
+<text x="429" y="174" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#333333" text-anchor="middle">Cấp mã tuần tự conn-N</text>
+<rect x="636" y="108" width="296" height="86" rx="6" fill="white" stroke="#222222" stroke-width="1.4" stroke-dasharray="6 3"/>
+<text x="784" y="130" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#111111" text-anchor="middle">ERROR / SERVER_BUSY (Fatal)</text>
+<text x="784" y="150" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#333333" text-anchor="middle">_reject_busy_client() • Không tạo Worker</text>
+<text x="784" y="168" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#333333" text-anchor="middle">SHUT_WR + drain ≤ 1 s → đóng socket</text>
+<text x="784" y="185" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111111" text-anchor="middle">Client cần connect() lại thủ công</text>
+<line x1="240.0" y1="151.0" x2="273.5" y2="151.0" stroke="#222222" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polygon points="282.0,151.0 273.5,155.2 273.5,146.8" fill="#222222"/>
+<line x1="576.0" y1="151.0" x2="627.5" y2="151.0" stroke="#222222" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polygon points="636.0,151.0 627.5,155.2 627.5,146.8" fill="#222222"/>
+<text x="606" y="142" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="middle">≥ 10</text>
+<line x1="429.0" y1="194.0" x2="429.0" y2="231.5" stroke="#222222" stroke-width="1.8" stroke-dasharray="6 4"/>
+<polygon points="429.0,240.0 424.8,231.5 433.2,231.5" fill="#222222"/>
+<rect x="444" y="204" width="434" height="24" rx="4" fill="white" stroke="#222222" stroke-width="1.0"/>
+<text x="661" y="220" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111111" text-anchor="middle">&lt; 10: đăng ký _active_clients, _workers → mở Worker conn-N</text>
+<text x="28" y="256" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">2. Worker riêng và vòng đời khóa theo tên tệp</text>
+<rect x="28" y="268" width="904" height="386" rx="8" fill="white" stroke="#222222" stroke-width="1.5"/>
+<rect x="66" y="282" width="848" height="44" rx="6" fill="white" stroke="#222222" stroke-width="1.3"/>
+<text x="490" y="301" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111111" text-anchor="middle">Khởi tạo Worker: settimeout(30 s mặc định / 60 s ở B01) • Connection(client) buffer riêng</text>
+<text x="490" y="318" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#333333" text-anchor="middle">Vòng lặp _handle_client(): đọc từng header JSON UTF-8 + LF trên cùng một socket TCP</text>
+<rect x="66" y="350" width="208" height="94" rx="6" fill="white" stroke="#222222" stroke-width="1.2"/>
+<text x="170" y="372" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#111111" text-anchor="middle">Lệnh LIST / QUIT</text>
+<text x="170" y="392" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#333333" text-anchor="middle">Không chiếm khóa tệp</text>
+<text x="170" y="411" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#333333" text-anchor="middle">LIST → OK, chờ lệnh tiếp</text>
+<text x="170" y="430" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111111" text-anchor="middle">QUIT → OK, sang dọn dẹp</text>
+<rect x="298" y="350" width="304" height="94" rx="6" fill="white" stroke="#222222" stroke-width="1.4"/>
+<text x="450" y="372" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#111111" text-anchor="middle">UPLOAD / DOWNLOAD</text>
+<text x="450" y="392" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#333333" text-anchor="middle">Validate tên, size, định dạng SHA-256</text>
+<text x="450" y="411" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111111" text-anchor="middle">Chiếm khóa: storage.locked(name, conn-N)</text>
+<text x="450" y="430" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#333333" text-anchor="middle">Thực hiện trước READY / OK (normcase)</text>
+<rect x="644" y="350" width="270" height="94" rx="6" fill="white" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 3"/>
+<text x="779" y="372" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111111" text-anchor="middle">ERROR / FILE_BUSY (Recoverable)</text>
+<text x="779" y="392" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#333333" text-anchor="middle">Trùng tên đang đọc / ghi (normcase)</text>
+<text x="779" y="411" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#333333" text-anchor="middle">Trả lỗi trước READY/OK, không gửi data</text>
+<text x="779" y="430" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111111" text-anchor="middle">Giữ socket → quay lại chờ lệnh mới</text>
+<line x1="170.0" y1="326.0" x2="170.0" y2="341.5" stroke="#222222" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polygon points="170.0,350.0 165.8,341.5 174.2,341.5" fill="#222222"/>
+<line x1="450.0" y1="326.0" x2="450.0" y2="341.5" stroke="#222222" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polygon points="450.0,350.0 445.8,341.5 454.2,341.5" fill="#222222"/>
+<line x1="602.0" y1="397.0" x2="635.5" y2="397.0" stroke="#222222" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polygon points="644.0,397.0 635.5,401.2 635.5,392.8" fill="#222222"/>
+<text x="623" y="388" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#111111" text-anchor="middle">Bận</text>
+<path d="M 779.0 350.0 L 779.0 338.0 L 674.0 338.0 L 674.0 334.5" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="674.0,326.0 678.2,334.5 669.8,334.5" fill="#222222"/>
+<text x="842" y="342" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#333333" text-anchor="middle">Giữ phiên</text>
+<rect x="104" y="474" width="498" height="96" rx="6" fill="white" stroke="#222222" stroke-width="1.5"/>
+<text x="120" y="496" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111111" text-anchor="start">Truyền dữ liệu ngoài self._lock (giữ khóa tệp suốt phiên truyền)</text>
+<text x="120" y="516" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#333333" text-anchor="start">• UPLOAD: READY → nhận 64 KiB → .part → SHA-256 → os.replace()</text>
+<text x="120" y="535" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#333333" text-anchor="start">• DOWNLOAD: OK → đọc 64 KiB → gửi payload → băm SHA-256</text>
+<text x="120" y="555" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#111111" text-anchor="start">Nhả khóa (thoát with): trước SUCCESS hoặc khi CHECKSUM_MISMATCH</text>
+<rect x="644" y="474" width="270" height="96" rx="6" fill="white" stroke="#222222" stroke-width="1.3" stroke-dasharray="6 3"/>
+<text x="779" y="496" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#111111" text-anchor="middle">Nhánh ngắt / Lỗi Fatal</text>
+<text x="779" y="516" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#333333" text-anchor="middle">TIMEOUT • EOF • FileServer.close()</text>
+<text x="779" y="535" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#333333" text-anchor="middle">INVALID_HEADER • HEADER_TOO_LARGE</text>
+<text x="779" y="555" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#333333" text-anchor="middle">TRANSFER_INCOMPLETE • IO_ERROR</text>
+<line x1="450.0" y1="444.0" x2="450.0" y2="465.5" stroke="#222222" stroke-width="2.3"/>
+<polygon points="450.0,474.0 445.8,465.5 454.2,465.5" fill="#222222"/>
+<text x="462" y="464" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111111" text-anchor="start">Chiếm khóa OK (dữ liệu 64 KiB)</text>
+<line x1="602.0" y1="522.0" x2="635.5" y2="522.0" stroke="#222222" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polygon points="644.0,522.0 635.5,526.2 635.5,517.8" fill="#222222"/>
+<path d="M 104.0 522.0 L 46.0 522.0 L 46.0 304.0 L 57.5 304.0" fill="none" stroke="#222222" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="66.0,304.0 57.5,308.2 57.5,299.8" fill="#222222"/>
+<path d="M 170.0 444.0 L 170.0 458.0 L 82.0 458.0 L 82.0 585.5" fill="none" stroke="#222222" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="82.0,594.0 77.8,585.5 86.2,585.5" fill="#222222"/>
+<text x="130" y="454" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#111111" text-anchor="middle">QUIT</text>
+<rect x="66" y="594" width="848" height="48" rx="6" fill="white" stroke="#222222" stroke-width="1.4"/>
+<text x="490" y="613" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111111" text-anchor="middle">Giải phóng khóa và đóng socket (khối finally — luôn thực thi khi kết thúc phiên)</text>
+<text x="490" y="632" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#333333" text-anchor="middle">1. storage.release_all(conn-N)  •  2. Xóa tệp .part dang dở  •  3. Đóng socket &amp; gỡ conn-N khỏi _active_clients, _workers</text>
+<line x1="779.0" y1="570.0" x2="779.0" y2="585.5" stroke="#222222" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polygon points="779.0,594.0 774.8,585.5 783.2,585.5" fill="#222222"/>
+<text x="28" y="682" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#111111" text-anchor="start">3. Minh họa LAN B01 (19/12/2026): 10 kết nối đồng thời</text>
+<rect x="686" y="662" width="246" height="26" rx="4" fill="white" stroke="#222222" stroke-width="1.1"/>
+<text x="809" y="679" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="middle">10 socket cùng 1 Laptop Wi-Fi</text>
+<rect x="28" y="696" width="904" height="268" rx="8" fill="white" stroke="#222222" stroke-width="1.5"/>
+<rect x="44" y="710" width="872" height="42" rx="5" fill="white" stroke="#666666" stroke-width="1.0"/>
+<text x="58" y="728" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="start">Phiên c10-b262144-test_50MB.bin / rep-005  •  session 86b16e16-a84f-4ea6-82a1-3e43f3e7319d</text>
+<text x="58" y="745" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#333333" text-anchor="start">Laptop Wi-Fi 192.168.1.215 (10 socket) → PC Ethernet 192.168.1.115:5000 (chunk 64 KiB, --client-timeout 60)</text>
+<text x="172" y="773" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#111111" text-anchor="middle">CONNECT</text>
+<text x="172" y="787" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#111111" text-anchor="middle">11:44:07</text>
+<rect x="240" y="765" width="224" height="22" rx="4" fill="white" stroke="#222222" stroke-width="1.0"/>
+<text x="352" y="780" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#111111" text-anchor="middle">10 kết nối song song (29,55 s)</text>
+<text x="530" y="773" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#111111" text-anchor="middle">QUIT</text>
+<text x="530" y="787" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#111111" text-anchor="middle">11:44:35–36</text>
+<line x1="172" y1="793" x2="172" y2="952" stroke="#222222" stroke-width="1.3" stroke-dasharray="5 3"/>
+<line x1="530" y1="793" x2="530" y2="952" stroke="#222222" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="46" y="812" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="start">conn-732</text>
+<rect x="172" y="799" width="176" height="18" rx="3" fill="white" stroke="#222222" stroke-width="1.2"/>
+<rect x="352" y="799" width="176" height="18" rx="3" fill="white" stroke="#222222" stroke-width="1.2"/>
+<text x="260.0" y="812" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#111111" text-anchor="middle">UPLOAD 50 MB</text>
+<text x="440.0" y="812" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#111111" text-anchor="middle">DOWNLOAD 50 MB</text>
+<text x="46" y="837" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="start">conn-733</text>
+<rect x="172" y="824" width="180" height="18" rx="3" fill="white" stroke="#222222" stroke-width="1.2"/>
+<rect x="356" y="824" width="180" height="18" rx="3" fill="white" stroke="#222222" stroke-width="1.2"/>
+<text x="262.0" y="837" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#111111" text-anchor="middle">UPLOAD 50 MB</text>
+<text x="446.0" y="837" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#111111" text-anchor="middle">DOWNLOAD 50 MB</text>
+<text x="46" y="862" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="start">conn-734</text>
+<rect x="172" y="849" width="178" height="18" rx="3" fill="white" stroke="#222222" stroke-width="1.2"/>
+<rect x="354" y="849" width="178" height="18" rx="3" fill="white" stroke="#222222" stroke-width="1.2"/>
+<text x="261.0" y="862" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#111111" text-anchor="middle">UPLOAD 50 MB</text>
+<text x="443.0" y="862" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#111111" text-anchor="middle">DOWNLOAD 50 MB</text>
+<text x="46" y="887" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#333333" text-anchor="start">conn-735..739</text>
+<rect x="172" y="874" width="362" height="18" rx="3" fill="white" stroke="#222222" stroke-width="1.1" stroke-dasharray="5 3"/>
+<text x="353.0" y="887" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#333333" text-anchor="middle">5 kết nối song song (UPLOAD + DOWNLOAD)</text>
+<text x="46" y="912" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="start">conn-740</text>
+<rect x="172" y="899" width="177" height="18" rx="3" fill="white" stroke="#222222" stroke-width="1.2"/>
+<rect x="353" y="899" width="177" height="18" rx="3" fill="white" stroke="#222222" stroke-width="1.2"/>
+<text x="260.5" y="912" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#111111" text-anchor="middle">UPLOAD 50 MB</text>
+<text x="441.5" y="912" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#111111" text-anchor="middle">DOWNLOAD 50 MB</text>
+<text x="46" y="937" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="start">conn-741</text>
+<rect x="172" y="924" width="181" height="18" rx="3" fill="white" stroke="#222222" stroke-width="1.2"/>
+<rect x="357" y="924" width="181" height="18" rx="3" fill="white" stroke="#222222" stroke-width="1.2"/>
+<text x="262.5" y="937" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#111111" text-anchor="middle">UPLOAD 50 MB</text>
+<text x="447.5" y="937" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#111111" text-anchor="middle">DOWNLOAD 50 MB</text>
+<rect x="596" y="766" width="320" height="184" rx="6" fill="white" stroke="#222222" stroke-width="1.3"/>
+<text x="612" y="790" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#111111" text-anchor="start">Kết quả đối chiếu B01 (UTC+7)</text>
+<line x1="612" y1="798" x2="900" y2="798" stroke="#666666" stroke-width="0.8"/>
+<text x="612" y="818" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="start">• 10 upload + 10 download × 50 MB</text>
+<text x="612" y="838" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="start">• 20 / 20 lượt khớp SHA-256 (0 lỗi)</text>
+<text x="612" y="864" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#333333" text-anchor="start">Goodput 1 phiên (rep-005):</text>
+<text x="612" y="884" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#111111" text-anchor="start">270,764 Mbps (1 phiên mẫu)</text>
+<text x="612" y="910" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#333333" text-anchor="start">Trung bình 5 phiên cùng cấu hình:</text>
+<text x="612" y="930" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#111111" text-anchor="start">262,615 Mbps (SD ±15,528)</text>
+<rect x="28" y="978" width="904" height="40" rx="6" fill="white" stroke="#222222" stroke-width="1.2"/>
+<text x="44" y="1002" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="start">Chú giải:</text>
+<line x1="110.0" y1="998.0" x2="143.5" y2="998.0" stroke="#222222" stroke-width="2.2"/>
+<polygon points="152.0,998.0 143.5,1002.2 143.5,993.8" fill="#222222"/>
+<text x="160" y="1002" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="start">Nét liền: dữ liệu (64 KiB)</text>
+<line x1="342.0" y1="998.0" x2="375.5" y2="998.0" stroke="#222222" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polygon points="384.0,998.0 375.5,1002.2 375.5,993.8" fill="#222222"/>
+<text x="392" y="1002" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#111111" text-anchor="start">Nét đứt: điều khiển / khóa</text>
+<rect x="566" y="989" width="24" height="17" rx="3" fill="white" stroke="#222222" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="598" y="1002" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#111111" text-anchor="start">Khung nét đứt: nhánh lỗi (SERVER/FILE_BUSY, Fatal)</text>
+<text x="28" y="1036" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#333333" text-anchor="start">Nguồn đối chiếu: src/server/server.py, src/server/storage.py • Dữ liệu LAN B01 (0d359eac-31ec-4af1-b65f-fab529391dd5)</text>
 </svg>
