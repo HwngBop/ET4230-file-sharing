@@ -1723,8 +1723,8 @@
   "session_repetitions": 135,
   "summary_comparison": "MATCH",
   "std_definition": "sample standard deviation, ddof=1",
-  "script_sha256": "1986e3d037555990bb9753ce2a98a29c12b4dc1d8f6e18bbcbb3b3442c1d2e65",
-  "python": "3.12.14",
+  "script_sha256": "206c8572ce073ccbd6f2385fde3b94c7c0ead3b0bc4c517e63c637fa8c4406c3",
+  "python": "3.12.16",
   "matplotlib": "3.10.8",
   "output_sha256": {
     "aggregate.csv": "fc47cc83e31ad06012eafef6a08224ace1308207a222368a82cf3e5ad17532b6",

@@ -54,6 +54,9 @@ def analyze(source):
     uuid.UUID(exp_id)
     require(summary['experiment_id'] == exp_id, 'Summary experiment mismatch')
     require(experiment['run_mode'] == 'benchmark' and experiment['scope'] == 'LAN', 'Not LAN benchmark')
+    require(summary.get('run_mode') == experiment['run_mode'], 'Summary mode mismatch')
+    require(summary.get('status') in ('PASS', 'FAIL') and
+            summary.get('acceptance_status') == summary['status'], 'Summary acceptance mismatch')
     require(experiment['repeats'] >= 5, 'At least five repetitions required')
     commit = experiment['client']['commit_sha']
     require(commit == experiment['server']['commit_sha'], 'Client/Server commit mismatch')
@@ -142,11 +145,20 @@ def analyze(source):
                                direction=direction, repetitions=experiment['repeats'], attempted_transfers=len(items),
                                completed_transfers=len(successful), failures=failed, missing=0, invalid=0,
                                error_rate=failed / len(items), **stats([float(r['throughput_mbps']) for r in successful])))
+    session_index = {(r['scenario_id'], r['repetition_index']): r for r in summary['repetitions']}
+    require(len(session_index) == len(summary['repetitions']) and
+            set(session_index) == set(repetitions), 'Summary repetitions mismatch')
     for (scenario, rep), items in sorted(repetitions.items()):
         manifest = expected[(scenario, rep, items[0]['client_id'], items[0]['direction'])][3]
         makespan = manifest['makespan_s']
         successful = [r for r in items if r['status'] == 'SUCCESS']
-        require((manifest['status'] == 'PASS') == (len(successful) == len(items)), 'Manifest status mismatch')
+        failed_clients = {r['client_id'] for r in items if r['status'] == 'FAILED'}
+        for worker in manifest['workers']:
+            expected_status = 'FAIL' if worker['client_id'] in failed_clients else 'PASS'
+            require(worker['status'] == expected_status and
+                    bool(worker['errors']) == (expected_status == 'FAIL'), 'Worker status mismatch')
+        require(manifest['status'] == ('FAIL' if failed_clients else 'PASS'), 'Manifest status mismatch')
+        require(session_index[scenario, rep] == manifest, 'Summary repetition mismatch')
         for direction in ['upload', 'download', 'combined']:
             selected = [r for r in successful if direction == 'combined' or r['direction'] == direction]
             verified = sum(int(r['transferred_bytes']) for r in selected)

@@ -1,9 +1,10 @@
 test_failed_is_counted_and_excluded_from_success_mean (test_benchmark_analysis.AnalysisTests.test_failed_is_counted_and_excluded_from_success_mean) ... ok
+test_inconsistent_acceptance_mode_and_worker (test_benchmark_analysis.AnalysisTests.test_inconsistent_acceptance_mode_and_worker) ... ok
 test_official_counts_summary_and_single_raw_selection (test_benchmark_analysis.AnalysisTests.test_official_counts_summary_and_single_raw_selection) ... ok
 test_rejects_duplicate_missing_nonfinite_wrong_size_checksum_and_mode (test_benchmark_analysis.AnalysisTests.test_rejects_duplicate_missing_nonfinite_wrong_size_checksum_and_mode) ... ok
 test_rejects_summary_and_metadata_mismatch (test_benchmark_analysis.AnalysisTests.test_rejects_summary_and_metadata_mismatch) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.736s
+Ran 5 tests in 0.914s
 
 OK

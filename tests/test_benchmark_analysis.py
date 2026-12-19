@@ -65,6 +65,26 @@ class AnalysisTests(unittest.TestCase):
         obj['server']['commit_sha'] = '0'*40; p.write_text(json.dumps(obj))
         with self.assertRaisesRegex(ValueError, 'commit mismatch'): analysis.analyze(self.source)
 
+    def test_inconsistent_acceptance_mode_and_worker(self):
+        summary = self.source / 'summary.json'
+        rep = self.source / 'c1-b16384-test_10MB.bin/rep-001/repetition.json'
+        for path, message, mutate in [
+            (summary, 'acceptance mismatch', lambda d: d.update(acceptance_status='FAIL')),
+            (summary, 'mode mismatch', lambda d: d.update(run_mode='smoke')),
+            (rep, 'Worker status mismatch', lambda d: d['workers'][0].update(status='FAIL', errors=['TIMEOUT'])),
+            (summary, 'Summary repetition mismatch', lambda d: d['repetitions'][0].update(status='FAIL')),
+        ]:
+            with self.subTest(message=message):
+                original = path.read_bytes()
+                data = json.loads(original)
+                mutate(data)
+                path.write_text(json.dumps(data))
+                try:
+                    with self.assertRaisesRegex(ValueError, message):
+                        analysis.analyze(self.source)
+                finally:
+                    path.write_bytes(original)
+
     def test_failed_is_counted_and_excluded_from_success_mean(self):
         self.mutate(lambda rs: rs[0].update(status='FAILED', checksum_match='false', throughput_mbps='',
                                           error_message='TIMEOUT', transferred_bytes='0', file_size_bytes='0'))
@@ -75,9 +95,13 @@ class AnalysisTests(unittest.TestCase):
         record = obj['configurations'][0]
         record.update(completed_transfers=4, failures=1, error_rate=.2, mean_mbps=statistics.mean(rates),
                       median_mbps=statistics.median(rates), std_mbps=statistics.stdev(rates))
-        obj['status']='FAIL'; p.write_text(json.dumps(obj))
+        obj.update(status='FAIL', acceptance_status='FAIL')
+        rep = obj['repetitions'][0]
+        rep['status'] = 'FAIL'
+        rep['workers'][0].update(status='FAIL', errors=['TIMEOUT'])
+        p.write_text(json.dumps(obj))
         p=self.source/'c1-b16384-test_10MB.bin/rep-001/repetition.json'
-        obj=json.loads(p.read_text()); obj['status']='FAIL'; p.write_text(json.dumps(obj))
+        p.write_text(json.dumps(rep))
         groups=analysis.analyze(self.source)[2]
         item=next(r for r in groups if r['num_clients']==1 and r['chunk_size_bytes']==16384
                   and r['source_size_bytes']==10000000 and r['direction']=='upload')

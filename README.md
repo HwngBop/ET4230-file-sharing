@@ -265,7 +265,7 @@ Test-NetConnection 192.168.1.10 -Port 5000
 File phải đúng 1.000.000, 10.000.000 và 50.000.000 byte; generator không tự ghi đè fixture cũ. Sau khi hoàn tất kiểm thử, LAN smoke và review theo mục dưới, chạy ma trận chính thức bằng một lệnh:
 
 ```powershell
-python scripts/run_benchmark.py --mode benchmark --host 192.168.1.10 --port 5000 --num-clients 1 5 10 --chunk-size 16384 65536 262144 --files-dir ../et4230-benchmark-fixtures --results-dir ../et4230-benchmark-results --repeats 5 --server-metadata ../et4230-benchmark-results/server-s3.json --network-type Wi-Fi --download
+python scripts/run_benchmark.py --mode benchmark --host 192.168.1.10 --port 5000 --num-clients 1 5 10 --chunk-size 16384 65536 262144 --files-dir ../et4230-benchmark-fixtures --results-dir D:\E\B01 --repeats 5 --server-metadata ../et4230-benchmark-results/server-s3.json --network-type Wi-Fi --download
 $LASTEXITCODE
 ```
 
@@ -279,7 +279,9 @@ LAN smoke và benchmark đều yêu cầu SHA Client và metadata Server đầy 
 
 ### Kết quả và cách đọc
 
-Mỗi experiment có thư mục UUID riêng dưới `<results-dir>/smoke/` hoặc `<results-dir>/benchmark/` (lệnh mẫu dùng `../et4230-benchmark-results` ngoài checkout): `experiment.json`, `raw.csv`, `summary.json` và các thư mục scenario/repetition/Client. Mỗi repetition tạo session/socket mới, tên file remote và download folder riêng. Parent tổng hợp CSV sau khi worker hoàn tất; không dùng nhiều writer trên cùng CSV.
+Trên Windows, chọn đường dẫn tuyệt đối ngắn ngoài Git cho kết quả (ví dụ `D:\E\B01` trên ổ D có quyền ghi, đổi B01 khi đo đợt mới). Dùng đường dẫn ngắn cho cả smoke và benchmark để tránh lỗi khi ghi tệp `.part` lồng nhiều cấp. Metadata và fixture có thể nằm ở thư mục riêng như lệnh trên.
+
+Mỗi experiment có thư mục UUID riêng dưới `<results-dir>/smoke/` hoặc `<results-dir>/benchmark/` (ví dụ `D:\E\B01` ngoài checkout): `experiment.json`, `raw.csv`, `summary.json` và các thư mục scenario/repetition/Client. Mỗi repetition tạo session/socket mới, tên file remote và download folder riêng. Parent tổng hợp CSV sau khi worker hoàn tất; không dùng nhiều writer trên cùng CSV.
 
 Raw CSV ghi cấu hình, run/session/environment UUID, commit, thời gian, Mbps, checksum, status và lỗi. Summary đếm completed transfers, failures/error rate, mean/median/sample std theo cấu hình và makespan. Dòng FAILED hoặc có validation_error không được tính vào mẫu thành công; source_size không được coi là transferred_bytes khi thất bại.
 
