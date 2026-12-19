@@ -5,7 +5,7 @@
 **Nhánh tham chiếu:** `main` (`fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`)  
 **Phạm vi tài liệu:** Kiến trúc tổng thể hệ thống, tầng giao thức ứng dụng, vòng đời TCP, mô hình Server đa luồng đồng thời, quản lý tài nguyên/khóa tệp, cấu hình `chunk_size` và đối chiếu kiểm thử trên mã nguồn thực tế `main`.
 
-> **Nguyên tắc trung thực kỹ thuật:** Mọi mô tả dưới đây được đối chiếu trực tiếp với mã nguồn `src/server/`, `src/common/protocol.py`, `configs/server.json`, `scripts/` và bộ kiểm thử trong `tests/` tại commit `fc4d43f`. Tài liệu **không gán** các tính năng chưa triển khai trong `main` và phân tách rạch ròi giữa số liệu loopback đã lưu trong repo với dữ liệu LAN hai máy thật đang chờ nghiệm thu.
+> **Nguyên tắc trung thực kỹ thuật:** Mọi mô tả dưới đây được đối chiếu trực tiếp với mã nguồn `src/server/`, `src/common/protocol.py`, `configs/server.json`, `scripts/` và bộ kiểm thử trong `tests/` tại commit `fc4d43f`. Tài liệu **không gán** các tính năng chưa triển khai trong `main` và phân tách rạch ròi giữa số liệu loopback đã lưu trong repo với dữ liệu LAN hai máy thật B01 ngày 19/12/2026.
 
 ---
 
@@ -115,7 +115,7 @@ stateDiagram-v2
 2. **Tiếp nhận & Điều phối (`FileServer._accept_client()`, [src/server/server.py#L103-L139](../../src/server/server.py#L103-L139)):**
    - Main thread **không xử lý truyền tệp trực tiếp**. Mỗi kết nối được cấp một mã định danh tăng dần `conn-<seq>` dưới khóa `self._lock`.
    - Nếu `len(self._active_clients) < self.config.max_clients`, Server đăng ký socket vào `self._active_clients[connection_id]` và tạo `threading.Thread` (`daemon=True`, tên `client-worker-conn-<seq>`) chạy `_client_worker()`.
-   - `self._lock` chỉ bảo vệ việc đọc/ghi hai dictionary theo dõi (`_active_clients`, `_workers`) và bộ đếm `_connection_seq` — **tuyệt đối không giữ global lock trong lúc chờ mạng hoặc đọc/ghi đĩa**.
+   - `self._lock` bảo vệ trạng thái dùng chung khi khởi tạo listener, cấp mã kết nối và cập nhật `_active_clients`, `_workers`. Các worker truyền payload ngoài vùng khóa này.
 3. **Cách ly lỗi & Timeout theo từng kết nối (`FileServer._client_worker()` & `_handle_client()`, [src/server/server.py#L187-L297](../../src/server/server.py#L187-L297)):**
    - Mỗi Worker đặt `client.settimeout(self.config.client_timeout)` riêng trên socket của mình. Khi Client A đứng yên quá `client_timeout` (mặc định `30.0` giây), chỉ socket của Client A phát sinh `socket.timeout` → nhận `ERROR/TIMEOUT` → thoát Worker và giải phóng slot; các Client khác không bị ảnh hưởng.
    - Khi Client ngắt kết nối đột ngột giữa header/payload (`PeerDisconnected` hoặc `OSError`), khối `finally:` trong `_handle_client()` luôn gọi `self.storage.release_all(connection_id)` và khối `finally:` trong `_client_worker()` luôn đóng socket (`with client:`) và gỡ bỏ `connection_id` khỏi `_active_clients`, `_workers`.
@@ -123,7 +123,7 @@ stateDiagram-v2
 4. **Dừng Server an toàn (`FileServer.close()`, [src/server/server.py#L199-L227](../../src/server/server.py#L199-L227)):**
    - Đặt `self.stopping = True`, đóng `listener` để ngừng nhận kết nối mới.
    - Lấy snapshot danh sách socket và worker thread đang hoạt động dưới `self._lock`, gọi `shutdown(SHUT_RDWR)` và `close()` lên từng client socket để đánh thức các Worker đang chặn ở `recv()`/`sendall()`.
-   - Gọi `worker.join(timeout=5.0)` chờ các Worker thoát sạch sẽ (các Worker tự xóa tracking trong `finally:`).
+   - `worker.join(timeout=5.0)` giới hạn thời gian chờ **từng** worker. Cần kiểm tra `is_alive()` để biết luồng còn chạy sau khi chờ. Worker tự dọn thông tin theo dõi trong `finally`.
 
 ---
 
@@ -209,13 +209,21 @@ Một nguyên tắc cốt lõi của lập trình socket TCP trong hệ thống 
 
 ## 7. Ví dụ Concurrent 10 Client và Trạng thái Bằng chứng LAN
 
-### 7.1. Tình trạng bằng chứng thực nghiệm trên nhánh `main` (`fc4d43f`)
+### 7.1. Bằng chứng LAN B01 · 19/12/2026
 
-Theo rà soát trung thực toàn bộ nhánh `main`:
-- **Chưa có kết quả chạy LAN hai máy (PC Ethernet ↔ Laptop Wi-Fi) cho 10 Client được commit trên `main`.** Cụ thể, tệp [results/sprint3/samples/verification-2026-12-08/manifest.json#L20-L21](../../results/sprint3/samples/verification-2026-12-08/manifest.json#L20-L21) và [README.md#L308](../../README.md#L308) ghi nhận rõ: `two_host_lan_smoke: NOT RUN`, `windows_full_pytest: NOT RUN` (tại đợt kiểm chứng Linux 08/12/2026).
-- Các dữ liệu chạy thật **10 Client đồng thời** hiện có sẵn trong repo là các phiên **Linux loopback (`127.0.0.1`, `same_host=true`)** chạy với đúng code Server concurrent của dự án. Vì vậy tài liệu trình bày chi tiết ví dụ 10 Client từ dữ liệu thật trong repo, đồng thời **không gán nhãn đây là tốc độ LAN thật** và giữ mục chờ điền số liệu khi nhóm chạy nghiệm thu LAN hai máy.
+Hai máy chạy Python 3.11.18, commit `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`. PC Ethernet `192.168.1.115:5000` dùng bộ đệm 64 KiB, tối đa 10 kết nối và lệnh chạy đặt `--client-timeout 60` (mặc định 30 giây). Laptop Wi-Fi `192.168.1.215` mở nhiều kết nối TCP. IP Client lấy từ socket và log Server.
 
-### 7.2. Ví dụ thực tế 10 Client đồng thời từ mẫu đã lưu trong repo
+| Bằng chứng | Giá trị đối chiếu |
+| --- | --- |
+| Thí nghiệm | `0d359eac-31ec-4af1-b65f-fab529391dd5`, acceptance PASS, 135/135 phiên, 1.440/1.440 lượt thành công |
+| Phiên mẫu | `c10-b262144-test_50MB.bin/rep-005`, session `86b16e16-a84f-4ea6-82a1-3e43f3e7319d` |
+| Server | `conn-732` đến `conn-741` đều CONNECT lúc 11:44:07, QUIT từ 11:44:35 đến 11:44:36 (UTC+7). Cả 10 kết nối cùng tồn tại trước lần QUIT đầu tiên. |
+| Kết quả phiên | 10 upload và 10 download, mỗi lượt 50.000.000 byte, toàn bộ khớp SHA-256. 8 × 1.000.000.000 / (29,5460439 × 10⁶) = **270,764 Mbps** cho cả phiên. |
+| Năm lần lặp cùng cấu hình | Goodput hai chiều trung bình 262,615 Mbps, trung vị 270,764 Mbps, độ lệch chuẩn mẫu 15,528 Mbps. |
+
+Mẫu số là thời gian toàn phiên, gồm cả khởi tạo và thu dọn. Không cộng tốc độ từng kết nối. Với 10 kết nối, mỗi mức bộ đệm có 300 lượt qua ba cỡ tệp, hai chiều và năm lần lặp. Nguồn: `ET4230_BENCHMARK_FINAL.zip` → `server.log`, `benchmark/<experiment_id>/raw.csv`, `summary.json` và [bảng thống kê B01](https://github.com/HwngBop/ET4230-file-sharing/blob/dd2c91a00feaa4d17db96aefffe3008d740205f4/results/sprint4/official/processed/aggregate.csv). Đối chiếu [CN21-33](https://operationsystem20252.atlassian.net/browse/CN21-33) và [CN21-38](https://operationsystem20252.atlassian.net/browse/CN21-38) khi dựng hình.
+
+### 7.2. Kiểm thử chức năng trên loopback (tách khỏi số liệu LAN)
 
 #### Ví dụ A — Phiên kiểm chứng concurrency 10 Client (`results/sprint2-samples/clients-10/`)
 
@@ -250,17 +258,6 @@ Trong đợt chạy smoke Sprint 3 trên Linux Python `3.11.17` ([matrix-smoke.j
 | 10 | 65536 | 16384 | 60 | 60 / 60 (`PASS`) | 4.916 | 0 |
 | 10 | 65536 | 65536 | 60 | 60 / 60 (`PASS`) | 3.799 | 0 |
 | 10 | 65536 | 262144 | 60 | 60 / 60 (`PASS`) | 3.559 | 0 |
-
-#### Khung ghi nhận bằng chứng LAN hai máy thật (chờ cập nhật từ đợt đo S3-07)
-
-Khi nhóm hoàn tất phép đo chính thức trên hai máy (**PC Ethernet `192.168.x.x` ↔ Laptop Wi-Fi**) theo [report/sprint3-benchmark-runbook.md](../sprint3-benchmark-runbook.md), cập nhật trực tiếp các thông số thực đo của đợt chạy 10 Client vào bảng dưới (không sao chép số liệu loopback):
-
-| Trường đối chiếu LAN | Giá trị cần điền từ kết quả đo thực tế (`--mode benchmark`) |
-| --- | --- |
-| Commit SHA (Client & Server) | `<40-char git rev-parse HEAD>` |
-| Địa chỉ & Giao diện mạng | Server Ethernet `<IP>:5000` (`chunk=65536`, `max_clients=10`) ↔ Client Wi-Fi `<IP>` |
-| Experiment ID / `num_clients=10` | `<experiment_id>` — `300` rows/chunk (`10 clients × 3 files × 2 directions × 5 repeats`) |
-| Kết quả xác thực & Log Server | `acceptance_status`, số lượng `conn-*` đồng thời trong `logs/server.log`, mean/median/std Mbps |
 
 ---
 
@@ -318,4 +315,4 @@ Khi nhóm hoàn tất phép đo chính thức trên hai máy (**PC Ethernet `192
 3. **Phân trang `LIST` & giới hạn header:** Phản hồi `LIST` nằm trong một JSON frame tối đa `65536` byte; nếu thư mục lưu trữ chứa quá nhiều tệp làm header vượt 64 KiB, Server trả `HEADER_TOO_LARGE` và đóng kết nối.
 4. **Hành vi `client_timeout`:** `client_timeout` (mặc định `30s`) là timeout cho từng thao tác I/O socket; một lượt truyền tệp rất lớn không bị cắt giữa chừng nếu dòng dữ liệu vẫn tiến triển liên tục, nhưng nếu mạng treo lâu hơn ngưỡng này thì socket đóng và Client phải tải/gửi lại từ đầu.
 5. **Xác nhận phiên bản Server từ xa:** `scripts/run_benchmark.py` đối chiếu `commit_sha` giữa Client và tệp JSON metadata do người vận hành thu trên máy Server (`collect_environment.py`); giao thức chưa có lệnh handshake để Client truy vấn trực tiếp commit SHA hay `chunk_size` từ tiến trình Server đang chạy.
-6. **Bằng chứng LAN và Windows/Python 3.11:** Các số liệu 10 Client đang có trong `main` đều là kiểm thử loopback trên Linux; cần bổ sung kết quả chạy thực tế trên hai máy LAN (PC Ethernet ↔ Laptop Wi-Fi) và log full pytest trên Windows/Python 3.11 để hoàn tất nghiệm thu cuối môn học.
+6. **Phạm vi kiểm chứng:** Windows/Python 3.11.18 ghi nhận 236 test qua tại `fc4d43f` (B01, `windows-verification/pytest.txt`). Kết quả LAN tại mục 7.1 áp dụng cho một cặp thiết bị và một mạng. Các lần kiểm thử Linux và Python 3.12.6 được trình bày riêng.
