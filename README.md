@@ -314,3 +314,5 @@ Cập nhật 08/12/2026: kiểm tra SHA và phân tách smoke/benchmark có regr
 [Bộ tài liệu bảo vệ](report/defense/README.md) gồm sổ tay bám code, bản đồ repo, 101 câu hỏi có trả lời mẫu/câu hỏi tiếp/dẫn chứng, và [quiz vấn đáp offline](report/defense/quiz.html). Tải HTML rồi mở bằng trình duyệt hoặc xem hướng dẫn chạy local trong bộ tài liệu. Script dựng học liệu chỉ định dạng nội dung ôn tập, không thay pipeline phân tích benchmark.
 
 [Đối chiếu và ghép báo cáo Sprint 4](report/sprint4/report-integration.md) phân định nội dung S4-01/S4-02/S4-04, ghi nhận kết quả Windows do PR #20 báo cáo cùng lần test lỗi trước đó, và các điểm cần giải thích khi bảo vệ. PR #20 chưa merge; kết quả đó không thay raw benchmark LAN chính thức.
+
+Bản trình bày Word/PDF cập nhật dữ liệu LAN: [báo cáo tổng hợp và phần S4-04 riêng](report/sprint4/final/README.md). Times New Roman cỡ 13, có mục lục, danh mục bảng/hình, 4 biểu đồ và phụ lục 54 nhóm; chờ review.

@@ -109,3 +109,5 @@ python scripts/analyze_benchmark.py --source results/sprint4/official/source --o
 [provenance.json](../../results/sprint4/official/processed/provenance.json) liên kết script/input/output SHA-256 và toàn bộ run_id; [script](../../scripts/analyze_benchmark.py) đọc duy nhất root raw. Manifest con chỉ cung cấp metadata/makespan; descendant CSV không được đọc. Không sửa raw/summary để tạo khớp; mismatch, invalid, duplicate hoặc missing làm exit nonzero.
 
 Chờ Hưng review pipeline, bảng, provenance, diễn giải và việc nghiệm thu raw theo quy trình nhóm trước khi đánh dấu Done. [Bộ ôn bảo vệ](../defense/README.md) được cập nhật để giải thích số liệu thật và giới hạn.
+
+Bản Word/PDF để đọc và ghép báo cáo: [final/README.md](final/README.md). Nội dung được dựng từ cùng processed CSV, có phụ lục 54 nhóm và hình rút gọn theo cấu hình đã ghi; không thêm raw hoặc số đo mới.
