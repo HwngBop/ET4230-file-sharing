@@ -532,15 +532,16 @@ Thử các ca lỗi bằng tay trong Client: gõ `foo`, `list` khi chưa `connec
 
 Benchmark ma trận 1/5/10 Client × 16/64/256 KiB × 1/10/50 MB, 5 lần lặp, cần hai máy LAN, metadata Server và working tree sạch: làm theo [sprint3-benchmark-runbook.md](../sprint3-benchmark-runbook.md) (lệnh một dòng nằm ở README §11). Dữ liệu từ lượt chạy đó mới là cơ sở để so sánh cấu hình chunk/concurrency trong báo cáo.
 
-### 9.7 Dọn dẹp sau demo
+### 9.7 Lưu minh chứng sau demo
+
+Dừng Client và Server, giữ thư mục demo cùng CSV và log để đối chiếu. Xem riêng các tệp có thể đã phát sinh:
 
 ```powershell
-Remove-Item -Recurse -Force "$demo"                          # thư mục demo ngoài repo
-Remove-Item -Recurse -Force results\environment.json, results\environments   # file Client tự sinh (chưa tracked)
-git status --short                                            # phải trống
+git status --short --untracked-files=all -- results/environment.json results/environments
+Get-ChildItem -LiteralPath $demo -Recurse -File
 ```
 
-Chỉ xóa các đường dẫn trên khi chắc chắn chúng do demo sinh ra.
+Đối chiếu thời gian và UUID với phiên demo. Nếu cần checkout sạch, chuyển riêng các tệp đã xác định thuộc phiên vừa chạy sang thư mục ngoài repo hoặc dùng bản clone sạch khác. Giữ nguyên dữ liệu các lần đo trước. Chạy lại `git status --short` trước khi thu metadata.
 
 ## 10. Bằng chứng kiểm chứng
 
@@ -653,7 +654,7 @@ Phần này lấy từ mục "Review / hạn chế", "Lỗi tìm thấy" và "Gh
 
 Tác giả **không review PR của thành viên khác**. Việc đọc code Server, runner và hợp đồng lỗi chỉ nhằm làm đúng phần Client được giao (đối chiếu giao thức, tìm lỗi ghép nối như `label_error()` ở PR #10). Các PR #8, #10, #15 của tác giả đều do nhóm trưởng merge (theo lịch sử git).
 
-PR của S4-02 sẽ được tạo **sau khi** người phụ trách duyệt nội dung; chưa có PR tại thời điểm viết.
+Theo dõi thay đổi chương này ở [PR #20](https://github.com/HwngBop/ET4230-file-sharing/pull/20) và sơ đồ tuần tự tại [CN21-35](https://operationsystem20252.atlassian.net/browse/CN21-35).
 
 ## 12. Phụ lục: tự quan sát byte trên dây
 
