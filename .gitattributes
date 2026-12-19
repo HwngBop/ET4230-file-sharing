@@ -1,0 +1,3 @@
+
+# Keep the handed-off source bytes; CRLF is part of the original artifact.
+results/sprint4/official/source/** -text whitespace=cr-at-eol
