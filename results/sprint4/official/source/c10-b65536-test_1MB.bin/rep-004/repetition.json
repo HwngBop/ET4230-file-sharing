@@ -1,0 +1,71 @@
+{
+  "scenario_id": "c10-b65536-test_1MB.bin",
+  "repetition_index": 4,
+  "session_id": "9ec4f788-678d-4b88-b746-f3f6235458a7",
+  "environment_id": "2edf9f4d-dd01-46eb-81b5-164a75f82eb4",
+  "makespan_s": 0.6814357000002929,
+  "run_mode": "benchmark",
+  "status": "PASS",
+  "workers": [
+    {
+      "client_id": "client-01",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    },
+    {
+      "client_id": "client-02",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    },
+    {
+      "client_id": "client-03",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    },
+    {
+      "client_id": "client-04",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    },
+    {
+      "client_id": "client-05",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    },
+    {
+      "client_id": "client-06",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    },
+    {
+      "client_id": "client-07",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    },
+    {
+      "client_id": "client-08",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    },
+    {
+      "client_id": "client-09",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    },
+    {
+      "client_id": "client-10",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    }
+  ]
+}

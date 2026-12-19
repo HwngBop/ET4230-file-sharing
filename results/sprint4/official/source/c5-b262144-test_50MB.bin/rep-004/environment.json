@@ -1,0 +1,47 @@
+{
+  "environment_id": "fc015386-2990-4a17-9bdc-827cef2ac846",
+  "experiment_id": "0d359eac-31ec-4af1-b65f-fab529391dd5",
+  "scenario_id": "c5-b262144-test_50MB.bin",
+  "repetition_index": 4,
+  "session_id": "4d9e1d85-673d-486f-ae6c-fd4b10a72923",
+  "run_mode": "benchmark",
+  "commit_check": "MATCH",
+  "client": {
+    "role": "client",
+    "collected_at": "2026-12-19T04:29:13.191153+00:00",
+    "os": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.18",
+    "cpu": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "logical_cpu_count": 8,
+    "ram_bytes": 16934588416,
+    "hardware_scope": "OS-visible resources; may describe a container/VM",
+    "ip": "192.168.1.215",
+    "network_type": "Wi-Fi",
+    "chunk_size_bytes": 262144,
+    "commit_sha": "fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda",
+    "working_tree_dirty": false
+  },
+  "server": {
+    "role": "server",
+    "collected_at": "2026-12-19T03:13:00.953400+00:00",
+    "os": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.11.18",
+    "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+    "logical_cpu_count": 12,
+    "ram_bytes": 34164097024,
+    "hardware_scope": "OS-visible resources; may describe a container/VM",
+    "ip": "192.168.1.115",
+    "network_type": "Ethernet",
+    "chunk_size_bytes": 65536,
+    "commit_sha": "fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda",
+    "working_tree_dirty": false
+  },
+  "host": "192.168.1.115",
+  "port": 5000,
+  "chunk_size_bytes": 262144,
+  "num_clients": 5,
+  "network_type": "Wi-Fi",
+  "client_socket_ips": [
+    "192.168.1.215"
+  ]
+}

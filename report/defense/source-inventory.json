@@ -1,0 +1,4080 @@
+{
+  "base_commit": "fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda",
+  "tracked_files": 81,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 750,
+      "sha256": "36a221b25cec2b239be165a34438e85c572d26d74fb436951b9dcc02a39e713e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 16018,
+      "sha256": "0b0d2d6ed4caa2981d6cdeeb67c9f3818816c4e0647298602bbff0a5306f634a",
+      "headings": [
+        "# ET4230 — TCP Client–Server File Sharing",
+        "## 1. Mục tiêu và phạm vi",
+        "## 2. Cấu trúc repo hiện tại",
+        "## 3. Yêu cầu môi trường",
+        "### Cài đặt Windows PowerShell",
+        "### Linux/macOS",
+        "## 4. Chạy TCP Server",
+        "## 5. Chạy TCP Client",
+        "## 6. Protocol tầng ứng dụng",
+        "## 7. Kiểm thử tự động",
+        "## 8. Phương pháp đo hiệu năng",
+        "## 9. Log, kết quả, minh chứng",
+        "## 10. Sprint 2 — concurrent test runner",
+        "## 11. Sprint 3 — parameterized benchmark runner",
+        "### Chuẩn bị mã nguồn và Python",
+        "### Cấu hình thực nghiệm",
+        "### Chế độ chạy và phiên bản",
+        "### Kết quả và cách đọc",
+        "### Kiểm chứng và phần còn chờ"
+      ]
+    },
+    {
+      "path": "configs/server.json",
+      "bytes": 217,
+      "sha256": "0654350167b2363cb32d0e5124fde2b43c73996f7c0e5a590aef9cebfdb60fc4"
+    },
+    {
+      "path": "report/client-guide.md",
+      "bytes": 22615,
+      "sha256": "b41e985ba5bd30b3855118637da8c38d51202f48e36635568c4a7b861c356d6f",
+      "headings": [
+        "# Hướng dẫn chạy Client — Sprint 2",
+        "## 1. Yêu cầu",
+        "## 2. Cài đặt môi trường",
+        "## 3. Chạy Client",
+        "## 4. Các lệnh",
+        "## 5. Ví dụ một phiên làm việc",
+        "## 6. Kiểm tra trên một máy",
+        "## 7. Kiểm tra giữa hai máy",
+        "## 8. Thông báo lỗi thường gặp",
+        "## 9. Hành vi cần biết",
+        "## 10. Ghi kết quả CSV",
+        "## 11. Chạy nhiều client cùng lúc để test",
+        "## 12. Kiểm thử tự động",
+        "## 13. Kịch bản kiểm thử lỗi trên hai máy",
+        "## 14. Chunk size (kích thước chunk ứng dụng)",
+        "## 15. Giới hạn hiện tại"
+      ]
+    },
+    {
+      "path": "report/concurrent-csv-validation.md",
+      "bytes": 3244,
+      "sha256": "2a7203c0abf4db0042aebfbdd7a2d094255e704c3e8e8f13f9eae9645f83133a",
+      "headings": [
+        "# Concurrent runner — xác thực CSV trước PASS",
+        "## Lỗi được sửa",
+        "## Các điều kiện được kiểm tra",
+        "## Hành vi được giữ",
+        "## Kiểm chứng"
+      ]
+    },
+    {
+      "path": "report/measurement-guide.md",
+      "bytes": 16723,
+      "sha256": "b34d51d2c25237e43210fa6451747f667cded7ab43e9c1c983224a163163380d",
+      "headings": [
+        "# Đo lường và CSV — Sprint 1",
+        "## 1. Các file của phần việc này",
+        "## 2. Chuẩn bị thư mục và Python",
+        "## 3. Chạy thử trên một máy bằng hai terminal",
+        "### Bước A — tạo file (Windows/Linux cùng lệnh)",
+        "### Bước B — terminal 1: export máy server và chạy server",
+        "### Bước C — terminal 2: chạy baseline",
+        "## 4. Chạy trên hai máy thật",
+        "### Export/ghép thủ công cho client tương tác",
+        "## 5. Phương pháp đo và công thức",
+        "## 6. Cách đọc CSV",
+        "## 7. Kiểm thử và nghiệm thu",
+        "## 8. Lỗi thường gặp",
+        "## 9. Kịch bản demo và lời trình bày"
+      ]
+    },
+    {
+      "path": "report/protocol.md",
+      "bytes": 12626,
+      "sha256": "9838d850d6e41ea9851597f7da00b82c72a2e25d8f91f9291d3466dafddfd8e9",
+      "headings": [
+        "# ET4230 — Application Protocol Specification",
+        "## 1. Mô hình và tầng giao thức",
+        "## 2. Framing — chuẩn wire format",
+        "## 3. Kiểu dữ liệu, metadata và giới hạn",
+        "## 4. UPLOAD",
+        "## 5. DOWNLOAD",
+        "## 6. LIST / QUIT",
+        "## 7. Error handling",
+        "## 8. Phân biệt tin cậy tầng TCP và integrity tầng ứng dụng",
+        "## 9. Measurement và kịch bản kiểm thử",
+        "## 10. Giới hạn và đóng góp kỹ thuật"
+      ]
+    },
+    {
+      "path": "report/server-guide.md",
+      "bytes": 6358,
+      "sha256": "b80bf4f45954165a54a3db471df975120beece29577fbe365d023bc845990ba4",
+      "headings": [
+        "# Hướng dẫn TCP Server — Sprint 1",
+        "## Cấu trúc và phạm vi",
+        "## Cài đặt",
+        "## Chạy server",
+        "## Protocol và kiểm tra LAN/Wi-Fi",
+        "## Logging",
+        "## Kiểm thử"
+      ]
+    },
+    {
+      "path": "report/sprint2-test-plan.md",
+      "bytes": 15745,
+      "sha256": "665b88cf5ee83ea684e7cf03f0801a1080e212740448fc6e3ce885be212cdb0d",
+      "headings": [
+        "# Sprint 2 — Multi-client runner, CSV và môi trường đo",
+        "## 1. Phạm vi và phụ thuộc",
+        "## 2. Chuẩn bị file",
+        "## 3. Chuẩn bị server",
+        "## 4. Chạy runner — ba cấu hình",
+        "## 5. Quy trình LAN hai máy",
+        "## 6. Dữ liệu đầu ra và CSV",
+        "## 7. Đo thời gian và chứng minh concurrency",
+        "## 8. PASS/FAIL và mã thoát",
+        "## 9. Test cases và cách chạy"
+      ]
+    },
+    {
+      "path": "report/sprint2-verification.md",
+      "bytes": 3698,
+      "sha256": "abada4546d629915cee3db406a223135e109e4b3e6c84fee8adc762e05fcd4eb",
+      "headings": [
+        "# Kết quả kiểm chứng Sprint 2",
+        "## Revision và phụ thuộc",
+        "## Kiểm thử",
+        "## Ba phiên CLI với server thật",
+        "## Giới hạn và công việc tích hợp"
+      ]
+    },
+    {
+      "path": "report/sprint3-benchmark-runbook.md",
+      "bytes": 20920,
+      "sha256": "984de7abc1ddf264222c4d2ccda16e4d305b64fbceb38492736a48d2b5d1d3a2",
+      "headings": [
+        "# Sprint 3 benchmark runbook",
+        "## Phạm vi và trạng thái tích hợp",
+        "## Chuẩn bị hai máy (PowerShell)",
+        "## Chọn chế độ và kiểm tra phiên bản",
+        "## Một lệnh chạy ma trận",
+        "## Dung lượng và reset",
+        "## Timing và throughput",
+        "## Đầu ra và PASS/FAIL",
+        "## Kiểm thử và điều kiện còn chờ",
+        "## Cập nhật kiểm chứng 02/12/2026",
+        "### Trạng thái tại ngày 02/12/2026 (lịch sử)",
+        "## Cập nhật tích hợp 05/12/2026",
+        "## Cập nhật 08/12/2026"
+      ]
+    },
+    {
+      "path": "report/sprint3-server-configuration.md",
+      "bytes": 5283,
+      "sha256": "898a5b18493c966dffda96cbfbe6bbae5dde3514be6075a4f357608dec6a5084",
+      "headings": [
+        "# Sprint 3 — Cấu hình Chunk Size trên TCP Server (`CN21-20` / `S3-02`)",
+        "## 1. Cấu hình CLI và JSON",
+        "## 2. Ngữ nghĩa trong Data Path & Contract với Client / Runner",
+        "## 3. Lệnh chạy Server theo từng cấu hình Sprint 3",
+        "# 1. Cấu hình 16 KiB (16384 bytes)",
+        "# 2. Cấu hình 64 KiB (65536 bytes - mặc định)",
+        "# 3. Cấu hình 256 KiB (262144 bytes)",
+        "## 4. Kiểm thử tự động & Bằng chứng Regression"
+      ]
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 330,
+      "sha256": "8230d1a21ec5cfffcf25d1f2cb8317f8993ae1745ba1f88b0a17a6c951a4e7e8"
+    },
+    {
+      "path": "results/sprint2-samples/README.md",
+      "bytes": 1862,
+      "sha256": "7f87755971d17c277560fa2ca2977efb705a1c0f2c90f3e4961d060982da72fd",
+      "headings": [
+        "# Mẫu Sprint 2 từ chạy thật"
+      ]
+    },
+    {
+      "path": "results/sprint2-samples/clients-1/all-transfers.csv",
+      "bytes": 2035,
+      "sha256": "530083f3668d82a50f5cbd0d4b510eb12bb98f33c096a02c8b201b996c09afc9",
+      "data_rows": 6
+    },
+    {
+      "path": "results/sprint2-samples/clients-1/environment.json",
+      "bytes": 2396,
+      "sha256": "5c876cf57399bed3f2801b046ccb75aae54f3a3709053d22642bbf8e2e97eee2"
+    },
+    {
+      "path": "results/sprint2-samples/clients-1/runner.log",
+      "bytes": 49,
+      "sha256": "94643b3127d0f24af6c9e19d4977ec521d8e0b389f902325f8432e57ae7b5e80"
+    },
+    {
+      "path": "results/sprint2-samples/clients-1/summary.json",
+      "bytes": 2728,
+      "sha256": "6ca83b4505e70eb9cfd5be4d2e11d2108a575dd4e63d6cb86055c29999f3ccb0"
+    },
+    {
+      "path": "results/sprint2-samples/clients-10/all-transfers.csv",
+      "bytes": 18516,
+      "sha256": "8c5974db9349aa35ac32b34783db0d83cdbfd932807bf030003424ec3066804b",
+      "data_rows": 60
+    },
+    {
+      "path": "results/sprint2-samples/clients-10/environment.json",
+      "bytes": 2793,
+      "sha256": "4bfeaf92d77c47ee00516e156a55e955a9eeffbaabd8ed40428d124b42ac93a8"
+    },
+    {
+      "path": "results/sprint2-samples/clients-10/runner.log",
+      "bytes": 193,
+      "sha256": "b644005a539f853a8b36bce5986e7b84cd58526813532e13ee3dc0ef4ad9ca90"
+    },
+    {
+      "path": "results/sprint2-samples/clients-10/summary.json",
+      "bytes": 19487,
+      "sha256": "1fe9c0d49489df4f3df390fdffdbe64e4bc495e657a167990343ec842b334389"
+    },
+    {
+      "path": "results/sprint2-samples/clients-5/all-transfers.csv",
+      "bytes": 9341,
+      "sha256": "9a4b428d2ad63e146aa79348d4a05c0d364de37762f208d6e8894b59de090cc5",
+      "data_rows": 30
+    },
+    {
+      "path": "results/sprint2-samples/clients-5/environment.json",
+      "bytes": 2572,
+      "sha256": "e4f6bad80d06e8f74e3e1fcc3ed9ec22958fb7f86885845a9595029bb2a9898b"
+    },
+    {
+      "path": "results/sprint2-samples/clients-5/runner.log",
+      "bytes": 113,
+      "sha256": "0b86be2262cb27ed392ba3cab63428de07e337ed5ad3748962e5dc8af62054f6"
+    },
+    {
+      "path": "results/sprint2-samples/clients-5/summary.json",
+      "bytes": 10172,
+      "sha256": "36dbe5619284b768dbd3275b20cec0e43e389e8a766fdab889f7af606bfcfc66"
+    },
+    {
+      "path": "results/sprint2-samples/test-suite.log",
+      "bytes": 7332,
+      "sha256": "1b244eae04d78b66ef4a1a00be19a036bd71482334619cfd6d78e1182ed904da"
+    },
+    {
+      "path": "results/sprint3/samples/README.md",
+      "bytes": 2594,
+      "sha256": "106059af1482b390e49db618e7c4fdedb10faa5f2010989a803f8358fedff3c2",
+      "headings": [
+        "# Sprint 3 loopback smoke samples"
+      ]
+    },
+    {
+      "path": "results/sprint3/samples/environment.json",
+      "bytes": 1485,
+      "sha256": "b48fd3c78ad0710f6a8f7260c46d13c2b1484ee75cac14c1fb97316198be53af"
+    },
+    {
+      "path": "results/sprint3/samples/experiment.json",
+      "bytes": 2312,
+      "sha256": "383b731a07ba02b354d8c05296a5f766ce00245375f29a9100b19636fe952cb4"
+    },
+    {
+      "path": "results/sprint3/samples/matrix-smoke.json",
+      "bytes": 2202,
+      "sha256": "7ac6cee31f3cb038656684bd36378ad2d1974961fb83fda51675184a6306a875"
+    },
+    {
+      "path": "results/sprint3/samples/pytest-python311.txt",
+      "bytes": 261,
+      "sha256": "028fc515f774cef09f99b7973777257c4e9f6173067a627794bf9d8375cb3a0b"
+    },
+    {
+      "path": "results/sprint3/samples/raw.csv",
+      "bytes": 1157,
+      "sha256": "ae57d14acf65b45453f31afb01d421f8344168ee3e30566b57475239e7b74e87",
+      "data_rows": 2
+    },
+    {
+      "path": "results/sprint3/samples/repetition.json",
+      "bytes": 382,
+      "sha256": "b04ca981c8f146fb4e6afc96f6e9cc8c954441ccdfb5d9e8e26f5ed6d8a8b128"
+    },
+    {
+      "path": "results/sprint3/samples/verification-2026-12-02/manifest.json",
+      "bytes": 999,
+      "sha256": "aad8187cdff84953d3e602be1a6a55f0a444f27cd1f3e3cd148f4c1f2476e5d1"
+    },
+    {
+      "path": "results/sprint3/samples/verification-2026-12-02/pytest-main-python311.txt",
+      "bytes": 261,
+      "sha256": "034971f7ef4dab00677d5bff35630bfa7f4d312462732e782dbe5f11a6bc4217"
+    },
+    {
+      "path": "results/sprint3/samples/verification-2026-12-02/pytest-pr14-python311.txt",
+      "bytes": 271,
+      "sha256": "1e97306486364f4d41569acd35d18634cb24ff99df16c708a203c35499f1314b"
+    },
+    {
+      "path": "results/sprint3/samples/verification-2026-12-05/manifest.json",
+      "bytes": 923,
+      "sha256": "a619e768b511970cd9618f42f6ea24201b4c09cb06ffa84aed81485d3d0dd8ba"
+    },
+    {
+      "path": "results/sprint3/samples/verification-2026-12-05/pytest-linux-python311.txt",
+      "bytes": 271,
+      "sha256": "a8e2cc9d433adefc76eb67bc6ac3ebb0a244ac8b8f52776e9c6be161c50e145f"
+    },
+    {
+      "path": "results/sprint3/samples/verification-2026-12-08/manifest.json",
+      "bytes": 1066,
+      "sha256": "2015820799e9ec77dfc728f16d9dbd5a54885a4fbad54cbbc01b08e3bdb0dc3f"
+    },
+    {
+      "path": "results/sprint3/samples/verification-2026-12-08/pytest-linux-python311.txt",
+      "bytes": 351,
+      "sha256": "8da745def18dd22b162be8a1b59a1a3e25f6fccac409f368558d56608ee65174"
+    },
+    {
+      "path": "results/sprint3/server-regression/chunk-smoke.log",
+      "bytes": 7137,
+      "sha256": "4b63d02d6b8de05bff580e01d1021d2130e99ee02bfc6c81340e27e48161a40f"
+    },
+    {
+      "path": "results/sprint3/server-regression/pytest-full.txt",
+      "bytes": 18222,
+      "sha256": "fe878be4dcaa16257b036c62609a50dfd4ec7aa383352a57a1c326afa29ff5cf"
+    },
+    {
+      "path": "scripts/collect_environment.py",
+      "bytes": 1919,
+      "sha256": "587754b2966a6a6db426f4ae461c3de4fc38997de26af991883937b406b0025f",
+      "definitions": [
+        {
+          "name": "main",
+          "line": 12,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "scripts/generate_test_files.py",
+      "bytes": 1557,
+      "sha256": "d58ec507b20d61fbe22d35b554583fc4b5539b481096bb09c6af89ea9e2dba5c",
+      "definitions": [
+        {
+          "name": "generate_files",
+          "line": 12,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 32,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "scripts/run_baseline.py",
+      "bytes": 3216,
+      "sha256": "ea0be8f1ce200bca9fa1685a587383eb362f768635d0cae8af0ab2c62c80ba3c",
+      "definitions": [
+        {
+          "name": "main",
+          "line": 13,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "scripts/run_benchmark.py",
+      "bytes": 22984,
+      "sha256": "47c7938c0606b4cafcfe42e451aebf0926b1db498069c390fce6b9033d963b21",
+      "definitions": [
+        {
+          "name": "write_json",
+          "line": 30,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "write_csv",
+          "line": 34,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_row",
+          "line": 41,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "summarize",
+          "line": 72,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_commits",
+          "line": 95,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_acceptance_config",
+          "line": 110,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run_benchmark",
+          "line": 133,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 344,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "worker",
+          "line": 216,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "scripts/run_concurrent.py",
+      "bytes": 19782,
+      "sha256": "c8986c05b5c4a7e802ce2f7cb56f4648bdaa637acb31fbaf48ee7902959fac30",
+      "definitions": [
+        {
+          "name": "write_json",
+          "line": 26,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "validate_worker_rows",
+          "line": 30,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ReadyGate",
+          "line": 80,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "WorkerClient",
+          "line": 131,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "run_scenario",
+          "line": 169,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 366,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 82,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "wait",
+          "line": 90,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "abort",
+          "line": 101,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "evidence",
+          "line": 106,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 132,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read_response",
+          "line": 138,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "measured_transfer",
+          "line": 146,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "failed_attempt",
+          "line": 160,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "worker",
+          "line": 223,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_test.py",
+      "bytes": 4236,
+      "sha256": "1ff02abb828d6d28bfabf4519797350234d4628241c6c0c776ff438f0f0a905a",
+      "definitions": [
+        {
+          "name": "require_response",
+          "line": 18,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 25,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "src/client/__init__.py",
+      "bytes": 61,
+      "sha256": "36bc69e239c14bfd12502719931ed7b546439ca1fbeb159d4452c66e4dc45c8c",
+      "definitions": []
+    },
+    {
+      "path": "src/client/client.py",
+      "bytes": 24796,
+      "sha256": "b70306ae902d05d0fea5caf9033a37eca109aa504444b65dfd25d9c595bcf0f8",
+      "definitions": [
+        {
+          "name": "ClientError",
+          "line": 82,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ChecksumMismatch",
+          "line": 86,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ServerError",
+          "line": 90,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TransferInterrupted",
+          "line": 105,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "format_size",
+          "line": 109,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "print_result",
+          "line": 117,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "sha256_file",
+          "line": 123,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_checksum",
+          "line": 131,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "io_error_code",
+          "line": 139,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "label_error",
+          "line": 144,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "FileClient",
+          "line": 153,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "unquote",
+          "line": 493,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handle_command",
+          "line": 500,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run_safely",
+          "line": 535,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "build_parser",
+          "line": 557,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 571,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 93,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 154,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "exclusive",
+          "line": 183,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "measured_transfer",
+          "line": 196,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "connected",
+          "line": 223,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "connect",
+          "line": 226,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_connect",
+          "line": 230,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "drop",
+          "line": 258,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "require_connection",
+          "line": 267,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read_response",
+          "line": 271,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "server_error",
+          "line": 284,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "send_request",
+          "line": 290,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "pending_server_error",
+          "line": 300,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "expect",
+          "line": 313,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "list_files",
+          "line": 317,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_list_files",
+          "line": 321,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 336,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_upload",
+          "line": 341,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "download",
+          "line": 404,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_download",
+          "line": 409,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "quit",
+          "line": 465,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_quit",
+          "line": 469,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "find_local_file",
+          "line": 483,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "src/common/__init__.py",
+      "bytes": 56,
+      "sha256": "558a9e52120b3e3008f5862c3782f065d1018b3e8c760f9d5707e59e3f87595d",
+      "definitions": []
+    },
+    {
+      "path": "src/common/csv_logger.py",
+      "bytes": 1132,
+      "sha256": "552c30e70e8d7e162b3dda5aa25ff2caf7f4cc26c65c6fae19cd4b8bac742dd8",
+      "definitions": [
+        {
+          "name": "append_result",
+          "line": 15,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "src/common/environment.py",
+      "bytes": 3545,
+      "sha256": "b2d05f732f3133f8968c74211d17ead9614289f67d71b43f867dbed940a066fe",
+      "definitions": [
+        {
+          "name": "collect_host",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read_host",
+          "line": 55,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "save_environment",
+          "line": 62,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "src/common/measurement.py",
+      "bytes": 2499,
+      "sha256": "c956ee05093f04c0e8de8d719acbad506ea37cfaa8fb8485b340949eae3d6e9c",
+      "definitions": [
+        {
+          "name": "throughput_mbps",
+          "line": 8,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Measurement",
+          "line": 17,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 18,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "start",
+          "line": 38,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "finish",
+          "line": 42,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "src/common/protocol.py",
+      "bytes": 3182,
+      "sha256": "378c72ee03fdcc298b3788b244683f911f8ce4b6682937a1b115b96f1ebd1dc7",
+      "definitions": [
+        {
+          "name": "ProtocolError",
+          "line": 12,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "PeerDisconnected",
+          "line": 19,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Connection",
+          "line": 23,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "encode_header",
+          "line": 73,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 13,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 24,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "receive_header",
+          "line": 29,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "receive_chunk",
+          "line": 57,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "send_header",
+          "line": 69,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "src/common/transfer.py",
+      "bytes": 5315,
+      "sha256": "e5a919f1285e411ca08084162e83b143041ffec710480881aa3f1914b6370e6f",
+      "definitions": [
+        {
+          "name": "validate_chunk_size",
+          "line": 26,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "calculate_sha256",
+          "line": 32,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "compare_checksums",
+          "line": 41,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "recv_exact",
+          "line": 50,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "send_file_data",
+          "line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "receive_file_data",
+          "line": 92,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "src/server/__init__.py",
+      "bytes": 34,
+      "sha256": "c611e70f69eeff2f908f04de7ca246df46b7916a01c8be3d6826bd594439f0c9",
+      "definitions": []
+    },
+    {
+      "path": "src/server/__main__.py",
+      "bytes": 132,
+      "sha256": "e4c3c9769fd2ba96f95686bc827a3c9853f959028f23b349b62f4ae4b66a42c4",
+      "definitions": []
+    },
+    {
+      "path": "src/server/config.py",
+      "bytes": 3326,
+      "sha256": "4ac48172b06038b464d47763cbbddafa7aebdc031523650a2bfeebc5b89a50de",
+      "definitions": [
+        {
+          "name": "ServerConfig",
+          "line": 13,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "load_config",
+          "line": 44,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__post_init__",
+          "line": 23,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "src/server/logging_config.py",
+      "bytes": 1307,
+      "sha256": "ca4f06e669982f7a210e9a09b602af50f2d827064c540379eabe7794d17b2c52",
+      "definitions": [
+        {
+          "name": "EventFormatter",
+          "line": 9,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "configure_logging",
+          "line": 25,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "format",
+          "line": 10,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "src/server/server.py",
+      "bytes": 16007,
+      "sha256": "005275ae59ca2788331622537ddbfd2288adde5f06ed41148f1bc5007ee0c42a",
+      "definitions": [
+        {
+          "name": "FileServer",
+          "line": 20,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "main",
+          "line": 379,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "address",
+          "line": 34,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "active_client_count",
+          "line": 40,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "active_workers",
+          "line": 45,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "active_sockets",
+          "line": 50,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_next_connection_id",
+          "line": 54,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "start",
+          "line": 59,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "serve_forever",
+          "line": 85,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_accept_client",
+          "line": 103,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_reject_busy_client",
+          "line": 141,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_client_worker",
+          "line": 187,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "close",
+          "line": 199,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_log",
+          "line": 229,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_send_error",
+          "line": 236,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_handle_client",
+          "line": 244,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_upload",
+          "line": 299,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_download",
+          "line": 348,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "src/server/storage.py",
+      "bytes": 12792,
+      "sha256": "318ea744e9ebcad169aee34beb88dff17b890c76fa2f91034b2f0c28b8d8fb3d",
+      "definitions": [
+        {
+          "name": "FileBusyError",
+          "line": 55,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ChecksumMismatchError",
+          "line": 60,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "SizeMismatchError",
+          "line": 65,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "FileLockManager",
+          "line": 73,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "UploadSession",
+          "line": 123,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "DownloadHandle",
+          "line": 201,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "FileStorage",
+          "line": 242,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 56,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 61,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 78,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_key",
+          "line": 83,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "try_acquire",
+          "line": 86,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "release",
+          "line": 95,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "release_all",
+          "line": 104,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "is_locked",
+          "line": 111,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "locked_count",
+          "line": 115,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 127,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "write",
+          "line": 144,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "commit",
+          "line": 154,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "abort",
+          "line": 174,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_finish",
+          "line": 189,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__enter__",
+          "line": 193,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__exit__",
+          "line": 196,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 204,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read",
+          "line": 212,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "chunks",
+          "line": 215,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "close",
+          "line": 222,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__enter__",
+          "line": 231,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__exit__",
+          "line": 234,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 243,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "path_for",
+          "line": 255,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "create_upload",
+          "line": 271,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "commit_upload",
+          "line": 275,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "open_download",
+          "line": 287,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "list_files",
+          "line": 294,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "locked",
+          "line": 308,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "begin_upload",
+          "line": 320,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "begin_download",
+          "line": 333,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "release_all",
+          "line": 344,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "cleanup_staging",
+          "line": 348,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "locks",
+          "line": 360,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/__init__.py",
+      "bytes": 45,
+      "sha256": "a2ab7d6ebc80aeb014f35ec4e843b8d7f1a771bb2457539615f92ce72355ba26",
+      "definitions": []
+    },
+    {
+      "path": "tests/test_benchmark_runner.py",
+      "bytes": 15670,
+      "sha256": "18f81a16f9d2cdb51590fe0ac1d27f7388d9c85678417d3ea2d4d4f69baf875d",
+      "definitions": [
+        {
+          "name": "setup",
+          "line": 26,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read_rows",
+          "line": 42,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_matrix_real_server",
+          "line": 47,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_five_independent_repetitions",
+          "line": 59,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_invalid_configuration",
+          "line": 72,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_metadata_mismatch",
+          "line": 77,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_one_worker_fails",
+          "line": 84,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_corrupt_result_cannot_pass",
+          "line": 104,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_missing_row_cannot_pass",
+          "line": 117,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_duplicate_uuid_cannot_pass",
+          "line": 126,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_barrier_wait_excluded_from_transfer_time",
+          "line": 137,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_cli_failure_code",
+          "line": 150,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_lan_requires_real_server_metadata",
+          "line": 156,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_summary_counts_failures_and_uses_sample_std",
+          "line": 161,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_production_server_chunks_and_metadata",
+          "line": 175,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_noninteger_source_size_rejected",
+          "line": 205,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_invalid_rows_count_against_planned_configuration",
+          "line": 216,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_missing_required_measurement_field_is_failure",
+          "line": 233,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_sprint1_and_sprint2_data_untouched",
+          "line": 243,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_s301_rejects_variable_server_chunk_on_lan",
+          "line": 253,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_server_commit_mismatch_or_missing_refused_before_connection",
+          "line": 263,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_missing_client_commit_refused",
+          "line": 275,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_full_matching_commits_are_case_insensitive",
+          "line": 286,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_smoke_pass_is_not_acceptance_pass",
+          "line": 293,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "acceptance_config",
+          "line": 306,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_acceptance_preflight_allows_complete_contract",
+          "line": 314,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_incomplete_smoke_cannot_be_acceptance",
+          "line": 326,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_benchmark_mode_rejected_before_connect_on_smoke_inputs",
+          "line": 331,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "BrokenClient",
+          "line": 85,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "CorruptClient",
+          "line": 105,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "MissingClient",
+          "line": 118,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "DuplicateClient",
+          "line": 128,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "SlowSetup",
+          "line": 138,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "FractionalSize",
+          "line": 206,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "CorruptConfig",
+          "line": 217,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "MissingField",
+          "line": 234,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "connect",
+          "line": 86,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 106,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 119,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 129,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "connect",
+          "line": 139,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 207,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 218,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 235,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_chunk_transfer.py",
+      "bytes": 6154,
+      "sha256": "4a52fbc17e7200716e9f05cf1f3b46729c5a9e305d030be6ff6c54b9f61a7c21",
+      "definitions": [
+        {
+          "name": "TrickleSock",
+          "line": 17,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "RecvExactTests",
+          "line": 28,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Sha256Tests",
+          "line": 51,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TransferTests",
+          "line": 89,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 18,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "recv",
+          "line": 21,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_partial_recv_on_raw_socket",
+          "line": 29,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_partial_recv_on_connection",
+          "line": 33,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_uses_bytes_left_in_connection_buffer_after_header",
+          "line": 37,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_closed_early_raises",
+          "line": 43,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_zero_bytes",
+          "line": 47,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 52,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 56,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_known_value",
+          "line": 59,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_same_file_match_modified_mismatch",
+          "line": 64,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_chunk_size_does_not_change_hash",
+          "line": 75,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_bad_chunk_size",
+          "line": 81,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 90,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 94,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run_transfer",
+          "line": 97,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_file_types_and_all_chunk_sizes",
+          "line": 122,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_corrupted_data_is_mismatch",
+          "line": 140,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_connection_closed_mid_transfer",
+          "line": 165,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "receiver",
+          "line": 104,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "receiver",
+          "line": 149,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_client_chunk_size.py",
+      "bytes": 18713,
+      "sha256": "204162cce13bd8fa8e5e1a67608b6251d324d0ef7e3042643401b8cc4eba9f8b",
+      "definitions": [
+        {
+          "name": "sha",
+          "line": 42,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "CuttingProxy",
+          "line": 46,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "RecordingSocket",
+          "line": 111,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "NoGate",
+          "line": 126,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ChunkTestCase",
+          "line": 136,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TC01_MatrixRoundtrip",
+          "line": 212,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TC02_SizesNotMultipleOfChunk",
+          "line": 238,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TC03_ClientAndServerChunksDiffer",
+          "line": 249,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TC04_FailedRowsAndOldFiles",
+          "line": 307,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TC05_RunnerAndCli",
+          "line": 358,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 49,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "address",
+          "line": 59,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_serve",
+          "line": 62,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_pump",
+          "line": 81,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "close",
+          "line": 105,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 114,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "sendall",
+          "line": 118,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__getattr__",
+          "line": 122,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "wait",
+          "line": 129,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "abort",
+          "line": 132,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 137,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 144,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "start_server",
+          "line": 154,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "quiet",
+          "line": 163,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "new_client",
+          "line": 171,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "make_file",
+          "line": 179,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "rows",
+          "line": 186,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "roundtrip",
+          "line": 190,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "assert_success_rows",
+          "line": 201,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "check",
+          "line": 213,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_16_kib",
+          "line": 222,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_64_kib",
+          "line": 225,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_256_kib",
+          "line": 228,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_default_chunk_is_still_65536",
+          "line": 231,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_edge_sizes_for_each_chunk",
+          "line": 239,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_every_combination_is_correct_and_csv_records_the_client_chunk",
+          "line": 250,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_upload_really_sends_in_configured_chunks",
+          "line": 264,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_really_requests_configured_chunks",
+          "line": 277,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_failed_download_row_keeps_chunk_and_has_no_throughput",
+          "line": 310,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_upload_cut_midway_is_failed_without_throughput",
+          "line": 321,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_cut_midway_keeps_old_file_and_removes_part",
+          "line": 334,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_worker_client_forwards_chunk_size_to_csv",
+          "line": 359,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_constructor_rejects_invalid_chunk_sizes",
+          "line": 375,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_cli_chunk_size_option",
+          "line": 380,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run_main",
+          "line": 389,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_cli_passes_chunk_to_client_and_checks_environment_against_it",
+          "line": 398,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "spy",
+          "line": 288,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_client_real_server.py",
+      "bytes": 17650,
+      "sha256": "749e602124c97244c93bea79a5a4ea24269d67ada93de8ee479d442fabf6804c",
+      "definitions": [
+        {
+          "name": "sha",
+          "line": 38,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "CuttingProxy",
+          "line": 42,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "RealServerTestCase",
+          "line": 122,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TC01_ServerBusy",
+          "line": 210,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TC02_FileBusy",
+          "line": 245,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TC03_UploadInterrupted",
+          "line": 298,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TC04_DownloadInterrupted",
+          "line": 327,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Sprint1Regression",
+          "line": 364,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 49,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "address",
+          "line": 60,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_serve",
+          "line": 63,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_pump",
+          "line": 86,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "close",
+          "line": 114,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 123,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 131,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "start_server",
+          "line": 145,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "quiet",
+          "line": 154,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "new_client",
+          "line": 163,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "proxy",
+          "line": 170,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "make_file",
+          "line": 175,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "rows",
+          "line": 182,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "stored_files",
+          "line": 186,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "wait_until",
+          "line": 192,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "raw_upload_start",
+          "line": 200,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_server_busy_is_fatal_then_manual_reconnect",
+          "line": 211,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_upload_file_busy_is_recoverable_then_list_and_retry",
+          "line": 246,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_file_busy_creates_no_part_and_keeps_old_download",
+          "line": 273,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_upload_cut_mid_payload_fails_cleanly_and_client_can_reconnect",
+          "line": 299,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_cut_mid_payload_removes_part_and_keeps_old_complete_file",
+          "line": 328,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_connect_upload_list_download_quit_and_file_not_found",
+          "line": 365,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_client_reliability.py",
+      "bytes": 30836,
+      "sha256": "724f5c2db98ad31e72feb3002434739ad8c60498290e25229c38e4aa8a52ed8d",
+      "definitions": [
+        {
+          "name": "sha",
+          "line": 28,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "FakeServer",
+          "line": 32,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "read_payload",
+          "line": 65,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ClientTestCase",
+          "line": 72,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "UploadTests",
+          "line": 116,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "DownloadTests",
+          "line": 322,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "RecoveryTests",
+          "line": 446,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ListQuitTests",
+          "line": 537,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ErrorContractTests",
+          "line": 561,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_run",
+          "line": 46,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "close",
+          "line": 60,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 73,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 81,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "start",
+          "line": 89,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "connect",
+          "line": 96,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "local_file",
+          "line": 100,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run_command",
+          "line": 105,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "rows",
+          "line": 111,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc01_normal_upload",
+          "line": 117,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc02_file_busy_before_ready_sends_no_payload",
+          "line": 142,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc03_server_busy_is_reported_and_socket_closed",
+          "line": 171,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_server_busy_on_upload_never_sends_payload",
+          "line": 184,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_upload_checksum_mismatch_from_server_is_not_a_match",
+          "line": 201,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_upload_hash_comes_from_sha256_file",
+          "line": 222,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_upload_success_with_wrong_server_hash_is_failed",
+          "line": 245,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_connection_lost_mid_upload_is_failed_and_socket_closed",
+          "line": 262,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_connection_lost_before_confirmation_is_unverified",
+          "line": 283,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_unreadable_local_file_keeps_the_session",
+          "line": 297,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_missing_local_file_does_not_crash",
+          "line": 314,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "serve_download",
+          "line": 324,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_success_publishes_file",
+          "line": 335,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc04_interrupted_download_removes_part_file_and_keeps_old_file",
+          "line": 347,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc05_checksum_mismatch_does_not_overwrite_old_file",
+          "line": 363,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_missing_checksum_is_failed_not_match",
+          "line": 379,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_file_busy_before_ok_is_recoverable",
+          "line": 393,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_file_not_found_is_recoverable",
+          "line": 409,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_each_instance_uses_its_own_download_dir",
+          "line": 423,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_dir_command_line_option",
+          "line": 441,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc06_reconnect_after_fatal_error",
+          "line": 447,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_unknown_error_code_is_treated_as_fatal",
+          "line": 466,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_malformed_error_code_does_not_crash",
+          "line": 476,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_server_closes_without_reply_is_reported",
+          "line": 486,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_server_not_reachable",
+          "line": 493,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_client_cannot_be_used_by_two_threads_at_once",
+          "line": 503,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_client_can_be_handed_to_another_thread",
+          "line": 512,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc07_list_and_quit_like_sprint1",
+          "line": 538,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_invalid_command_message",
+          "line": 555,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_server_busy_sent_right_after_accept_before_any_command",
+          "line": 564,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_reconnect_after_server_busy",
+          "line": 579,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_server_busy_on_upload_after_accept_sends_no_payload",
+          "line": 595,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_file_busy_no_bytes_follow_the_upload_header",
+          "line": 619,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_silent_server_is_reported_as_timeout",
+          "line": 655,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_stalled_is_timeout_cleans_part_and_logs_code",
+          "line": 667,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_server_closes_silently_is_connection_or_io_error",
+          "line": 697,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 121,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 145,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 172,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 185,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 204,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 224,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 246,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 263,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 284,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 300,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 325,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 380,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 394,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 410,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "failing",
+          "line": 448,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "healthy",
+          "line": 452,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 467,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 477,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 513,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "worker",
+          "line": 521,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 539,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "busy",
+          "line": 565,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "busy",
+          "line": 580,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "healthy",
+          "line": 583,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "busy",
+          "line": 596,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 625,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 671,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_client_runner_compat.py",
+      "bytes": 11631,
+      "sha256": "0d639fc7729bdb1003a663610ce7594f6d6aab82d574f6f65cda5330f978c0c7",
+      "definitions": [
+        {
+          "name": "runner_client_kwargs",
+          "line": 33,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ConstructorAndMethodContract",
+          "line": 44,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "RecordingGate",
+          "line": 69,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ScriptedServer",
+          "line": 83,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "RunnerHooksAgainstRealClient",
+          "line": 118,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "test_runner_still_passes_the_keywords_the_ticket_lists",
+          "line": 45,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_file_client_accepts_every_keyword_the_runner_passes",
+          "line": 50,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_worker_client_adds_only_gate",
+          "line": 55,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_method_signatures_match_runner_calls",
+          "line": 59,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 72,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "wait",
+          "line": 76,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "abort",
+          "line": 79,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 86,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "address",
+          "line": 98,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_run",
+          "line": 101,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "close",
+          "line": 113,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 119,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 125,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "start",
+          "line": 133,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "source",
+          "line": 145,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "rows",
+          "line": 150,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "call",
+          "line": 156,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_gate_hook_runs_after_ready_before_payload_and_csv_is_complete",
+          "line": 161,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_file_busy_is_recoverable_and_logged_failed",
+          "line": 194,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_server_busy_is_fatal_and_every_later_attempt_still_logs_a_failed_row",
+          "line": 216,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_runner_failed_attempt_helper_logs_failed_without_throughput",
+          "line": 242,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 164,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 195,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "handler",
+          "line": 217,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_client_timeout_label.py",
+      "bytes": 3037,
+      "sha256": "9f4f2617b58876c0ba84692da85c86ab5553e10a222656d78af15cac54595440",
+      "definitions": [
+        {
+          "name": "SilentServer",
+          "line": 19,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TimeoutLabelTests",
+          "line": 53,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 22,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "address",
+          "line": 31,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_run",
+          "line": 34,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "close",
+          "line": 47,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 54,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 61,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_console_message_uses_instance_timeout",
+          "line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_csv_error_message_uses_instance_timeout",
+          "line": 75,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_concurrent_runner.py",
+      "bytes": 16037,
+      "sha256": "5120806d7ff61eff2c8ae63bf41578ac849f268487b0c3949fdcc889aebf3d3b",
+      "definitions": [
+        {
+          "name": "SequentialFileServer",
+          "line": 32,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "concurrent_server_class",
+          "line": 54,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ConcurrentRunnerTests",
+          "line": 65,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "WorkerCsvValidationTests",
+          "line": 291,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "serve_forever",
+          "line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 66,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 81,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "start_server",
+          "line": 91,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run_clients",
+          "line": 105,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify",
+          "line": 110,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc01_one_client_upload_download",
+          "line": 140,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc02_five_independent_clients_and_overlap",
+          "line": 147,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc03_ten_clients",
+          "line": 154,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc04_failed_worker_does_not_stop_others_and_tc07_exit_failure",
+          "line": 160,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc05_csv_rerun_isolation_and_unchanged_sprint1_schema",
+          "line": 177,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc06_exported_server_metadata",
+          "line": 188,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_sequential_server_cannot_pass_concurrency_from_queued_requests",
+          "line": 199,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc07_cli_refused_server_returns_nonzero_and_rows",
+          "line": 207,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_wrong_num_clients_from_client_integration_cannot_pass",
+          "line": 222,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_bad_success_metric_from_client_integration_cannot_pass",
+          "line": 243,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_wrong_file_size_with_consistent_mbps_cannot_pass",
+          "line": 261,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_invalid_input_and_no_fixtures",
+          "line": 281,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 292,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "check_rows",
+          "line": 299,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_valid_row_and_failed_attempt_without_known_size",
+          "line": 304,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_invalid_uuid_or_timezone_is_rejected",
+          "line": 310,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_wrong_size_is_rejected_even_when_mbps_formula_matches",
+          "line": 317,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_failed_row_requires_reason_and_no_throughput",
+          "line": 321,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_missing_or_duplicate_planned_operation_is_rejected",
+          "line": 326,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "serve",
+          "line": 97,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "FailingClient",
+          "line": 162,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "WrongConfigurationClient",
+          "line": 224,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "WrongMetricClient",
+          "line": 245,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "WrongSizeClient",
+          "line": 263,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "connect",
+          "line": 163,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 225,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 246,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 264,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_integrity.py",
+      "bytes": 5220,
+      "sha256": "51df8d6632ac2f8d2861a366a68d826f8d1e3ee8cedacc1c584a281a08c6b55a",
+      "definitions": [
+        {
+          "name": "IntegrityIntegrationTests",
+          "line": 17,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "setUp",
+          "line": 18,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "connected",
+          "line": 42,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_binary_roundtrip_and_legacy_without_sha",
+          "line": 47,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_sha_mismatch_does_not_overwrite_old_file",
+          "line": 82,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_invalid_checksum_before_ready",
+          "line": 100,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_header_bounds_and_chunk_argument",
+          "line": 109,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run",
+          "line": 27,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_measurement.py",
+      "bytes": 8762,
+      "sha256": "61aa9b3a90c5bb54a865c33331a4007a459ea5d12d86e2d29fc735fd507d4827",
+      "definitions": [
+        {
+          "name": "MeasurementTests",
+          "line": 28,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ClientLoggingTests",
+          "line": 99,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "test_formula_and_invalid_duration",
+          "line": 29,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_clock_boundaries_and_unique_ids",
+          "line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_no_success_without_verified_checksum",
+          "line": 47,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_csv_append_and_schema",
+          "line": 55,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_generator_sizes_reproducibility_and_no_overwrite",
+          "line": 72,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_metadata_keeps_old_snapshots",
+          "line": 87,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 100,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 118,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "rows",
+          "line": 126,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "source",
+          "line": 130,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_real_upload_download_success_and_list_quit_not_logged",
+          "line": 135,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_upload_mismatch_logged_once",
+          "line": 150,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_mismatch_preserves_old_file",
+          "line": 158,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_timeout_and_missing_file_are_failed",
+          "line": 172,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_invalid_checksum_unknown_and_csv_error_visible",
+          "line": 185,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run",
+          "line": 107,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_server.py",
+      "bytes": 12852,
+      "sha256": "d1e7e93b0b29b0020529a247ecf76f25bbf98f58f8e1610e05d45f11b97248e6",
+      "definitions": [
+        {
+          "name": "Client",
+          "line": 19,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ServerTests",
+          "line": 49,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ProtocolTests",
+          "line": 241,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ConfigTests",
+          "line": 257,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 20,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__enter__",
+          "line": 24,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__exit__",
+          "line": 27,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "send",
+          "line": 31,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "receive",
+          "line": 34,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 40,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 50,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 76,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "assert_server_available",
+          "line": 85,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_upload_download_binary_and_empty_files",
+          "line": 90,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_multiple_requests_in_one_tcp_write",
+          "line": 110,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_upload_payload_and_next_request_in_one_tcp_write",
+          "line": 116,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_missing_file_and_unknown_command_are_recoverable",
+          "line": 124,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_invalid_filenames",
+          "line": 133,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_invalid_sizes",
+          "line": 146,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_partial_upload_preserves_original_and_cleans_temporary_file",
+          "line": 155,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_successful_upload_replaces_existing_file",
+          "line": 172,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_list_hides_directories_and_staging",
+          "line": 178,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_malformed_and_oversized_headers_close_only_the_client",
+          "line": 188,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_clean_and_mid_header_disconnect_do_not_crash_server",
+          "line": 197,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_timeout_cleans_partial_upload_and_accepts_next_client",
+          "line": 204,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_log_contains_required_transfer_fields",
+          "line": 215,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_file_io_error_does_not_crash_server",
+          "line": 232,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_fragmented_header_and_buffered_payload",
+          "line": 242,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_cli_overrides_json_and_resolves_paths",
+          "line": 258,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_invalid_configuration_is_rejected",
+          "line": 268,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "run_server",
+          "line": 67,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "FragmentedSocket",
+          "line": 243,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 244,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "recv",
+          "line": 247,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_server_chunk_benchmark.py",
+      "bytes": 18073,
+      "sha256": "6544c97c4bcebb472e9cb20070b7ba032fe624fe07ecb7a3fe874644612c656f",
+      "definitions": [
+        {
+          "name": "ChunkTestClient",
+          "line": 26,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ServerChunkBenchmarkTests",
+          "line": 78,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 27,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__enter__",
+          "line": 32,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__exit__",
+          "line": 35,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "close",
+          "line": 38,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "send",
+          "line": 44,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "receive",
+          "line": 47,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 50,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "download",
+          "line": 64,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 79,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 102,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "start_server",
+          "line": 106,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "stop_server",
+          "line": 134,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "log_records",
+          "line": 144,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc01_server_starts_and_enforces_configured_chunk_sizes",
+          "line": 149,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc02_upload_download_non_aligned_sizes_and_asymmetric_chunks",
+          "line": 219,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc03_concurrent_5_and_10_clients_across_chunk_sizes",
+          "line": 262,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc04_invalid_chunk_size_rejected_and_default_works",
+          "line": 331,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc05_file_busy_server_busy_and_timeout_regressions",
+          "line": 348,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ThreadSafeStreamHandler",
+          "line": 86,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "run_server",
+          "line": 124,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 87,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "emit",
+          "line": 91,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tracked_create_upload",
+          "line": 171,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tracked_open_download",
+          "line": 182,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tracking_write",
+          "line": 175,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tracking_read",
+          "line": 186,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "worker",
+          "line": 276,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_server_concurrent.py",
+      "bytes": 26590,
+      "sha256": "ab1d269e92b3259ab3b08ebf59e2789f5c5ccb19e202322761db77dcca5a4cb6",
+      "definitions": [
+        {
+          "name": "ConcurrentTestClient",
+          "line": 24,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "ConcurrentServerTests",
+          "line": 79,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 25,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__enter__",
+          "line": 30,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__exit__",
+          "line": 33,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "close",
+          "line": 36,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "send",
+          "line": 42,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "receive",
+          "line": 45,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 48,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "download",
+          "line": 65,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "setUp",
+          "line": 80,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "start_server",
+          "line": 103,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 129,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "log_records",
+          "line": 141,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "wait_for_active_clients",
+          "line": 146,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc01_five_clients_parallel_commands",
+          "line": 154,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc02_idle_and_timeout_client_does_not_block_other_clients",
+          "line": 216,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc03_five_clients_upload_distinct_files_sha256_match",
+          "line": 248,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc04_abrupt_client_disconnect_does_not_crash_server",
+          "line": 289,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc05_over_capacity_rejected_with_server_busy",
+          "line": 361,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc06_clean_shutdown_with_multiple_active_clients",
+          "line": 417,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_logging_includes_distinct_connection_ids_and_transfer_fields",
+          "line": 455,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_max_clients_config_validation_and_cli_override",
+          "line": 480,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_ac05_file_busy_on_concurrent_upload_and_recoverable_session",
+          "line": 494,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_ac06_file_busy_on_download_while_upload_active",
+          "line": 533,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_ac08_file_lock_released_after_checksum_mismatch_and_disconnect",
+          "line": 562,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "ThreadSafeStreamHandler",
+          "line": 87,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "run_server",
+          "line": 120,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "worker",
+          "line": 163,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload_worker",
+          "line": 256,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "abrupt_empty_disconnect",
+          "line": 295,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "abrupt_partial_header",
+          "line": 302,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "abrupt_mid_upload",
+          "line": 310,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "healthy_client",
+          "line": 321,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 88,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "emit",
+          "line": 92,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_server_file_busy.py",
+      "bytes": 5143,
+      "sha256": "9832b71c84d40eac10b6100c244d7d8184bae5180e2ff8096ff900b6b583dbec",
+      "definitions": [
+        {
+          "name": "sha",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "FileBusyServerTests",
+          "line": 21,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "setUp",
+          "line": 22,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 36,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "connect",
+          "line": 46,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "start_upload",
+          "line": 51,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "finish_upload",
+          "line": 58,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_second_upload_same_file_gets_file_busy",
+          "line": 62,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_while_uploading_same_file_gets_file_busy",
+          "line": 78,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_different_files_do_not_block",
+          "line": 94,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_lock_released_when_client_disconnects",
+          "line": 107,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_sprint3_integrity.py",
+      "bytes": 21965,
+      "sha256": "fd9c33dbe45b3505bba8a048657762cbe7d2ec508a8118b1743d89a5ddbee5b5",
+      "definitions": [
+        {
+          "name": "_rss_psutil",
+          "line": 46,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_rss_windows",
+          "line": 51,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_rss_proc",
+          "line": 74,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_pick_rss_method",
+          "line": 79,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Sampler",
+          "line": 97,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "record",
+          "line": 160,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "make_source",
+          "line": 167,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "file_sha",
+          "line": 180,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "wait_until",
+          "line": 188,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "running_server",
+          "line": 198,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "parts_in",
+          "line": 217,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "server_idle",
+          "line": 221,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Client",
+          "line": 227,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "Sprint3IntegrityTests",
+          "line": 283,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "tearDownModule",
+          "line": 502,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "PMC",
+          "line": 55,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 100,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_sample",
+          "line": 113,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_run",
+          "line": 128,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__enter__",
+          "line": 132,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__exit__",
+          "line": 137,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "rss_delta_mb",
+          "line": 144,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "summary",
+          "line": 149,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 228,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "close",
+          "line": 232,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "begin_upload",
+          "line": 238,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "send_file",
+          "line": 243,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "finish",
+          "line": 254,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 257,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "download",
+          "line": 264,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_single_roundtrip",
+          "line": 284,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc01_sha256_match_and_byte_exact",
+          "line": 317,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "_multi_client",
+          "line": 323,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc02_multi_client_different_filenames",
+          "line": 373,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc03_same_filename_busy_then_retry_ok",
+          "line": 379,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc03_contention_many_clients_same_filename",
+          "line": 406,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc04_invalid_or_interrupted_upload_keeps_old_file",
+          "line": 459,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc05_measurement_method_is_recorded",
+          "line": 497,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "worker",
+          "line": 333,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "worker",
+          "line": 419,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_storage_concurrency.py",
+      "bytes": 11500,
+      "sha256": "8f76210404869fa46ebf22b408bc4ac4534515bf2d1acbdab0bbd5eecc3e4d64",
+      "definitions": [
+        {
+          "name": "sha",
+          "line": 25,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "Base",
+          "line": 29,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TestBackwardCompat",
+          "line": 50,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TestIntegrity",
+          "line": 64,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TestConcurrencyPolicy",
+          "line": 117,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TestLockedContext",
+          "line": 202,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TestFailureAndCleanup",
+          "line": 243,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "setUp",
+          "line": 30,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "tearDown",
+          "line": 34,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "upload",
+          "line": 37,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read",
+          "line": 43,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "parts",
+          "line": 46,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_old_create_and_commit_upload",
+          "line": 53,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_empty_file",
+          "line": 65,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_binary_file",
+          "line": 69,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_large_files_1mb_and_50mb",
+          "line": 74,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_roundtrip",
+          "line": 81,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_download_missing_releases_lock",
+          "line": 88,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_invalid_filename_rejected_without_lock",
+          "line": 93,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_short_upload_rejected",
+          "line": 99,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_extra_bytes_rejected",
+          "line": 109,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc01_same_filename_second_gets_busy",
+          "line": 118,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc02_upload_while_download_same_file",
+          "line": 128,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc02_download_while_upload_same_file",
+          "line": 138,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc03_different_files_do_not_block",
+          "line": 149,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_same_filename_stress_no_corruption",
+          "line": 176,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_locked_blocks_same_file_not_others",
+          "line": 205,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_locked_released_on_exception",
+          "line": 216,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_locked_invalid_name_creates_no_lock",
+          "line": 222,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_busy_is_protocol_error_not_fatal",
+          "line": 228,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_upload_without_checksum_allowed",
+          "line": 236,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc04_bad_checksum_keeps_old_file",
+          "line": 244,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc05_disconnect_mid_upload_cleans_staging",
+          "line": 254,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_tc06_lock_released_after_exception_and_reusable",
+          "line": 266,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_release_all_on_disconnect_and_stale_token_safe",
+          "line": 278,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_startup_cleans_orphan_part_files",
+          "line": 288,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "worker",
+          "line": 155,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "worker",
+          "line": 182,
+          "kind": "FunctionDef"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_transfer_review.py",
+      "bytes": 3028,
+      "sha256": "83811b7af07379eafa4942de3d77db4bec177b1e192646dca925972a311bdcbe",
+      "definitions": [
+        {
+          "name": "FakeReceiver",
+          "line": 16,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "FakeSender",
+          "line": 25,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "TransferReviewTests",
+          "line": 31,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "__init__",
+          "line": 17,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "recv",
+          "line": 20,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 26,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "sendall",
+          "line": 28,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_invalid_checksums_never_match",
+          "line": 32,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_partial_receive_preserves_old_target",
+          "line": 37,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_wrong_hash_preserves_old_target",
+          "line": 46,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_sent_bytes_equal_metadata_exactly",
+          "line": 57,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_receive_success_commits",
+          "line": 68,
+          "kind": "FunctionDef"
+        }
+      ]
+    }
+  ]
+}

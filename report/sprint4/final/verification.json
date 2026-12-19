@@ -1,0 +1,29 @@
+{
+  "experiment_id": "0d359eac-31ec-4af1-b65f-fab529391dd5",
+  "review": [
+    {
+      "file": "Bao_cao_TCP_tong_hop",
+      "pages": 14,
+      "statistics_rows": 54,
+      "body_pt": 13,
+      "charts": 4
+    },
+    {
+      "file": "S4_04_Nguyet_ket_qua_va_danh_gia",
+      "pages": 11,
+      "statistics_rows": 54,
+      "body_pt": 13,
+      "charts": 4
+    }
+  ],
+  "output_sha256": {
+    "Bao_cao_TCP_tong_hop.docx": "2d32d46be931be897ce40f462c01b9f5c8565e28418deedc02eac35de0f58288",
+    "Bao_cao_TCP_tong_hop.pdf": "ec9e2613e484b3c12c892b0c37087a7f6315a537931986984f5ef51ae009306e",
+    "S4_04_Nguyet_ket_qua_va_danh_gia.docx": "1804edfcc2739d23854cf6e3fe2adc2bebc9c0a2e6272f43c1d5c8f92fdc427c",
+    "S4_04_Nguyet_ket_qua_va_danh_gia.pdf": "941bdd6657fca2b8f80c2895b7dc37310ac6689321cac45f6a5124ca7ef178ad",
+    "figure-aggregate.png": "c4baf267731f11e49d9c74cf1e99eca4b7adf15827ea205f3ef151a9870054fa",
+    "figure-chunk.png": "0561dc1a6dc631bc3467b87cbd7aa7017e9091ae7960327a154a86a819c7da90",
+    "figure-clients.png": "7b544acceed73c3332a8f895281ab1a248fdb80a6f118476c54b567ca44e8495",
+    "figure-size.png": "0e87a26a5338045b6ec588c534341ea72b0090b984adba368373c35b30ed3c00"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "archive_name": "ET4230_BENCHMARK_FINAL.zip",
+  "archive_sha256": "6a522597388b1e3b28cc20d7e4e30a0360721ec5871772802951120beb4507dc",
+  "selected_csv": "benchmark/0d359eac-31ec-4af1-b65f-fab529391dd5/raw.csv",
+  "excluded": "All descendant CSVs and smoke",
+  "raw_sha256": "f74133b156edde42238f6492503d48e8064ef23cf2ea8c6615f01d644558e98d"
+}

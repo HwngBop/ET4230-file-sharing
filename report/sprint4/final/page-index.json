@@ -1,0 +1,22 @@
+{
+  "main": {
+    "LỜI NÓI ĐẦU": 3,
+    "CHƯƠNG 1. MỤC TIÊU VÀ CƠ SỞ": 3,
+    "CHƯƠNG 2. THIẾT KẾ VÀ TRIỂN KHAI": 4,
+    "CHƯƠNG 3. KIỂM THỬ VÀ PHƯƠNG PHÁP ĐO": 5,
+    "CHƯƠNG 4. KẾT QUẢ THỰC NGHIỆM": 6,
+    "KẾT LUẬN": 10,
+    "PHỤ LỤC A. THỐNG KÊ ĐẦY ĐỦ": 11,
+    "PHỤ LỤC B. TÁI LẬP VÀ TRUY VẾT": 13,
+    "TÀI LIỆU THAM KHẢO": 14,
+    "PHÂN CÔNG CÔNG VIỆC": 14
+  },
+  "standalone": {
+    "KẾT QUẢ THỰC NGHIỆM": 3,
+    "KẾT LUẬN": 7,
+    "PHỤ LỤC A. THỐNG KÊ ĐẦY ĐỦ": 8,
+    "PHỤ LỤC B. TÁI LẬP VÀ TRUY VẾT": 10,
+    "TÀI LIỆU THAM KHẢO": 11,
+    "PHÂN CÔNG CÔNG VIỆC": 11
+  }
+}

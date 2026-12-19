@@ -16,7 +16,7 @@ Hệ thống truyền tệp qua TCP socket, có các lệnh `UPLOAD`, `DOWNLOAD`
 | Chunked file transfer | 64 KiB mặc định |
 | SHA-256 upload/download | Đã tích hợp và có regression tests |
 | Multi-client đồng thời | Đã tích hợp Server concurrent và runner Sprint 2 |
-| Benchmark tham số hóa | Runner Sprint 3; chưa có nghiệm thu Windows/LAN |
+| Benchmark tham số hóa | Runner Sprint 3; dataset LAN và phân tích S4 đang chờ review |
 
 **Lưu ý:** SHA-256 kiểm tra toàn vẹn dữ liệu, **không phải mã hóa**, không tạo quyền truy cập hay xác thực người gửi. Không truyền dữ liệu nhạy cảm qua mạng chưa tin cậy.
 
@@ -265,7 +265,7 @@ Test-NetConnection 192.168.1.10 -Port 5000
 File phải đúng 1.000.000, 10.000.000 và 50.000.000 byte; generator không tự ghi đè fixture cũ. Sau khi hoàn tất kiểm thử, LAN smoke và review theo mục dưới, chạy ma trận chính thức bằng một lệnh:
 
 ```powershell
-python scripts/run_benchmark.py --mode benchmark --host 192.168.1.10 --port 5000 --num-clients 1 5 10 --chunk-size 16384 65536 262144 --files-dir ../et4230-benchmark-fixtures --results-dir ../et4230-benchmark-results --repeats 5 --server-metadata ../et4230-benchmark-results/server-s3.json --network-type Wi-Fi --download
+python scripts/run_benchmark.py --mode benchmark --host 192.168.1.10 --port 5000 --num-clients 1 5 10 --chunk-size 16384 65536 262144 --files-dir ../et4230-benchmark-fixtures --results-dir D:\E\B01 --repeats 5 --server-metadata ../et4230-benchmark-results/server-s3.json --network-type Wi-Fi --download
 $LASTEXITCODE
 ```
 
@@ -279,7 +279,9 @@ LAN smoke và benchmark đều yêu cầu SHA Client và metadata Server đầy 
 
 ### Kết quả và cách đọc
 
-Mỗi experiment có thư mục UUID riêng dưới `<results-dir>/smoke/` hoặc `<results-dir>/benchmark/` (lệnh mẫu dùng `../et4230-benchmark-results` ngoài checkout): `experiment.json`, `raw.csv`, `summary.json` và các thư mục scenario/repetition/Client. Mỗi repetition tạo session/socket mới, tên file remote và download folder riêng. Parent tổng hợp CSV sau khi worker hoàn tất; không dùng nhiều writer trên cùng CSV.
+Trên Windows, chọn đường dẫn tuyệt đối ngắn ngoài Git cho kết quả (ví dụ `D:\E\B01` trên ổ D có quyền ghi, đổi B01 khi đo đợt mới). Dùng đường dẫn ngắn cho cả smoke và benchmark để tránh lỗi khi ghi tệp `.part` lồng nhiều cấp. Metadata và fixture có thể nằm ở thư mục riêng như lệnh trên.
+
+Mỗi experiment có thư mục UUID riêng dưới `<results-dir>/smoke/` hoặc `<results-dir>/benchmark/` (ví dụ `D:\E\B01` ngoài checkout): `experiment.json`, `raw.csv`, `summary.json` và các thư mục scenario/repetition/Client. Mỗi repetition tạo session/socket mới, tên file remote và download folder riêng. Parent tổng hợp CSV sau khi worker hoàn tất; không dùng nhiều writer trên cùng CSV.
 
 Raw CSV ghi cấu hình, run/session/environment UUID, commit, thời gian, Mbps, checksum, status và lỗi. Summary đếm completed transfers, failures/error rate, mean/median/sample std theo cấu hình và makespan. Dòng FAILED hoặc có validation_error không được tính vào mẫu thành công; source_size không được coi là transferred_bytes khi thất bại.
 
@@ -306,3 +308,13 @@ $LASTEXITCODE
 Trước khi nghiệm thu cần full pytest Windows/Python 3.11 và một smoke upload/download 1 MB qua **hai máy LAN thật**, lưu raw CSV/metadata/checksum/exit code. Lệnh LAN smoke và các bước chuẩn bị nằm trong runbook. Đối chiếu toàn văn comment Jira CN21-19 V1 và phối hợp schema với S3-06. Sau khi tích hợp PR #13, Hưng chạy Windows regression và LAN smoke/E2E rồi mới thu benchmark chính thức trên hai máy; không coi kết quả Linux loopback là bằng chứng đã nghiệm thu Sprint 3.
 
 Cập nhật 08/12/2026: kiểm tra SHA và phân tách smoke/benchmark có regression tests; full suite **230 tests PASS trên Linux/Python 3.11.17**. [Log và source hashes](results/sprint3/samples/verification-2026-12-08/manifest.json). Chưa có bằng chứng Windows/LAN: phải chạy và lưu kết quả thực tế trước khi đóng S3-07.
+
+## 12. Sprint 4 — trình bày kết quả và chuẩn bị bảo vệ
+
+[S4-04 benchmark results](report/sprint4/benchmark-results.md) đã phân tích dataset LAN được bàn giao: 1.440 transfer, 135 session, 54 nhóm và 4 hình. [Pipeline và artifacts](results/sprint4/official/README.md) chỉ đọc raw tổng experiment `0d359eac-31ec-4af1-b65f-fab529391dd5`, đối chiếu summary, giữ provenance; chờ Hưng review trước khi chốt Done. Không cộng smoke hoặc CSV con vào số liệu.
+
+[Bộ tài liệu bảo vệ](report/defense/README.md) gồm sổ tay bám code, bản đồ repo, 101 câu hỏi có trả lời mẫu/câu hỏi tiếp/dẫn chứng, và [quiz vấn đáp offline](report/defense/quiz.html). Tải HTML rồi mở bằng trình duyệt hoặc xem hướng dẫn chạy local trong bộ tài liệu. Script dựng học liệu chỉ định dạng nội dung ôn tập, không thay pipeline phân tích benchmark.
+
+[Đối chiếu và ghép báo cáo Sprint 4](report/sprint4/report-integration.md) phân định nội dung S4-01/S4-02/S4-04, ghi nhận kết quả Windows do PR #20 báo cáo cùng lần test lỗi trước đó, và các điểm cần giải thích khi bảo vệ. PR #20 chưa merge; kết quả đó không thay raw benchmark LAN chính thức.
+
+Bản trình bày Word/PDF cập nhật dữ liệu LAN: [báo cáo tổng hợp và phần S4-04 riêng](report/sprint4/final/README.md). Times New Roman cỡ 13, có mục lục, danh mục bảng/hình, 4 biểu đồ và phụ lục 54 nhóm; chờ review.
