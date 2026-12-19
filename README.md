@@ -28,6 +28,7 @@ ET4230-file-sharing/
 ├── report/protocol.md
 ├── report/server-guide.md
 ├── report/client-guide.md
+├── report/sprint4/client-and-protocol.md
 ├── scripts/smoke_test.py
 ├── scripts/generate_test_files.py
 ├── scripts/run_concurrent.py
@@ -306,3 +307,8 @@ $LASTEXITCODE
 Trước khi nghiệm thu cần full pytest Windows/Python 3.11 và một smoke upload/download 1 MB qua **hai máy LAN thật**, lưu raw CSV/metadata/checksum/exit code. Lệnh LAN smoke và các bước chuẩn bị nằm trong runbook. Đối chiếu toàn văn comment Jira CN21-19 V1 và phối hợp schema với S3-06. Sau khi tích hợp PR #13, Hưng chạy Windows regression và LAN smoke/E2E rồi mới thu benchmark chính thức trên hai máy; không coi kết quả Linux loopback là bằng chứng đã nghiệm thu Sprint 3.
 
 Cập nhật 08/12/2026: kiểm tra SHA và phân tách smoke/benchmark có regression tests; full suite **230 tests PASS trên Linux/Python 3.11.17**. [Log và source hashes](results/sprint3/samples/verification-2026-12-08/manifest.json). Chưa có bằng chứng Windows/LAN: phải chạy và lưu kết quả thực tế trước khi đóng S3-07.
+
+
+## 12. Sprint 4 — chương Client, protocol, SHA-256 và demo tái lập (S4-02)
+
+[report/sprint4/client-and-protocol.md](report/sprint4/client-and-protocol.md) tổng hợp, đối chiếu với code hiện hành: sơ đồ UPLOAD/DOWNLOAD/LIST/QUIT, header framing và metadata, chunk Client 16/64/256 KiB, checksum trước/trong/sau truyền, cách tính thời gian và Mbps, timeout/retry/lỗi, hướng dẫn demo từ bản clone mới (Python 3.11) và bằng chứng kiểm chứng. SHA-256 là kiểm tra toàn vẹn, không phải mã hóa; resume và TLS nằm ngoài phạm vi.
