@@ -80,20 +80,20 @@
 <path d="M260.5 841 L260.5 872" stroke="#175C87" stroke-width="3" fill="none"/>
 <polygon points="253.5,861 267.5,861 260.5,872" fill="#175C87"/>
 <rect x="28" y="872" width="465" height="77" rx="10" fill="#102F50" stroke="none" stroke-width="2"/>
-<text x="260.5" y="903" font-family="DejaVu Sans" font-size="20" font-weight="700" fill="white" text-anchor="middle">3 biểu đồ · Số Client, bộ đệm, cỡ tệp</text>
-<text x="260.5" y="934" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="white" text-anchor="middle">Tốc độ từng lượt (Mbps)</text>
+<text x="260.5" y="903" font-family="DejaVu Sans" font-size="20" font-weight="700" fill="white" text-anchor="middle">3 biểu đồ tốc độ + 1 biểu đồ lỗi</text>
+<text x="260.5" y="934" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="white" text-anchor="middle">Từng lượt (Mbps) và lỗi (%)</text>
 <rect x="511" y="764" width="421" height="77" rx="10" fill="#EBF4FA" stroke="none" stroke-width="2"/>
 <text x="721.5" y="795" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="#175C87" text-anchor="middle">aggregate.csv</text>
 <text x="721.5" y="826" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#102F50" text-anchor="middle">27 cấu hình, gộp hai chiều</text>
 <path d="M721.5 841 L721.5 872" stroke="#175C87" stroke-width="3" fill="none"/>
 <polygon points="714.5,861 728.5,861 721.5,872" fill="#175C87"/>
 <rect x="511" y="872" width="421" height="77" rx="10" fill="#102F50" stroke="none" stroke-width="2"/>
-<text x="721.5" y="903" font-family="DejaVu Sans" font-size="20" font-weight="700" fill="white" text-anchor="middle">1 biểu đồ · Thông lượng tổng</text>
-<text x="721.5" y="934" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="white" text-anchor="middle">Hai chiều mỗi phiên (Mbps)</text>
+<text x="721.5" y="903" font-family="DejaVu Sans" font-size="20" font-weight="700" fill="white" text-anchor="middle">2 biểu đồ · Toàn phiên</text>
+<text x="721.5" y="934" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="white" text-anchor="middle">Goodput (Mbps) và thời gian (s)</text>
 <text x="28" y="986" font-family="DejaVu Sans" font-size="24" font-weight="700" fill="#102F50" text-anchor="start">03    Cách đọc chỉ số và thanh sai số</text>
 <text x="28" y="1021" font-family="DejaVu Sans" font-size="19.5" font-weight="400" fill="#345169" text-anchor="start">Từng lượt = 8 × byte tệp / (10⁶ × giây từ yêu cầu đến xác minh xong).</text>
 <text x="28" y="1051" font-family="DejaVu Sans" font-size="19.5" font-weight="400" fill="#345169" text-anchor="start">Cả phiên = 8 × byte đã xác minh hai chiều / (10⁶ × giây từ thiết lập đến dọn dẹp).</text>
-<text x="28" y="1081" font-family="DejaVu Sans" font-size="19.5" font-weight="400" fill="#345169" text-anchor="start">Ba hình đầu dùng trung bình từng phiên từ repetitions.csv. Hình cuối dùng</text>
-<text x="28" y="1111" font-family="DejaVu Sans" font-size="19.5" font-weight="400" fill="#345169" text-anchor="start">thông lượng tổng. Điểm là trung bình 5 phiên, thanh là ±1 độ lệch chuẩn mẫu.</text>
-<text x="28" y="1145" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#175C87" text-anchor="start">B01   /   0d359eac-31ec-4af1-b65f-fab529391dd5     •     CN21-29</text>
+<text x="28" y="1081" font-family="DejaVu Sans" font-size="19.5" font-weight="400" fill="#345169" text-anchor="start">Năm biểu đồ có thanh sai số dùng trung bình ± 1 độ lệch chuẩn mẫu qua 5 phiên.</text>
+<text x="28" y="1111" font-family="DejaVu Sans" font-size="19.5" font-weight="400" fill="#345169" text-anchor="start">Biểu đồ lỗi ghi số lượt lỗi / tổng lượt theo từng chiều. Nguồn B01 · CN21-29.</text>
+<text x="28" y="1145" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#175C87" text-anchor="start">scripts/analyze_benchmark.py   •   236266a   /   CN21-37   /   F06</text>
 </svg>
