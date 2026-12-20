@@ -1,0 +1,518 @@
+.....................F.................................................. [ 24%]
+........................................................................ [ 49%]
+........................................................................ [ 74%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+================================== FAILURES ===================================
+______________ test_production_server_chunks_and_metadata[16384] ______________
+
+tmp_path = WindowsPath('C:/Users/Admin/AppData/Local/Temp/pytest-of-Admin/pytest-7/test_production_server_chunks_0')
+server_chunk = 16384
+
+    @pytest.mark.parametrize('server_chunk', [16384, 65536, 262144])
+    def test_production_server_chunks_and_metadata(tmp_path, server_chunk):
+        files = tmp_path / 'files'
+        files.mkdir()
+        # Deliberately nonaligned with all three chunks.
+        (files / 'odd.bin').write_bytes(bytes(range(256)) * 1024 + b'odd')
+        server = FileServer(ServerConfig(host='127.0.0.1', port=0, chunk_size=server_chunk,
+            storage_dir=tmp_path / 'storage', log_file=tmp_path / 'server.log'), logging.getLogger('chunk-integration'))
+        server.start()
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        metadata = tmp_path / 'server.json'
+        metadata.write_text(json.dumps(collect_host('server', '127.0.0.1', 'loopback', server_chunk)))
+        try:
+            code, root = run_benchmark('127.0.0.1', port=server.address[1], num_clients=[1, 5, 10],
+                files_dir=files, results_dir=tmp_path / 'results', repeats=1, download=True,
+                server_metadata=metadata, network_type='loopback', timeout=10)
+            rows = read_rows(root)
+>           assert code == 0 and len(rows) == 96
+E           assert (1 == 0)
+
+tests\test_benchmark_runner.py:192: AssertionError
+---------------------------- Captured stdout call -----------------------------
+Connected to server.
+Uploading s3_bf908004-1057-4b5d-b0e4-4e516d93ce29_client-01_odd.bin
+Size: 256.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.004 s, Application throughput: 471.23 Mbps
+run_id: e8da340a-80b7-45f3-bb32-2f6b187c9655; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c1-b16384-odd.bin\rep-001\client-01\client-transfers.csv
+Downloading s3_bf908004-1057-4b5d-b0e4-4e516d93ce29_client-01_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.015 s, Application throughput: 141.55 Mbps
+run_id: 2bf1c15a-9673-4157-b466-b9570a8ed0fe; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c1-b16384-odd.bin\rep-001\client-01\client-transfers.csv
+Disconnected from server.
+Connected to server.
+Uploading s3_20e939e0-60a4-4f34-903e-339d73f67dab_client-01_odd.bin
+Size: 256.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.005 s, Application throughput: 464.89 Mbps
+run_id: e5faa20a-b640-4097-931e-0a82a8a8bb00; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c1-b65536-odd.bin\rep-001\client-01\client-transfers.csv
+Downloading s3_20e939e0-60a4-4f34-903e-339d73f67dab_client-01_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.013 s, Application throughput: 158.21 Mbps
+run_id: 4ae15ca9-846c-4c8e-abc0-8e06a55aee1a; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c1-b65536-odd.bin\rep-001\client-01\client-transfers.csv
+Disconnected from server.
+Connected to server.
+Uploading s3_a976d98b-b8ba-4553-b6dd-df5a66fcad88_client-01_odd.bin
+Size: 256.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.004 s, Application throughput: 491.42 Mbps
+run_id: de568165-8e75-4bbe-bc8c-6deaf2baf752; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c1-b262144-odd.bin\rep-001\client-01\client-transfers.csv
+Downloading s3_a976d98b-b8ba-4553-b6dd-df5a66fcad88_client-01_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.013 s, Application throughput: 167.19 Mbps
+run_id: ce971678-523e-4c1a-a5a8-64e37778a9a4; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c1-b262144-odd.bin\rep-001\client-01\client-transfers.csv
+Disconnected from server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.Connected to server.
+
+Uploading s3_ea9a33e6-5708-45fd-8ca6-001d65274ec3_client-05_odd.bin
+Uploading s3_ea9a33e6-5708-45fd-8ca6-001d65274ec3_client-04_odd.binSize: 256.0 KiBUploading s3_ea9a33e6-5708-45fd-8ca6-001d65274ec3_client-01_odd.bin
+
+
+Uploading s3_ea9a33e6-5708-45fd-8ca6-001d65274ec3_client-02_odd.binSize: 256.0 KiBSize: 256.0 KiBUploading s3_ea9a33e6-5708-45fd-8ca6-001d65274ec3_client-03_odd.bin
+
+Size: 256.0 KiB
+
+Size: 256.0 KiB
+
+Transfer completed; SHA-256 MATCH.
+Time: 0.015 s, Application throughput: 141.42 Mbps
+run_id: 69c3bb3f-9906-4d09-82ab-00158283d8da; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b16384-odd.bin\rep-001\client-05\client-transfers.csv
+Downloading s3_ea9a33e6-5708-45fd-8ca6-001d65274ec3_client-05_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.029 s, Application throughput: 72.52 Mbps
+run_id: 6b2cec06-e01c-4b34-9527-b164a4451181; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b16384-odd.bin\rep-001\client-01\client-transfers.csv
+Downloading s3_ea9a33e6-5708-45fd-8ca6-001d65274ec3_client-01_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.016 s, Application throughput: 131.47 Mbps
+run_id: e8e2360f-2c41-4025-a22f-e3b819faef4a; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b16384-odd.bin\rep-001\client-05\client-transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.047 s, Application throughput: 44.44 Mbps
+run_id: 0255d573-ab2a-4824-b704-55276b96f1c5; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b16384-odd.bin\rep-001\client-02\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.046 s, Application throughput: 45.16 MbpsTransfer completed; SHA-256 MATCH.
+run_id: 33c02233-b809-4775-8496-dbc159751c34; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b16384-odd.bin\rep-001\client-04\client-transfers.csv
+Time: 0.045 s, Application throughput: 46.24 Mbps
+
+Downloading s3_ea9a33e6-5708-45fd-8ca6-001d65274ec3_client-02_odd.bin
+run_id: a9dd4cad-9845-4005-817f-a207bb8a7b47; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b16384-odd.bin\rep-001\client-03\client-transfers.csv
+Downloading s3_ea9a33e6-5708-45fd-8ca6-001d65274ec3_client-04_odd.bin
+Downloading s3_ea9a33e6-5708-45fd-8ca6-001d65274ec3_client-03_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.023 s, Application throughput: 93.05 Mbps
+run_id: 8a92742b-6eeb-4153-a9a7-60cab2642b8b; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b16384-odd.bin\rep-001\client-01\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.021 s, Application throughput: 101.64 Mbps
+run_id: c340a606-95fa-49bc-8264-d79a77004155; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b16384-odd.bin\rep-001\client-02\client-transfers.csvTransfer completed; SHA-256 MATCH.
+Time: 0.019 s, Application throughput: 108.71 Mbps
+
+run_id: b79e769a-5576-441f-a021-bd085411696b; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b16384-odd.bin\rep-001\client-04\client-transfers.csv
+Disconnected from server.Disconnected from server.
+
+Transfer completed; SHA-256 MATCH.
+Time: 0.019 s, Application throughput: 110.57 Mbps
+run_id: 99b9d9d5-eb8c-43d9-8a96-c5d53b1c6ae5; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b16384-odd.bin\rep-001\client-03\client-transfers.csv
+Disconnected from server.
+Connected to server.
+Connected to server.
+Connected to server.Connected to server.
+
+Disconnected from server.
+Disconnected from server.Disconnected from server.
+
+Disconnected from server.
+Connected to server.
+Connected to server.
+Connected to server.Connected to server.Connected to server.
+
+
+Uploading s3_697d03e6-cd50-455d-9b54-70d7e32c8745_client-05_odd.binUploading s3_697d03e6-cd50-455d-9b54-70d7e32c8745_client-04_odd.bin
+
+Size: 256.0 KiBSize: 256.0 KiB
+Uploading s3_697d03e6-cd50-455d-9b54-70d7e32c8745_client-02_odd.binUploading s3_697d03e6-cd50-455d-9b54-70d7e32c8745_client-03_odd.bin
+
+Uploading s3_697d03e6-cd50-455d-9b54-70d7e32c8745_client-01_odd.bin
+Size: 256.0 KiB
+Size: 256.0 KiB
+Size: 256.0 KiB
+
+Transfer completed; SHA-256 MATCH.
+Time: 0.012 s, Application throughput: 175.13 MbpsTransfer completed; SHA-256 MATCH.
+run_id: e9c499b4-05c8-44fc-a34c-cc2d022f6a35; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b262144-odd.bin\rep-001\client-04\client-transfers.csv
+
+Time: 0.010 s, Application throughput: 217.04 Mbps
+run_id: 8ce635bc-e36d-4ca4-995e-ad87e2b0f42f; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b262144-odd.bin\rep-001\client-03\client-transfers.csvDownloading s3_697d03e6-cd50-455d-9b54-70d7e32c8745_client-04_odd.bin
+Transfer completed; SHA-256 MATCH.
+Transfer completed; SHA-256 MATCH.
+
+Time: 0.012 s, Application throughput: 168.75 MbpsTime: 0.012 s, Application throughput: 168.24 Mbps
+run_id: 941fc737-3ac2-4b8a-b892-c1eaf4420bb5; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b262144-odd.bin\rep-001\client-05\client-transfers.csv
+
+run_id: 886acc69-a0a1-4cce-9042-6a6a62b78347; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b262144-odd.bin\rep-001\client-02\client-transfers.csv
+Downloading s3_697d03e6-cd50-455d-9b54-70d7e32c8745_client-03_odd.bin
+Downloading s3_697d03e6-cd50-455d-9b54-70d7e32c8745_client-05_odd.bin
+Downloading s3_697d03e6-cd50-455d-9b54-70d7e32c8745_client-02_odd.binTransfer completed; SHA-256 MATCH.
+
+Time: 0.014 s, Application throughput: 147.93 Mbps
+run_id: 32f263ad-e28b-4c29-81ee-d32f16cafa35; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b262144-odd.bin\rep-001\client-01\client-transfers.csv
+Downloading s3_697d03e6-cd50-455d-9b54-70d7e32c8745_client-01_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.026 s, Application throughput: 80.34 Mbps
+run_id: e3c01f45-1e1e-42ff-b3b0-a76c4278c262; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b262144-odd.bin\rep-001\client-05\client-transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.024 s, Application throughput: 87.13 Mbps
+Disconnected from server.run_id: 7cbb6827-d450-42bb-a0b8-6ddf873d58d0; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b262144-odd.bin\rep-001\client-01\client-transfers.csv
+
+Transfer completed; SHA-256 MATCH.
+Time: 0.028 s, Application throughput: 75.23 Mbps
+run_id: 0b021949-95a0-4667-a56b-41cf41d31a38; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b262144-odd.bin\rep-001\client-04\client-transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.028 s, Application throughput: 76.00 MbpsDisconnected from server.Transfer completed; SHA-256 MATCH.
+run_id: a9699869-0519-411e-9c70-649037b28075; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b262144-odd.bin\rep-001\client-03\client-transfers.csv
+
+
+Disconnected from server.
+Time: 0.026 s, Application throughput: 80.11 Mbps
+run_id: 03159e91-9a59-4330-aed1-3b49e5180e78; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c5-b262144-odd.bin\rep-001\client-02\client-transfers.csv
+Disconnected from server.
+Disconnected from server.
+Connected to server.Connected to server.Connected to server.
+
+
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.
+Uploading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-05_odd.binUploading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-02_odd.binUploading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-09_odd.binUploading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-07_odd.binUploading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-06_odd.bin
+Size: 256.0 KiB
+Uploading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-01_odd.bin
+Size: 256.0 KiB
+Uploading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-08_odd.bin
+Size: 256.0 KiB
+
+
+Uploading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-03_odd.binUploading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-04_odd.bin
+Size: 256.0 KiB
+Size: 256.0 KiBUploading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-10_odd.bin
+Size: 256.0 KiBSize: 256.0 KiB
+
+
+
+Size: 256.0 KiB
+Size: 256.0 KiB
+Size: 256.0 KiB
+
+
+Transfer completed; SHA-256 MATCH.
+Time: 0.030 s, Application throughput: 69.49 Mbps
+run_id: bcdab3a0-316f-4659-b338-7924e4d8e750; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-01\client-transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.026 s, Application throughput: 80.50 Mbps
+run_id: b0432909-a951-4d86-b7d9-325a88d39e9f; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-03\client-transfers.csv
+Downloading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-01_odd.binTransfer completed; SHA-256 MATCH.
+
+Transfer completed; SHA-256 MATCH.
+Time: 0.036 s, Application throughput: 58.59 Mbps
+run_id: e249bcbc-28d8-49e9-abdd-ed9a451215ab; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-02\client-transfers.csv
+Time: 0.030 s, Application throughput: 68.78 Mbps
+run_id: fc8f24a9-8f4b-4006-a339-7c69e5721155; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-05\client-transfers.csvDownloading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-03_odd.bin
+
+Downloading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-02_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.033 s, Application throughput: 63.62 Mbps
+run_id: 62e224b9-f167-4430-8345-796dfb2125ee; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-04\client-transfers.csv
+Downloading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-05_odd.bin
+Downloading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-04_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.044 s, Application throughput: 47.61 MbpsTransfer completed; SHA-256 MATCH.
+Time: 0.048 s, Application throughput: 43.83 Mbps
+
+run_id: 87d056ed-cae8-4cf3-b203-ce7ae8f5a007; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-09\client-transfers.csvTransfer completed; SHA-256 MATCH.run_id: a95a7204-d163-43b0-8ec6-adb24c9bc84e; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-06\client-transfers.csv
+
+
+Time: 0.045 s, Application throughput: 46.23 Mbps
+run_id: fb0835c3-f7ca-470a-a888-15987ec7866c; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-10\client-transfers.csv
+Downloading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-06_odd.bin
+Downloading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-09_odd.binDownloading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-10_odd.binTransfer completed; SHA-256 MATCH.
+Time: 0.048 s, Application throughput: 43.66 Mbps
+
+
+run_id: 32ae4ad9-63b0-4b27-9480-94040b86a2b8; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-08\client-transfers.csv
+Downloading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-08_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.048 s, Application throughput: 43.74 Mbps
+run_id: c51e665f-7e00-4fd7-9156-fe5ccbb4151a; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-07\client-transfers.csv
+Downloading s3_a6ec72ed-be5c-4517-8ebe-3e456140787d_client-07_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.032 s, Application throughput: 66.35 Mbps
+run_id: 0185b211-4a58-46dc-866f-f63647fc9e66; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-05\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.034 s, Application throughput: 62.17 Mbps
+run_id: db45b066-6178-43b2-ab8d-9bc565ffc762; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-04\client-transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.031 s, Application throughput: 68.61 Mbps
+Disconnected from server.run_id: 925e837f-6853-4ca8-ba40-ab6a2aa07787; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-06\client-transfers.csv
+
+Transfer completed; SHA-256 MATCH.
+Time: 0.038 s, Application throughput: 55.38 Mbps
+Transfer completed; SHA-256 MATCH.
+Time: 0.044 s, Application throughput: 47.29 Mbps
+run_id: d8aad5fb-2bc9-48b9-b5ba-12cac014c7c4; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-02\client-transfers.csvrun_id: 85055847-5a10-4a69-8ecf-c64470b5c977; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-01\client-transfers.csv
+
+Disconnected from server.
+Disconnected from server.
+Disconnected from server.Transfer completed; SHA-256 MATCH.
+
+Time: 0.044 s, Application throughput: 47.90 Mbps
+run_id: 4e1c9cb7-7b28-4154-b5dc-354ebe38f648; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-03\client-transfers.csv
+Disconnected from server.Transfer completed; SHA-256 MATCH.
+
+Time: 0.036 s, Application throughput: 58.96 Mbps
+run_id: 2871acee-fcf6-462d-a33e-088b499985fc; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-09\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.031 s, Application throughput: 66.72 Mbps
+run_id: a0657717-7990-4164-a776-f45a2a01ac70; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-07\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.049 s, Application throughput: 42.94 Mbps
+run_id: cec80215-9d1f-47c8-beb2-6f710a2753d7; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-10\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.054 s, Application throughput: 39.19 Mbps
+run_id: 0918cc72-cbab-49fd-863a-45484dffade4; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b16384-odd.bin\rep-001\client-08\client-transfers.csv
+Disconnected from server.
+Connected to server.
+Connected to server.Connected to server.
+Connected to server.
+
+Connected to server.
+Connected to server.Connected to server.
+
+Connected to server.Connected to server.
+
+Connected to server.
+Uploading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-04_odd.bin
+Size: 256.0 KiB
+Uploading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-06_odd.binUploading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-05_odd.binUploading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-01_odd.bin
+Uploading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-10_odd.binUploading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-08_odd.binUploading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-02_odd.bin
+Size: 256.0 KiB
+
+
+Size: 256.0 KiBSize: 256.0 KiBUploading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-03_odd.bin
+
+Size: 256.0 KiB
+Uploading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-09_odd.binSize: 256.0 KiBUploading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-07_odd.bin
+
+
+
+
+Size: 256.0 KiBSize: 256.0 KiB
+Size: 256.0 KiB
+
+
+Size: 256.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.021 s, Application throughput: 101.89 Mbps
+run_id: fd18fa92-aaf1-4ed0-8a07-a870ef0bf930; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-07\client-transfers.csv
+Downloading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-07_odd.bin
+Transfer completed; SHA-256 MATCH.Transfer completed; SHA-256 MATCH.
+Time: 0.026 s, Application throughput: 80.73 Mbps
+
+run_id: 7b98cdd1-641f-4935-9876-04933858f570; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-02\client-transfers.csvTime: 0.025 s, Application throughput: 84.09 Mbps
+
+run_id: 8f29df57-e804-4a6a-aa9b-35d156678232; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-06\client-transfers.csv
+Downloading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-06_odd.binDownloading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-02_odd.bin
+
+Transfer completed; SHA-256 MATCH.
+Time: 0.053 s, Application throughput: 39.56 Mbps
+run_id: 92ab17cd-2c70-495a-b5b4-8deb7c1cdeaf; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-04\client-transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.047 s, Application throughput: 44.34 Mbps
+run_id: 08308391-ea85-4496-9c5d-6e9c082ea4b7; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-01\client-transfers.csv
+Downloading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-04_odd.bin
+Downloading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-01_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.018 s, Application throughput: 117.54 Mbps
+run_id: 75273e0d-3427-44a7-b490-7a7d86718c53; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-07\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.019 s, Application throughput: 109.12 Mbps
+run_id: 32e79927-8fc5-48ff-9a09-43b5ca23e6cc; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-02\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.022 s, Application throughput: 97.44 Mbps
+run_id: bf9cf7f8-8b18-4d3a-ad48-c3ac02d8097d; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-06\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Transfer completed; SHA-256 MATCH.
+Time: 0.077 s, Application throughput: 27.21 MbpsTransfer completed; SHA-256 MATCH.
+
+Time: 0.081 s, Application throughput: 26.01 Mbpsrun_id: 40cdbcf2-c7b3-49dc-869a-f0f9ee3f9471; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-09\client-transfers.csvTime: 0.080 s, Application throughput: 26.23 Mbps
+run_id: 66e09657-c4ae-4232-97d1-a0fcf2cad452; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-10\client-transfers.csv
+
+
+run_id: d5e70dbb-b2e0-4b26-912d-fddf01b12f7e; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-08\client-transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.078 s, Application throughput: 26.82 Mbps
+run_id: fb21e0ae-1797-45e8-a82d-f50f27e84af1; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-03\client-transfers.csv
+Downloading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-10_odd.binTransfer completed; SHA-256 MATCH.
+Downloading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-09_odd.bin
+Downloading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-03_odd.bin
+Time: 0.081 s, Application throughput: 26.03 MbpsDownloading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-08_odd.bin
+
+
+run_id: 4d7fe228-c488-4a52-9e9a-7aff6b6dc089; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-05\client-transfers.csv
+Downloading s3_6700c923-d75a-47d1-a9ad-11e569485fe9_client-05_odd.bin
+Transfer completed; SHA-256 MATCH.Transfer completed; SHA-256 MATCH.
+
+Time: 0.017 s, Application throughput: 120.96 MbpsTime: 0.024 s, Application throughput: 88.83 Mbps
+
+run_id: 16de6471-8b13-4cd6-9f8b-b936d92437d7; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-01\client-transfers.csvrun_id: 6a8787dc-7ce3-456b-a3fc-42f10e17acd7; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-04\client-transfers.csv
+
+Disconnected from server.Disconnected from server.
+
+Transfer completed; SHA-256 MATCH.
+Time: 0.024 s, Application throughput: 86.25 Mbps
+run_id: 7fa830ea-e64a-4bb4-9d26-4e7c7c432c92; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-10\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.Transfer completed; SHA-256 MATCH.
+Time: 0.029 s, Application throughput: 72.82 Mbps
+Time: 0.027 s, Application throughput: 77.54 Mbps
+
+run_id: cc16936b-bac9-43b6-90b6-050b0d20c6e2; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-09\client-transfers.csv
+run_id: b803ffe6-123d-46c3-a950-35ca9afd8fdc; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-03\client-transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.029 s, Application throughput: 72.83 Mbps
+run_id: 45bca8e3-de15-4fe8-9cfb-e02ac3fcc832; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-08\client-transfers.csvDisconnected from server.
+
+Disconnected from server.
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.028 s, Application throughput: 74.56 Mbps
+run_id: 52c2b5b1-1ca3-4941-a928-b11113ca13cc; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b65536-odd.bin\rep-001\client-05\client-transfers.csv
+Disconnected from server.
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.Connected to server.
+
+Connected to server.
+Connected to server.
+Connected to server.
+Connected to server.Connected to server.
+
+Uploading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-09_odd.binUploading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-03_odd.bin
+Size: 256.0 KiBUploading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-02_odd.bin
+Size: 256.0 KiB
+
+Size: 256.0 KiB
+Uploading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-05_odd.bin
+Uploading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-10_odd.bin
+Size: 256.0 KiB
+
+Size: 256.0 KiBUploading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-08_odd.binUploading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-04_odd.bin
+
+Uploading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-06_odd.bin
+Size: 256.0 KiB
+Size: 256.0 KiBUploading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-07_odd.bin
+Size: 256.0 KiBUploading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-01_odd.bin
+
+
+
+Size: 256.0 KiB
+Size: 256.0 KiB
+Transfer completed; SHA-256 MATCH.
+Time: 0.031 s, Application throughput: 67.46 Mbps
+run_id: e952a0db-629d-4d25-bc26-070a0f5d6577; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-03\client-transfers.csv
+Downloading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-03_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.049 s, Application throughput: 43.17 Mbps
+run_id: 1fc1f70e-e3b4-4cf0-85db-dda13ef7d50e; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-07\client-transfers.csv
+Transfer completed; SHA-256 MATCH.
+Time: 0.056 s, Application throughput: 37.18 Mbps
+Transfer completed; SHA-256 MATCH.run_id: 3be33323-49fa-4b17-86fb-608c9dfbd601; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-02\client-transfers.csv
+Time: 0.051 s, Application throughput: 41.14 MbpsDownloading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-07_odd.bin
+
+
+run_id: 92d02a00-c864-40a2-9845-e82e34e43095; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-04\client-transfers.csv
+Downloading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-02_odd.bin
+Downloading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-04_odd.bin
+Transfer completed; SHA-256 MATCH.Transfer completed; SHA-256 MATCH.
+
+Time: 0.065 s, Application throughput: 32.42 MbpsTime: 0.064 s, Application throughput: 32.99 Mbps
+
+run_id: 2e32e5cb-fc25-4797-b8da-dc94d9bc1a37; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-06\client-transfers.csv
+run_id: 146a789a-d4e4-4d88-bb34-a71ff0c71d60; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-05\client-transfers.csv
+Downloading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-06_odd.bin
+Transfer completed; SHA-256 MATCH.Downloading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-05_odd.bin
+
+Time: 0.017 s, Application throughput: 123.80 Mbps
+run_id: 28e7ec05-fe70-4ac3-bebf-325e1cb75b7d; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-03\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.Transfer completed; SHA-256 MATCH.Transfer completed; SHA-256 MATCH.
+
+Time: 0.080 s, Application throughput: 26.11 Mbps
+run_id: e2d8aff1-c1a6-4968-8046-d6b9ca1ff9e5; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-08\client-transfers.csv
+Time: 0.084 s, Application throughput: 25.05 Mbps
+Time: 0.084 s, Application throughput: 24.91 Mbps
+run_id: 6d509c16-46d7-4429-938d-36a795117d05; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-10\client-transfers.csv
+
+run_id: f44b2e41-b950-464a-8f5c-11d984a6cc9b; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-09\client-transfers.csv
+Downloading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-08_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.077 s, Application throughput: 27.09 Mbps
+Downloading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-09_odd.binDownloading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-10_odd.bin
+run_id: ec37e8fc-d73d-4035-b9e8-fa75a0abdc4b; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-01\client-transfers.csv
+
+Downloading s3_a4b62a42-2994-4b5c-85dc-36e50cd63690_client-01_odd.bin
+Transfer completed; SHA-256 MATCH.
+Time: 0.023 s, Application throughput: 90.38 MbpsTransfer completed; SHA-256 MATCH.
+Time: 0.025 s, Application throughput: 84.53 Mbps
+run_id: cdf83e44-3fcc-4bfe-afce-794e77cff4c0; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-02\client-transfers.csv
+run_id: ab4709b0-25cd-44c1-96ac-cf40859673c2; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-04\client-transfers.csv
+
+Disconnected from server.
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.037 s, Application throughput: 56.18 Mbps
+run_id: 9a95ac19-9c85-42cb-9904-5aa642a20f92; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-07\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.038 s, Application throughput: 55.43 Mbps
+run_id: b1ad50f0-fc7c-4f4f-a0e9-cd6f0aea4c5f; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-06\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.042 s, Application throughput: 49.97 Mbps
+run_id: c4e8cab3-dfac-40eb-9803-c56fdbb1909e; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-05\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.031 s, Application throughput: 66.63 Mbps
+run_id: d8c6aea3-db8b-47c3-8c61-2c8c1f500a80; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-08\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.031 s, Application throughput: 67.13 Mbps
+run_id: d39fbb92-bbf8-4273-9bfc-baafe816746d; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-10\client-transfers.csv
+Disconnected from server.
+Transfer completed; SHA-256 MATCH.
+Time: 0.032 s, Application throughput: 64.69 Mbps
+run_id: 073b4336-f735-471d-9c6c-ed8cb0e18cea; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-09\client-transfers.csv
+Transfer completed; SHA-256 MATCH.
+Disconnected from server.
+Time: 0.031 s, Application throughput: 67.59 Mbps
+run_id: c0865d3e-63ef-4a8e-868e-813b90adbe57; CSV: C:\Users\Admin\AppData\Local\Temp\pytest-of-Admin\pytest-7\test_production_server_chunks_0\results\smoke\79d73b0d-3b7e-4931-8a59-5e4a56c9d605\c10-b262144-odd.bin\rep-001\client-01\client-transfers.csv
+Disconnected from server.
+=========================== short test summary info ===========================
+FAILED tests/test_benchmark_runner.py::test_production_server_chunks_and_metadata[16384]
+1 failed, 289 passed in 74.08s (0:01:14)

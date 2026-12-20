@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200" role="img" aria-labelledby="title description">
+  <title id="title">Frame 05 - Upload integrity and failure handling</title>
+  <desc id="description">Black-and-white flow showing staged upload, SHA-256 verification, atomic replace on success, and cleanup, old-file preservation, lock release, and distinct session handling on mismatch or interruption.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#111"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #111; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 19px; }
+      .box { fill: #fff; stroke: #111; stroke-width: 3; }
+      .decision { fill: #fff; stroke: #111; stroke-width: 3; }
+      .label { font-size: 22px; font-weight: 700; }
+      .body { font-size: 19px; }
+      .small { font-size: 14px; }
+      .arrow { fill: none; stroke: #111; stroke-width: 3; marker-end: url(#arrow); }
+      .plain { fill: none; stroke: #111; stroke-width: 3; }
+      .tag { fill: #111; }
+      .tagText { fill: #fff; font-size: 17px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1800" height="1200" fill="#fff"/>
+  <text class="title" x="70" y="68">FRAME 05 | UPLOAD INTEGRITY &amp; FAILURE HANDLING</text>
+  <text class="subtitle" x="70" y="105">Staging file is never published until exact size and SHA-256 are verified.</text>
+
+  <rect class="box" x="600" y="140" width="600" height="88" rx="8"/>
+  <text class="label" x="900" y="176" text-anchor="middle">CLIENT - UPLOAD request</text>
+  <text class="body" x="900" y="207" text-anchor="middle">filename, file_size, expected SHA-256</text>
+
+  <path class="arrow" d="M900 228 V260"/>
+  <rect class="box" x="600" y="265" width="600" height="100" rx="8"/>
+  <text class="label" x="900" y="304" text-anchor="middle">SERVER - validate and acquire per-file lock</text>
+  <text class="body" x="900" y="338" text-anchor="middle">If already held: return FILE_BUSY before READY</text>
+
+  <path class="arrow" d="M900 365 V395"/>
+  <rect class="box" x="600" y="400" width="600" height="105" rx="8"/>
+  <text class="label" x="900" y="439" text-anchor="middle">Create temporary staging file</text>
+  <text class="body" x="900" y="473" text-anchor="middle">.uploads/*.part - then send READY</text>
+
+  <path class="arrow" d="M900 505 V535"/>
+  <rect class="box" x="600" y="540" width="600" height="100" rx="8"/>
+  <text class="label" x="900" y="579" text-anchor="middle">Stream exactly file_size bytes</text>
+  <text class="body" x="900" y="613" text-anchor="middle">Write each chunk to .part and update SHA-256</text>
+
+  <path class="arrow" d="M900 640 V672"/>
+  <polygon class="decision" points="900,675 1080,755 900,835 720,755"/>
+  <text class="label" x="900" y="750" text-anchor="middle">All declared bytes</text>
+  <text class="label" x="900" y="780" text-anchor="middle">received?</text>
+
+  <path class="arrow" d="M720 755 H605 V873"/>
+  <text class="label" x="638" y="738">NO</text>
+  <rect class="box" x="70" y="875" width="520" height="180" rx="8"/>
+  <text class="label" x="337" y="914" text-anchor="middle">INTERRUPTED / TIMEOUT</text>
+  <text class="body" x="105" y="953">- Delete .part; keep existing target</text>
+  <text class="body" x="105" y="986">- Release file lock</text>
+  <text class="body" x="105" y="1019">- Close connection; client must reconnect</text>
+  <text class="small" x="105" y="1051">test_partial_upload_preserves_original_and_cleans_temporary_file</text>
+
+  <path class="arrow" d="M900 835 V875"/>
+  <text class="label" x="920" y="860">YES</text>
+  <polygon class="decision" points="900,878 1080,955 900,1032 720,955"/>
+  <text class="label" x="900" y="948" text-anchor="middle">SHA-256 matches</text>
+  <text class="label" x="900" y="978" text-anchor="middle">expected digest?</text>
+
+  <path class="arrow" d="M1080 955 H1190 V885"/>
+  <text class="label" x="1104" y="936">NO</text>
+  <rect class="box" x="1190" y="710" width="540" height="205" rx="8"/>
+  <text class="label" x="1460" y="749" text-anchor="middle">CHECKSUM MISMATCH</text>
+  <text class="body" x="1225" y="789">- Delete .part; preserve old target</text>
+  <text class="body" x="1225" y="822">- Release file lock</text>
+  <text class="body" x="1225" y="855">- Return ERROR/CHECKSUM_MISMATCH</text>
+  <text class="body" x="1225" y="888">- Session stays connected; retry is possible</text>
+
+  <path class="arrow" d="M900 1032 V1060"/>
+  <text class="label" x="920" y="1055">YES</text>
+  <rect class="box" x="600" y="1065" width="600" height="100" rx="8"/>
+  <text class="label" x="900" y="1105" text-anchor="middle">os.replace(.part, target) - atomic publish</text>
+  <text class="body" x="900" y="1140" text-anchor="middle">Release file lock; return SUCCESS + verified SHA-256</text>
+
+</svg>
