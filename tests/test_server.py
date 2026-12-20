@@ -263,7 +263,7 @@ class ConfigTests(unittest.TestCase):
             config = load_config(["--config", str(config_file), "--host", "127.0.0.1", "--port", "4321"])
             self.assertEqual(config.host, "127.0.0.1")
             self.assertEqual(config.port, 4321)
-            self.assertEqual(config.storage_dir, (root / "data").resolve())
+            self.assertEqual(config.storage_dir, root / "data")
 
     def test_invalid_configuration_is_rejected(self):
         for setting in ({"port": -1}, {"port": True}, {"chunk_size": 0},

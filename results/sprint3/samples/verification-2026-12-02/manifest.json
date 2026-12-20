@@ -1,0 +1,20 @@
+{
+  "scope": "Linux loopback regression only; no Windows or two-host LAN measurement",
+  "date": "2026-12-02",
+  "python": "Python 3.11.17",
+  "main_commit": "fdafef1d5e2a39698f59a45a5669d46868ae2e95",
+  "runner_parent_commit": "789b32fab91959412f0ca9c7fbd13433166d3fc7",
+  "server_pr14_commit": "865772d9c7c525588420d376bfc7a24b80cdc277",
+  "source_sha256": {
+    "scripts/run_benchmark.py": "9f8f78d0566c1c586c6099aacc227c2365f569509cc8aa8135af0d20347db919",
+    "tests/test_benchmark_runner.py": "53e75603c656a8a5bf8b81a0c27dcbc9254461b45f118621ef13b528cf9772c5"
+  },
+  "tests_on_main": 187,
+  "tests_with_pr14_server": 192,
+  "benchmark_tests": 31,
+  "integration_method": "Isolated detached checkout of PR14; copy only benchmark runner and tests from working tree. No PR14 source merged into runner branch.",
+  "commands": [
+    "PYTHONPATH=src python -m pytest -q tests"
+  ],
+  "historical_samples": "Samples from 2026-11-28 retained; not regenerated or extended into benchmark repetitions"
+}

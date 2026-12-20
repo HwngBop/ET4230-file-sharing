@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-08",
+  "parent_commit": "446a32cc092455f50b4657360769027c76364228",
+  "python": "3.11.17",
+  "os": "Linux",
+  "full_pytest_passed": 230,
+  "benchmark_tests": 54,
+  "command": "PYTHONPATH=src python -m pytest -q tests",
+  "source_sha256": {
+    "scripts/run_benchmark.py": "47c7938c0606b4cafcfe42e451aebf0926b1db498069c390fce6b9033d963b21",
+    "tests/test_benchmark_runner.py": "18f81a16f9d2cdb51590fe0ac1d27f7388d9c85678417d3ea2d4d4f69baf875d"
+  },
+  "scope": "Loopback regression and preflight policy tests; no live LAN acceptance benchmark performed",
+  "checks": [
+    "Commit mismatch/missing SHA refused before workers",
+    "Smoke PASS has acceptance_status NOT_APPLICABLE",
+    "Acceptance mode rejects incomplete matrix, network, repetitions, dirty trees or wrong Python",
+    "Production loopback checks retain per-client checksum and CSV evidence"
+  ],
+  "windows_full_pytest": "NOT RUN",
+  "two_host_lan_smoke": "NOT RUN",
+  "version_verification": "Compares Client HEAD with Server metadata; no live protocol version attestation"
+}

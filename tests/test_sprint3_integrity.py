@@ -3,6 +3,7 @@
 Chay (tu thu muc goc project):
     PowerShell: $env:PYTHONPATH = 'src'
     python -m unittest tests.test_sprint3_integrity -v
+    python -m pytest -q tests/test_sprint3_integrity.py
 
 Ket qua do duoc ghi vao results/sprint3/integrity/ (csv + environment.txt).
 Du lieu test sinh bang random.Random(seed) theo tung chunk, ghi/doc/hash theo
@@ -219,7 +220,7 @@ def parts_in(server):
 
 def server_idle(server):
     return (not parts_in(server)
-            and server.storage.locks.locked_count() == 0
+            and server.storage._locks.locked_count() == 0
             and server.active_client_count == 0)
 
 
@@ -304,8 +305,9 @@ class Sprint3IntegrityTests(unittest.TestCase):
                 self.assertTrue(filecmp.cmp(src, stored, shallow=False))
                 self.assertTrue(filecmp.cmp(src, dst, shallow=False))
                 self.assertTrue(wait_until(lambda: server_idle(server)))
-                # RSS is observational: Client and Server share this process,
-                # so it is not a server-only measurement or a hard memory SLO.
+                # RSS is observational here: Client and Server run in the same
+                # process, so it is not a server-only or hard memory SLO.
+                # Do not fail a correct transfer on host-dependent RSS noise.
                 result = "PASS"
             finally:
                 record(test="TC01", chunk_kib=chunk // KIB, clients=1, size_bytes=size,
@@ -511,7 +513,7 @@ def tearDownModule():
         handle.write(f"platform: {platform.platform()}\n")
         handle.write(f"python: {sys.version}\n")
         handle.write(f"rss method: {RSS_METHOD}\n")
-        handle.write("peak_threads: threading.active_count() (Client + Server in the same process)\n")
+        handle.write("peak_threads: threading.active_count() (Client + Server in the SAME process, not server-only)\n")
         handle.write("peak_server_workers: FileServer.active_workers, sampled every 20 ms\n")
         handle.write("peak_part_files: so file *.part toi da trong .uploads (lay mau moi 20 ms)\n")
 

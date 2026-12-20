@@ -1,0 +1,45 @@
+{
+  "environment_id": "808a4b9f-cd6f-486f-88fb-e96f751754e8",
+  "experiment_id": "bb0c8cea-b3e3-48ab-a030-6e885dadb71c",
+  "scenario_id": "c1-b65536-test_1MB.bin",
+  "repetition_index": 1,
+  "session_id": "9437963e-ccca-4161-9cef-06132d410c21",
+  "client": {
+    "role": "client",
+    "collected_at": "2026-11-28T15:12:17.760783+00:00",
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python_version": "3.11.17",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpu_count": 3,
+    "ram_bytes": 10452459520,
+    "hardware_scope": "OS-visible resources; may describe a container/VM",
+    "ip": "127.0.0.1",
+    "network_type": "loopback",
+    "chunk_size_bytes": 65536,
+    "commit_sha": "fdafef1d5e2a39698f59a45a5669d46868ae2e95",
+    "working_tree_dirty": true
+  },
+  "server": {
+    "role": "server",
+    "collected_at": "2026-11-28T15:12:17.692786+00:00",
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python_version": "3.11.17",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpu_count": 3,
+    "ram_bytes": 10452459520,
+    "hardware_scope": "OS-visible resources; may describe a container/VM",
+    "ip": "127.0.0.1",
+    "network_type": "loopback",
+    "chunk_size_bytes": 65536,
+    "commit_sha": "fdafef1d5e2a39698f59a45a5669d46868ae2e95",
+    "working_tree_dirty": true
+  },
+  "host": "127.0.0.1",
+  "port": 38583,
+  "chunk_size_bytes": 65536,
+  "num_clients": 1,
+  "network_type": "loopback",
+  "client_socket_ips": [
+    "127.0.0.1"
+  ]
+}

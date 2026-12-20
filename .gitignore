@@ -34,3 +34,6 @@ Thumbs.db
 /work/
 /test_files/
 /results/sprint2/
+
+# Sprint 3 integrity test-generated CSV/environment; committed samples stay reviewable
+/results/sprint3/integrity/

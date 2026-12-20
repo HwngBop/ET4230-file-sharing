@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-05",
+  "base_main": "4410a677cde401954cd17e660a62c83b4a7192df",
+  "previous_runner_head": "b9f5ee62998d211eaa46583d1b465b9b69b6073d",
+  "python": "3.11.17",
+  "os": "Linux",
+  "source_sha256": {
+    "scripts/run_benchmark.py": "a2f7a472c18461d792e6ece185f80c0bf5b76b3ed8ba7dfbee1cc4ff61f36456",
+    "tests/test_benchmark_runner.py": "91cf06c7a5fe0b21c9ea2818bb78c93901d1e86eb38b68c662efbd43ff3a52a2"
+  },
+  "full_pytest_passed": 208,
+  "benchmark_tests": 32,
+  "command": "PYTHONPATH=src python -m pytest -q tests",
+  "dependencies": "Merged Server PR14 and Client PR15 from main",
+  "contract_source": "Owner decision quoted in PR13 review; Jira CN21-19 full comment not directly accessed",
+  "windows_full_pytest": "NOT RUN",
+  "two_host_lan_smoke": "NOT RUN",
+  "scope": "Linux loopback regression; not official LAN benchmark",
+  "historical_samples": "Unmodified; not reused to fill repetitions"
+}
