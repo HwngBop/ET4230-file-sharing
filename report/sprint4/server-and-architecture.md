@@ -50,6 +50,8 @@ flowchart TD
     Busy -. "SERVER_BUSY" .-> Log
 ```
 
+> **Bản xuất hình chính thức (Hình 3.1 — `ET4230-F02`, đối chiếu [CN21-33](https://operationsystem20252.atlassian.net/browse/CN21-33) / PR #21 `daba0ae`):** [Chú thích](figures/ET4230-F02.md) · [SVG](figures/ET4230-F02.svg) · [PDF 16 cm](figures/ET4230-F02.pdf) · [PNG 2×](figures/ET4230-F02.png).
+
 ### Các lớp thành phần chính trên Server
 
 | Thành phần | Tệp nguồn | Trách nhiệm chính |
@@ -106,6 +108,8 @@ stateDiagram-v2
     Cleanup --> [*]: finally - release_all(conn-N) + close()
 ```
 
+> **Bản xuất hình chính thức (Hình 3.4 — `ET4230-F04`, đối chiếu [CN21-38](https://operationsystem20252.atlassian.net/browse/CN21-38) / PR #21 `daba0ae`):** [Chú thích](figures/ET4230-F04.md) · [SVG](figures/ET4230-F04.svg) · [PDF 16 cm](figures/ET4230-F04.pdf) · [PNG 2×](figures/ET4230-F04.png).
+
 ### 3.1. Vòng đời TCP của Main Thread và từng Worker
 
 1. **Khởi tạo & Lắng nghe (`FileServer.start()`, [src/server/server.py#L59-L83](../../src/server/server.py#L59-L83)):**
@@ -113,12 +117,12 @@ stateDiagram-v2
    - Gọi `listener.bind((host, port))` và `listener.listen(max(16, self.config.max_clients * 2))`. Tham số `backlog` được đặt tối thiểu `16` (lớn hơn `max_clients = 10`) nhằm yêu cầu tăng sức chứa hàng đợi kết nối chờ của kernel (trong giới hạn cho phép của hệ điều hành) khi nhiều Client kết nối đồng thời trước lúc vòng `accept()` kịp xử lý, chứ không phải cam kết tuyệt đối không rơi gói `SYN` nếu hàng đợi đầy.
    - Đặt `listener.settimeout(0.5)` giúp vòng lặp `serve_forever()` kiểm tra cờ `self.stopping` định kỳ thay vì bị treo vô hạn ở `accept()` khi shutdown.
 2. **Tiếp nhận & Điều phối (`FileServer._accept_client()`, [src/server/server.py#L103-L139](../../src/server/server.py#L103-L139)):**
-   - Main thread **không xử lý truyền tệp trực tiếp**. Mỗi kết nối được cấp một mã định danh tăng dần `conn-<seq>` dưới khóa `self._lock`.
+   - Main thread **không xử lý truyền tệp trực tiếp**. Mỗi kết nối được cấp một mã định danh tăng dần `conn-N` (`self._connection_seq += 1`, tăng theo từng lượt kết nối kể cả khi hết chỗ) và kiểm tra giới hạn `len(self._active_clients) < self.config.max_clients` (giới hạn `10` áp dụng tại cùng thời điểm) dưới khóa `self._lock` trước khi tạo Worker.
    - Nếu `len(self._active_clients) < self.config.max_clients`, Server đăng ký socket vào `self._active_clients[connection_id]` và tạo `threading.Thread` (`daemon=True`, tên `client-worker-conn-<seq>`) chạy `_client_worker()`.
    - `self._lock` bảo vệ trạng thái dùng chung khi khởi tạo listener, cấp mã kết nối và cập nhật `_active_clients`, `_workers`. Các worker truyền payload ngoài vùng khóa này.
 3. **Cách ly lỗi & Timeout theo từng kết nối (`FileServer._client_worker()` & `_handle_client()`, [src/server/server.py#L187-L297](../../src/server/server.py#L187-L297)):**
-   - Mỗi Worker đặt `client.settimeout(self.config.client_timeout)` riêng trên socket của mình. Khi Client A đứng yên quá `client_timeout` (mặc định `30.0` giây), chỉ socket của Client A phát sinh `socket.timeout` → nhận `ERROR/TIMEOUT` → thoát Worker và giải phóng slot; các Client khác không bị ảnh hưởng.
-   - Khi Client ngắt kết nối đột ngột giữa header/payload (`PeerDisconnected` hoặc `OSError`), khối `finally:` trong `_handle_client()` luôn gọi `self.storage.release_all(connection_id)` và khối `finally:` trong `_client_worker()` luôn đóng socket (`with client:`) và gỡ bỏ `connection_id` khỏi `_active_clients`, `_workers`.
+   - Mỗi Worker đặt `client.settimeout(self.config.client_timeout)` riêng trên socket của mình (mặc định `30.0` giây trong `configs/server.json`; đợt đo LAN B01 chạy `--client-timeout 60`). Khi Client A đứng yên quá `client_timeout`, chỉ socket của Client A phát sinh `socket.timeout` → nhận `ERROR/TIMEOUT` → thoát Worker và giải phóng slot; các Client khác không bị ảnh hưởng.
+   - Trong nhánh `_upload()`, khối `finally` của `_upload()` dọn tệp tạm `.part` trước khi thoát khóa tệp `with self.storage.locked(...)`. Khi phiên kết thúc (`QUIT`, EOF, `TIMEOUT` hoặc lỗi fatal như `CONNECTION_OR_IO_ERROR`), khối `finally:` trong `_handle_client()` luôn gọi `self.storage.release_all(connection_id)` để dọn khóa còn sót; sau đó `_client_worker()` đóng socket (`with client:`) và gỡ bỏ `connection_id` khỏi `_active_clients`, `_workers`.
    - Nếu đang gửi binary payload của `DOWNLOAD` (`connection.sending_payload == True`) mà xảy ra lỗi, `_send_error()` bỏ qua việc gửi JSON error để tránh làm hỏng luồng byte của Client ([src/server/server.py#L236-L242](../../src/server/server.py#L236-L242)).
 4. **Dừng Server an toàn (`FileServer.close()`, [src/server/server.py#L199-L227](../../src/server/server.py#L199-L227)):**
    - Đặt `self.stopping = True`, đóng `listener` để ngừng nhận kết nối mới.
@@ -211,17 +215,17 @@ Một nguyên tắc cốt lõi của lập trình socket TCP trong hệ thống 
 
 ### 7.1. Bằng chứng LAN B01 · 19/12/2026
 
-Hai máy chạy Python 3.11.18, commit `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`. PC Ethernet `192.168.1.115:5000` dùng bộ đệm 64 KiB, tối đa 10 kết nối và lệnh chạy đặt `--client-timeout 60` (mặc định 30 giây). Laptop Wi-Fi `192.168.1.215` mở nhiều kết nối TCP. IP Client lấy từ socket và log Server.
+Hai máy chạy Python 3.11.18, commit `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`. PC Ethernet `192.168.1.115:5000` dùng bộ đệm 64 KiB, tối đa 10 kết nối đồng thời tại cùng thời điểm (ID `conn-N` tăng tuần tự theo từng lượt kết nối) và lệnh chạy đặt `--client-timeout 60` (khác với giá trị mặc định 30 giây trong `configs/server.json`). Một Laptop Wi-Fi `192.168.1.215` tạo đồng thời 10 kết nối TCP trong phiên mẫu dưới đây. IP Client lấy từ socket và log Server.
 
 | Bằng chứng | Giá trị đối chiếu |
 | --- | --- |
 | Thí nghiệm | `0d359eac-31ec-4af1-b65f-fab529391dd5`, acceptance PASS, 135/135 phiên, 1.440/1.440 lượt thành công |
 | Phiên mẫu | `c10-b262144-test_50MB.bin/rep-005`, session `86b16e16-a84f-4ea6-82a1-3e43f3e7319d` |
-| Server | `conn-732` đến `conn-741` đều CONNECT lúc 11:44:07, QUIT từ 11:44:35 đến 11:44:36 (UTC+7). Cả 10 kết nối cùng tồn tại trước lần QUIT đầu tiên. |
+| Server | `conn-732` đến `conn-741` (cùng từ một Laptop Wi-Fi `192.168.1.215`) đều CONNECT lúc 11:44:07, QUIT từ 11:44:35 đến 11:44:36 (UTC+7). Cả 10 kết nối cùng tồn tại trước lần QUIT đầu tiên. |
 | Kết quả phiên | 10 upload và 10 download, mỗi lượt 50.000.000 byte, toàn bộ khớp SHA-256. 8 × 1.000.000.000 / (29,5460439 × 10⁶) = **270,764 Mbps** cho cả phiên. |
 | Năm lần lặp cùng cấu hình | Goodput hai chiều trung bình 262,615 Mbps, trung vị 270,764 Mbps, độ lệch chuẩn mẫu 15,528 Mbps. |
 
-Mẫu số là thời gian toàn phiên, gồm cả khởi tạo và thu dọn. Không cộng tốc độ từng kết nối. Với 10 kết nối, mỗi mức bộ đệm có 300 lượt qua ba cỡ tệp, hai chiều và năm lần lặp. Nguồn: `ET4230_BENCHMARK_FINAL.zip` → `server.log`, `benchmark/<experiment_id>/raw.csv`, `summary.json` và [bảng thống kê B01](https://github.com/HwngBop/ET4230-file-sharing/blob/dd2c91a00feaa4d17db96aefffe3008d740205f4/results/sprint4/official/processed/aggregate.csv). Đối chiếu [CN21-33](https://operationsystem20252.atlassian.net/browse/CN21-33) và [CN21-38](https://operationsystem20252.atlassian.net/browse/CN21-38) khi dựng hình.
+Mẫu số (`29,546` giây) là thời gian toàn phiên, gồm cả khởi tạo và thu dọn. Không cộng tốc độ từng kết nối. Với 10 kết nối, mỗi mức bộ đệm có 300 lượt qua ba cỡ tệp, hai chiều và năm lần lặp. Nguồn: `ET4230_BENCHMARK_FINAL.zip` → `server.log`, `benchmark/<experiment_id>/raw.csv`, `summary.json` và [bảng thống kê B01](https://github.com/HwngBop/ET4230-file-sharing/blob/dd2c91a00feaa4d17db96aefffe3008d740205f4/results/sprint4/official/processed/aggregate.csv). Bản xuất hình tương ứng (PR #21 `daba0ae`): Hình 3.1 [ET4230-F02](figures/ET4230-F02.md) ([SVG](figures/ET4230-F02.svg) · [PDF](figures/ET4230-F02.pdf) · [PNG 2×](figures/ET4230-F02.png), [CN21-33](https://operationsystem20252.atlassian.net/browse/CN21-33)) và Hình 3.4 [ET4230-F04](figures/ET4230-F04.md) ([SVG](figures/ET4230-F04.svg) · [PDF](figures/ET4230-F04.pdf) · [PNG 2×](figures/ET4230-F04.png), [CN21-38](https://operationsystem20252.atlassian.net/browse/CN21-38)).
 
 ### 7.2. Kiểm thử chức năng trên loopback (tách khỏi số liệu LAN)
 
