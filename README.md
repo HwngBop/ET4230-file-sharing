@@ -311,7 +311,7 @@ Cập nhật 08/12/2026: kiểm tra SHA và phân tách smoke/benchmark có regr
 
 ## 12. Sprint 4 — trình bày kết quả và chuẩn bị bảo vệ
 
-[S4-04 benchmark results](report/sprint4/benchmark-results.md) đã phân tích dataset LAN được bàn giao: 1.440 transfer, 135 session, 54 nhóm và 4 hình. [Pipeline và artifacts](results/sprint4/official/README.md) chỉ đọc raw tổng experiment `0d359eac-31ec-4af1-b65f-fab529391dd5`, đối chiếu summary, giữ provenance; chờ Hưng review trước khi chốt Done. Không cộng smoke hoặc CSV con vào số liệu.
+[S4-04 benchmark results](report/sprint4/benchmark-results.md) đã phân tích dataset LAN được bàn giao: 1.440 transfer, 135 session, 54 nhóm và 6 biểu đồ. [Pipeline và artifacts](results/sprint4/official/README.md) chỉ đọc raw tổng experiment `0d359eac-31ec-4af1-b65f-fab529391dd5`, đối chiếu summary, giữ provenance; chờ Hưng review trước khi chốt Done. Không cộng smoke hoặc CSV con vào số liệu.
 
 [Bộ tài liệu bảo vệ](report/defense/README.md) gồm sổ tay bám code, bản đồ repo, 101 câu hỏi có trả lời mẫu/câu hỏi tiếp/dẫn chứng, và [quiz vấn đáp offline](report/defense/quiz.html). Tải HTML rồi mở bằng trình duyệt hoặc xem hướng dẫn chạy local trong bộ tài liệu. Script dựng học liệu chỉ định dạng nội dung ôn tập, không thay pipeline phân tích benchmark.
 

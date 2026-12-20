@@ -245,6 +245,70 @@ def plots(output, configs, repetitions, aggregate):
     fig.tight_layout(); fig.savefig(output / 'aggregate.png'); plt.close(fig)
 
 
+    plot_completion(plt, output, aggregate)
+    plot_errors(plt, output, configs)
+
+
+def plot_completion(plt, output, aggregate):
+    """One observation per session, irrespective of worker count or direction."""
+    fig, axes = plt.subplots(1, 3, figsize=(12, 4.8), sharey=False)
+    colors = ['#175b88', '#008574', '#bb5427']
+    for ax, clients in zip(axes, (1, 5, 10)):
+        for i, chunk in enumerate((16, 64, 256)):
+            group = sorted((r for r in aggregate if r['num_clients'] == clients
+                            and r['chunk_size_bytes'] == chunk * 1024),
+                           key=lambda r: r['source_size_bytes'])
+            sizes = [r['source_size_bytes'] / 1e6 for r in group]
+            ax.errorbar(sizes, [r['makespan_mean_s'] for r in group],
+                        yerr=[r['makespan_std_s'] for r in group], marker='os^'[i],
+                        color=colors[i], capsize=4, label=f'{chunk} KiB')
+        ax.set_title(f'{clients} Client', weight='bold', color='#123550')
+        ax.set_xticks([1, 10, 50])
+        ax.set_ylim(bottom=0)
+        ax.grid(axis='y', alpha=.25)
+        ax.set_xlabel('Kích thước tệp mỗi Client (MB)')
+    axes[0].set_ylabel('Thời gian hoàn thành cả phiên (giây)')
+    axes[0].legend(title='Bộ đệm Client', loc='upper left')
+    fig.suptitle('Thời gian hoàn thành theo kích thước tệp', fontsize=16,
+                 color='#123550', weight='bold')
+    fig.text(.5, .035, 'Tải lên và tải xuống  •  Trung bình ± 1 độ lệch chuẩn mẫu giữa 5 phiên  •  Thang trục dọc riêng từng ô'
+             '  •  Máy chủ 64 KiB', ha='center', fontsize=10)
+    fig.tight_layout(rect=(0, .075, 1, .95))
+    fig.savefig(output / 'completion-time.png', dpi=180)
+    plt.close(fig)
+
+
+def plot_errors(plt, output, configs):
+    """Show exact counts even for zero failures, without inventing bar heights."""
+    lookup = {(r['num_clients'], r['chunk_size_bytes']//1024,
+               r['source_size_bytes']//1000000, r['direction']): r for r in configs}
+    fig, axes = plt.subplots(1, 2, figsize=(11, 7))
+    labels = list(itertools.product((1, 5, 10), (16, 64, 256)))
+    for ax, direction, title in zip(axes, ('upload', 'download'), ('Tải lên', 'Tải xuống')):
+        ax.set_title(title, color='#123550', weight='bold', fontsize=14, pad=16)
+        ax.set_xticks(range(3), ['1 MB', '10 MB', '50 MB'])
+        ax.xaxis.tick_top()
+        ax.set_yticks(range(9), [f'{c} × {k} KiB' for c, k in labels])
+        ax.set(xlim=(-.5, 2.5), ylim=(8.5, -.5))
+        ax.set_frame_on(False)
+        ax.tick_params(length=0, pad=6, labelsize=10)
+        for y, (clients, chunk) in enumerate(labels):
+            for x, size in enumerate((1, 10, 50)):
+                r = lookup[clients, chunk, size, direction]
+                failed, n = r['failures'], r['attempted_transfers']
+                bg = '#ffdfca' if failed else ['#e5f4f1', '#edf3fa'][y//3 % 2]
+                ax.add_patch(plt.Rectangle((x-.49, y-.48), .98, .96, color=bg))
+                ax.text(x, y, f"{100*r['error_rate']:.2f}%  ({failed}/{n})".replace('.', ','),
+                        ha='center', va='center', color='#123550', fontsize=10)
+    fig.suptitle('Tỷ lệ lỗi theo kịch bản và chiều truyền', fontsize=16,
+                 color='#123550', weight='bold')
+    fig.text(.5, .035, 'Hàng: số Client × bộ đệm Client     •     Ô: tỷ lệ lỗi (lượt lỗi / tổng lượt) qua 5 phiên',
+             ha='center', fontsize=11)
+    fig.tight_layout(rect=(0, .07, 1, .95), w_pad=2)
+    fig.savefig(output / 'error-rate.png', dpi=180)
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, required=True, help='Experiment directory containing the single root raw.csv')

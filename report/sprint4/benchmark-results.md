@@ -91,6 +91,22 @@ Với 50 MB/256 KiB, combined goodput tăng 212,761→266,886 Mbps khi C=1→5, 
 
 Giữ tổng lượng dữ liệu ở 100 MB hai chiều và bộ đệm 256 KiB, một kết nối truyền tệp 50 MB mất trung bình 3,761 giây. Năm kết nối cùng laptop, mỗi kết nối truyền tệp 10 MB, mất 3,003 giây cho cả phiên. Thời gian giảm 20,2% nhưng kích thước từng tệp cũng thay đổi. Cần giữ nguyên danh sách tệp để tách riêng tác động của số kết nối.
 
+### Thời gian hoàn thành theo kích thước tệp
+
+![Thời gian cả phiên](../../results/sprint4/official/processed/completion-time.png)
+
+**Hình 5.** Mỗi điểm là thời gian hoàn thành trung bình của 5 phiên từ khi chuẩn bị luồng đến khi dọn dẹp xong, tính bằng giây. Thanh sai số biểu diễn ±1 độ lệch chuẩn mẫu giữa 5 phiên. Trục dọc có thang riêng cho từng mức số kết nối. Nguồn [aggregate.csv](../../results/sprint4/official/processed/aggregate.csv), hai cột `makespan_mean_s` và `makespan_std_s` của B01.
+
+Với 5 kết nối và bộ đệm 256 KiB, thời gian trung bình tăng từ 0,369 giây cho tệp 1 MB lên 3,003 giây cho 10 MB và 15,015 giây cho 50 MB. Khi kích thước mỗi tệp tăng từ 10 lên 50 MB, thời gian tăng gần 5 lần. Mỗi phiên gồm cả tải lên và tải xuống. Mỗi kết nối xử lý một tệp riêng.
+
+### Tỷ lệ lỗi theo kịch bản
+
+![Tỷ lệ lỗi theo cấu hình và hướng](../../results/sprint4/official/processed/error-rate.png)
+
+**Hình 6.** Mỗi ô thể hiện 100 × số lượt FAILED / tổng lượt đã ghi của một cấu hình và chiều truyền qua 5 phiên. Số trong ngoặc là tử số và mẫu số thực tế từ [statistics.csv](../../results/sprint4/official/processed/statistics.csv). Không áp dụng thanh sai số cho các tỷ lệ quan sát này.
+
+Cả 27 cấu hình đều có 0 lỗi ở từng chiều. Với 1, 5 và 10 kết nối, mỗi ô lần lượt ghi nhận 0/5, 0/25 và 0/50. Các mẫu có độ lớn khác nhau và cùng chia sẻ tài nguyên trong phiên. Kết quả chưa đủ để xếp hạng độ tin cậy giữa các cấu hình.
+
 ## 5. Biến động, điểm nghẽn và giới hạn
 
 Plateau tổng và giảm throughput mỗi Client phù hợp với một tài nguyên chia sẻ bị giới hạn: Wi-Fi/AP airtime, đường mạng, xử lý hash/CPU, I/O đĩa hoặc scheduling. Không có counters/profile/pcap để chọn một nguyên nhân đã được chứng minh. TCP congestion/flow control và OS buffering cũng có thể góp phần.
