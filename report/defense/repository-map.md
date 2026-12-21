@@ -59,4 +59,4 @@ Tên test/định nghĩa AST không phải số case pytest: parametrization/sub
 
 results/sprint2-samples có CSV/session/environment/summary/runner logs cho1/5/10 trên loopback; results/sprint3/samples có smoke/metadata/verification manifests, không phải raw LAN acceptance. results/sprint3/server-regression có log Server chức năng trên Windows/Python3.12.6. Không sửa các raw/log này để tạo repetition hoặc mode mới.
 
-Rà soát các remote branch hiện có: nhánh CN21-2 có tài liệu `report/sprint4/server-and-architecture.md` ở PR #18 chưa merge; không coi đó là source main. Không thấy pipeline/processed/plots CN21-24 hoặc raw LAN audited CN21-25 trong các cây file đã kiểm tra. Đây là tình trạng repo, không khẳng định không có artifact bên ngoài repo hoặc thay trạng thái Jira. S4-04 giữ BLOCKED tới khi hai đầu ra được bàn giao.
+Sau đợt đo, nhóm đã bổ sung [kiến trúc Server](../sprint4/server-and-architecture.md), [giao thức phía Client](../sprint4/client-and-protocol.md), [kiểm thử toàn vẹn](../sprint4/integrity-and-faults.md) và [dữ liệu LAN kèm cách dựng biểu đồ](../../results/sprint4/official/README.md) vào `main`. Danh mục ở trên chỉ phản ánh phiên bản dùng khi đo.

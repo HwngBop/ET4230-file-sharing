@@ -4,13 +4,13 @@
 
 Mục tiêu là tự suy luận từ luồng byte, trạng thái, file/lock, timer và bằng chứng. Câu trả lời mẫu chỉ là điểm xuất phát: trước khi bảo vệ cần tự chạy thao tác, chỉ được hàm xử lý và giải thích điều gì xảy ra nếu một bước thất bại. Không tài liệu nào bảo đảm đoán hết câu hỏi; cách hiểu có cấu trúc giúp xử lý câu hỏi mới. Không nhận đã tự chạy phép đo hoặc viết module của thành viên khác khi chưa có thực tế tương ứng.
 
-Cập nhật tài liệu liên quan: [đối chiếu PR #20 và bố cục báo cáo](../sprint4/report-integration.md). Chương S4-02 đang review được dùng làm nguồn bổ sung có ghi revision; không làm thay đổi snapshot mã hoặc trạng thái benchmark LAN.
+Cập nhật tài liệu liên quan: [đối chiếu PR #20 và bố cục báo cáo](../sprint4/report-integration.md). Xem [giao thức và các ca lỗi](../sprint4/client-and-protocol.md) khi chuẩn bị demo.
 
 ## 1. Mở đầu trong 90 giây
 
 “Hệ thống chia sẻ file nhị phân qua TCP/IPv4 với bốn command UPLOAD, DOWNLOAD, LIST, QUIT. TCP cung cấp luồng byte tin cậy có thứ tự nhưng không giữ ranh giới thông điệp. Vì vậy nhóm dùng JSON UTF-8 kết thúc LF cho header và đúng file_size byte cho payload. Server tạo worker theo kết nối, giới hạn số session, khóa độc quyền từng filename và ghi upload vào staging trước khi publish. Client kiểm tra completion và SHA-256, tải vào .part rồi mới rename.
 
-Phần đo dùng perf_counter phía Client, CSV/UUID/metadata để truy vết. Runner Sprint 2 dùng READY gate chứng minh dispatch/I/O concurrent; runner Sprint 3 tách gate khỏi timing, tham số hóa số Client/chunk/repetition và phân biệt smoke với benchmark nghiệm thu. Kết quả đo lỗi vẫn được lưu và không được tính như thành công. Dataset LAN bàn giao đã có kết quả phân tích S4-04, đang chờ review pipeline và diễn giải trước khi chốt kết luận chính thức.”
+Phần đo dùng perf_counter phía Client, CSV/UUID/metadata để truy vết. Runner Sprint 2 dùng READY gate chứng minh dispatch/I/O concurrent; runner Sprint 3 tách gate khỏi timing, tham số hóa số Client/chunk/repetition và phân biệt smoke với benchmark nghiệm thu. Kết quả đo lỗi vẫn được lưu và không được tính như thành công. Nhóm đã dùng dữ liệu LAN B01 để dựng 6 biểu đồ ở Sprint 4.”
 
 Khi nói đóng góp cá nhân: chỉ đúng các file/PR phần measurement, runner/CSV/metadata, fix SHA và smoke-vs-benchmark, cùng phần narrative S4-04. Giải thích được giao diện với Server/Client/Storage do nhóm cùng phát triển. Không chỉ liệt kê tên công nghệ; nêu bug đã gặp và test bắt bug đó.
 
@@ -156,7 +156,7 @@ Runner hiện `summarize` tính per-transfer statistics. Nếu CN21-24 xuất me
 
 ## 11. Diễn giải khi có dữ liệu và khi chưa có
 
-S4-04 hiện có [kết quả LAN bàn giao](../sprint4/benchmark-results.md): 1.440 SUCCESS, 135 session, 27 cấu hình × 2 hướng, R=5; summary khớp. Với 50 MB/256 KiB, per-client upload giảm 270,588→60,554→31,422 Mbps khi C=1→5→10, trong khi combined batch goodput là 212,761→266,886→262,615 Mbps. Đây là cơ sở nói tài nguyên chia sẻ gần plateau, chưa xác nhận nghẽn ở Wi-Fi/CPU/disk. Combined dùng verified bytes hai chiều/full repetition makespan, không sum Mbps. Ở 50 MB/256 KiB, 5 kết nối có trung bình cao hơn nhưng 10 kết nối có trung vị cao hơn (270,764 so với 269,102 Mbps). Với 5 phiên mỗi cấu hình, chưa thể khẳng định mức nào tốt hơn một cách ổn định. Pipeline/kết luận đang chờ Hưng review. Smoke 288 transfers thành công trong snapshot cũ là functional/loopback evidence, không phải 5 repeats LAN. Test count là số assertion cases được chạy, không sample size benchmark. Log Windows Python3.12 nếu có không thay yêu cầu Python3.11.
+S4-04 hiện có [kết quả LAN bàn giao](../sprint4/benchmark-results.md): 1.440 SUCCESS, 135 session, 27 cấu hình × 2 hướng, R=5; summary khớp. Với 50 MB/256 KiB, per-client upload giảm 270,588→60,554→31,422 Mbps khi C=1→5→10, trong khi combined batch goodput là 212,761→266,886→262,615 Mbps. Đây là cơ sở nói tài nguyên chia sẻ gần plateau, chưa xác nhận nghẽn ở Wi-Fi/CPU/disk. Combined dùng verified bytes hai chiều/full repetition makespan, không sum Mbps. Ở 50 MB/256 KiB, 5 kết nối có trung bình cao hơn nhưng 10 kết nối có trung vị cao hơn (270,764 so với 269,102 Mbps). Với 5 phiên mỗi cấu hình, chưa thể khẳng định mức nào tốt hơn một cách ổn định. Smoke 288 transfers thành công trong snapshot cũ là functional/loopback evidence, không phải 5 repeats LAN. Test count là số assertion cases được chạy, không sample size benchmark. Log Windows Python3.12 nếu có không thay yêu cầu Python3.11.
 
 Khi có raw: trace chart→processed rows→run_id/repetition→environment/experiment→commit/audit. Axes/caption có units, n/R, error bars định nghĩa, error rate, method và provenance. CN21-24 làm pipeline; S4-04 dùng output đã review và diễn giải, không viết một pipeline khác.
 
