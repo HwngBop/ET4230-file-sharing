@@ -37,3 +37,8 @@ Thumbs.db
 
 # Sprint 3 integrity test-generated CSV/environment; committed samples stay reviewable
 /results/sprint3/integrity/
+
+# Local analysis rendering cache
+results/sprint4/official/processed/.mpl-cache/
+
+/build/reports/

@@ -1,0 +1,17 @@
+{
+  "scenario_id": "c1-b65536-test_50MB.bin",
+  "repetition_index": 1,
+  "session_id": "737c0194-b92c-4b2f-b49f-e22cb0c63701",
+  "environment_id": "75bd957c-285a-4bb7-a8a4-a9a35cd05e20",
+  "makespan_s": 4.464994500000103,
+  "run_mode": "benchmark",
+  "status": "PASS",
+  "workers": [
+    {
+      "client_id": "client-01",
+      "status": "PASS",
+      "errors": [],
+      "local_ip": "192.168.1.215"
+    }
+  ]
+}
