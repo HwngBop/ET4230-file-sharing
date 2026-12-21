@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1380" viewBox="0 0 1800 1380" role="img" aria-labelledby="title description">
+  <title id="title">Khung 05 - Xử lý lỗi và bảo toàn dữ liệu khi tải tệp lên</title>
+  <desc id="description">Sơ đồ đen trắng mô tả tệp .part, xác minh kích thước và SHA-256, thay thế nguyên tử khi hợp lệ; nếu sai checksum hoặc truyền gián đoạn thì dọn tệp tạm, giữ tệp cũ và nhả khóa.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#111"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #111; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 20px; }
+      .box { fill: #fff; stroke: #111; stroke-width: 3; }
+      .decision { fill: #fff; stroke: #111; stroke-width: 3; }
+      .label { font-size: 23px; font-weight: 700; }
+      .body { font-size: 19px; }
+      .small { font-size: 15px; }
+      .arrow { fill: none; stroke: #111; stroke-width: 3; marker-end: url(#arrow); }
+      .control { fill: none; stroke: #111; stroke-width: 3; stroke-dasharray: 11 8; marker-end: url(#arrow); }
+      .plain { fill: none; stroke: #111; stroke-width: 3; }
+      .tag { fill: #111; }
+      .tagText { fill: #fff; font-size: 17px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1800" height="1380" fill="#fff"/>
+  <text class="title" x="70" y="68">KHUNG 05 | XỬ LÝ LỖI VÀ BẢO TOÀN DỮ LIỆU</text>
+  <text class="subtitle" x="70" y="108">Tệp .uploads/*.part chỉ được công bố sau khi nhận đủ byte và SHA-256 khớp.</text>
+
+  <rect class="box" x="600" y="145" width="600" height="88" rx="8"/>
+  <text class="label" x="900" y="181" text-anchor="middle">MÁY KHÁCH / CLIENT - Gửi yêu cầu TẢI LÊN</text>
+  <text class="body" x="900" y="213" text-anchor="middle">Tên tệp, kích thước, SHA-256 dự kiến</text>
+
+  <path class="control" d="M900 233 V265"/>
+  <rect class="box" x="600" y="270" width="600" height="105" rx="8"/>
+  <text class="label" x="900" y="310" text-anchor="middle">MÁY CHỦ / SERVER - Kiểm tra và giữ khóa theo tệp</text>
+  <text class="body" x="900" y="345" text-anchor="middle">Nếu khóa đang được giữ: trả FILE_BUSY trước READY</text>
+
+  <path class="control" d="M900 375 V407"/>
+  <rect class="box" x="600" y="412" width="600" height="100" rx="8"/>
+  <text class="label" x="900" y="451" text-anchor="middle">Tạo tệp tạm để nhận dữ liệu</text>
+  <text class="body" x="900" y="484" text-anchor="middle">.uploads/*.part - sau đó gửi READY</text>
+
+  <path class="arrow" d="M900 512 V548"/>
+  <rect class="box" x="600" y="553" width="600" height="112" rx="8"/>
+  <text class="label" x="900" y="594" text-anchor="middle">Nhận và ghi đúng số byte đã khai báo</text>
+  <text class="body" x="900" y="629" text-anchor="middle">Ghi từng chunk vào .part và cập nhật SHA-256</text>
+
+  <path class="control" d="M900 665 V699"/>
+  <polygon class="decision" points="900,702 1080,782 900,862 720,782"/>
+  <text class="label" x="900" y="777" text-anchor="middle">Đã nhận đủ byte</text>
+  <text class="label" x="900" y="807" text-anchor="middle">đã khai báo?</text>
+
+  <path class="control" d="M720 782 H600 V908"/>
+  <text class="label" x="633" y="765">KHÔNG</text>
+  <rect class="box" x="70" y="910" width="530" height="285" rx="8"/>
+  <text class="label" x="335" y="950" text-anchor="middle">ĐỨT KẾT NỐI / TIMEOUT</text>
+  <text class="body" x="105" y="992">- Xóa .part; giữ nguyên tệp đích cũ</text>
+  <text class="body" x="105" y="1027">- Nhả khóa của tệp</text>
+  <text class="body" x="105" y="1062">- Đóng kết nối; client phải kết nối lại</text>
+  <text class="small" x="105" y="1100">Test: test_partial_upload_preserves_original_</text>
+  <text class="small" x="105" y="1122">and_cleans_temporary_file</text>
+  <text class="small" x="105" y="1150">Timeout: test_timeout_cleans_partial_upload_and_</text>
+  <text class="small" x="105" y="1172">accepts_next_client</text>
+
+  <path class="control" d="M900 862 V902"/>
+  <text class="label" x="922" y="890">CÓ</text>
+  <polygon class="decision" points="900,905 1080,985 900,1065 720,985"/>
+  <text class="label" x="900" y="978" text-anchor="middle">SHA-256 khớp</text>
+  <text class="label" x="900" y="1008" text-anchor="middle">với giá trị dự kiến?</text>
+
+  <path class="control" d="M1080 985 H1200 V908"/>
+  <text class="label" x="1105" y="966">KHÔNG</text>
+  <rect class="box" x="1200" y="795" width="530" height="260" rx="8"/>
+  <text class="label" x="1465" y="837" text-anchor="middle">SAI CHECKSUM</text>
+  <text class="body" x="1235" y="878">- Xóa .part; giữ nguyên tệp đích cũ</text>
+  <text class="body" x="1235" y="913">- Nhả khóa của tệp</text>
+  <text class="body" x="1235" y="948">- Trả ERROR/CHECKSUM_MISMATCH</text>
+  <text class="body" x="1235" y="983">- Giữ phiên kết nối; có thể gửi lại</text>
+  <text class="small" x="1235" y="1025">Test: test_sha_mismatch_does_not_overwrite_old_file</text>
+
+  <path class="control" d="M900 1065 V1110"/>
+  <text class="label" x="922" y="1094">CÓ</text>
+  <rect class="box" x="600" y="1115" width="600" height="118" rx="8"/>
+  <text class="label" x="900" y="1158" text-anchor="middle">os.replace(.part, tệp đích) - thay thế nguyên tử</text>
+  <text class="body" x="900" y="1196" text-anchor="middle">Nhả khóa; trả SUCCESS cùng SHA-256 đã xác minh</text>
+
+  <path class="plain" d="M70 1260 H120"/>
+  <text class="small" x="132" y="1266">Nét liền: luồng dữ liệu</text>
+  <path class="plain" stroke-dasharray="11 8" d="M390 1260 H440"/>
+  <text class="small" x="452" y="1266">Nét đứt: điều khiển / nhánh xử lý</text>
+  <text class="body" x="70" y="1310">Kiểm thử lỗi có chủ đích; tách khỏi benchmark LAN B01 (1.440 lượt).</text>
+  <text class="small" x="70" y="1342">Timeout: CN21-35 | Tranh chấp tệp: CN21-38 (dẫn chiếu, không vẽ lại hoặc chạy benchmark).</text>
+</svg>
