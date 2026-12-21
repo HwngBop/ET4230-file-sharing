@@ -1,20 +1,32 @@
 # Đối chiếu nguồn và bố cục báo cáo Sprint 4
 
-## Nguồn và trạng thái
+## Phân công và lịch sử đóng góp
 
-Mã thực thi tham chiếu vẫn là main `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`. [PR #20 — S4-02](https://github.com/HwngBop/ET4230-file-sharing/pull/20) đang mở, chưa merge tại lần đối chiếu này. Nội dung được đọc ở commit `38bd81f512f5a8cfc087e8e90ae94c2a593f64dc`: [chương Client/Protocol](https://github.com/HwngBop/ET4230-file-sharing/blob/38bd81f512f5a8cfc087e8e90ae94c2a593f64dc/report/sprint4/client-and-protocol.md). Link cố định revision giúp phân biệt tài liệu đang review với nội dung main.
+| Thành viên | Công việc | Minh chứng |
+| --- | --- | --- |
+| Nguyễn Đỗ Duy Hưng (trưởng nhóm) | Điều phối, xử lý lỗi đóng kết nối trên Windows, chạy B01 trên hai máy và tích hợp báo cáo | [#12](https://github.com/HwngBop/ET4230-file-sharing/pull/12), [cấu hình B01](../../results/sprint4/official/source/experiment.json) |
+| Vũ Minh Đức | Phát triển Server đa luồng, cấu hình bộ đệm, mô tả kiến trúc và vòng đời kết nối | [#9](https://github.com/HwngBop/ET4230-file-sharing/pull/9), [#14](https://github.com/HwngBop/ET4230-file-sharing/pull/14), [#18](https://github.com/HwngBop/ET4230-file-sharing/pull/18), [#21](https://github.com/HwngBop/ET4230-file-sharing/pull/21) |
+| Đỗ Anh Đức | Phát triển Client, xử lý lỗi, lựa chọn bộ đệm và viết tài liệu giao thức | [#8](https://github.com/HwngBop/ET4230-file-sharing/pull/8), [#15](https://github.com/HwngBop/ET4230-file-sharing/pull/15), [#20](https://github.com/HwngBop/ET4230-file-sharing/pull/20) |
+| Nguyễn Phúc Hiển | Kiểm thử khóa tệp, kiểm tra toàn vẹn, xử lý truyền gián đoạn và ghi nhận tài nguyên | [#7](https://github.com/HwngBop/ET4230-file-sharing/pull/7), [#16](https://github.com/HwngBop/ET4230-file-sharing/pull/16), [#23](https://github.com/HwngBop/ET4230-file-sharing/pull/23) |
+| Hà Như Nguyệt | Ghi CSV, tự động hóa phép đo, đối chiếu dữ liệu và dựng biểu đồ | [#6](https://github.com/HwngBop/ET4230-file-sharing/pull/6), [#13](https://github.com/HwngBop/ET4230-file-sharing/pull/13), [#19](https://github.com/HwngBop/ET4230-file-sharing/pull/19) |
 
-PR #20 chỉ sửa tài liệu; không phải thay đổi runtime hay bàn giao pipeline phân tích. Không chép toàn bộ chương này sang nhánh Nguyệt. Khi PR được merge, người tổng hợp cập nhật liên kết tới chương đã duyệt và kiểm tra lại các phát biểu phụ thuộc revision.
+## Phiên bản và nguồn đối chiếu
+
+Hai máy chạy [fc4d43f](https://github.com/HwngBop/ET4230-file-sharing/commit/fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda) khi đo B01. Khi trích số liệu, giữ nguyên mã này. Ghi riêng mã của bản bàn giao bằng `git rev-parse HEAD` ở lần đóng gói.
+
+- [Chương Server](server-and-architecture.md) và [chương Client](client-and-protocol.md) mô tả hai đầu kết nối.
+- [Kiểm thử lỗi](integrity-and-faults.md) dùng các tình huống tạo lỗi có chủ đích. Trong B01, cả 1.440 lượt truyền đều thành công. Hai kết quả trả lời hai câu hỏi khác nhau.
+- [Phân tích B01](benchmark-results.md) dùng dữ liệu từ một laptop Wi-Fi và một PC Ethernet. 10 kết nối là 10 socket từ cùng một laptop.
 
 ## Bố cục ghép báo cáo, tránh lặp
 
 | Phần | Nguồn chính | Nội dung giữ lại khi tổng hợp |
 | --- | --- | --- |
 | Mở đầu | Mục tiêu đề tài | Bài toán, phạm vi và tiêu chí; không giảng lại toàn bộ TCP |
-| Kiến trúc Server/Storage | S4-01, sau review | Thread, giới hạn kết nối, lock theo filename/owner, staging; chỉ một sơ đồ tổng thể |
-| Client và protocol | S4-02, sau review | Framing, UPLOAD/DOWNLOAD/LIST/QUIT, SHA-256, timeout và lỗi; không lặp nguyên client-guide |
+| Kiến trúc Server/Storage | S4-01 | Thread, giới hạn kết nối, lock theo filename/owner, staging; chỉ một sơ đồ tổng thể |
+| Client và protocol | S4-02 | Framing, UPLOAD/DOWNLOAD/LIST/QUIT, SHA-256, timeout và lỗi; không lặp nguyên client-guide |
 | Phương pháp thực nghiệm | Runbook S3 + S4-04 | Ma trận, timer, đơn vị Mbps, repetitions, metadata, error/missing accounting |
-| Kết quả và diễn giải | S4-04 + CN21-24/CN21-25 | Bảng n/mean/median/std/error rate, aggregate/makespan, ba hình có provenance và giới hạn |
+| Kết quả và diễn giải | S4-04 + CN21-24/CN21-25 | Bảng n/mean/median/std/error rate, aggregate/makespan, sáu biểu đồ và dữ liệu nguồn và giới hạn |
 | Kết luận | Kết quả đã audit | Đáp ứng mục tiêu đến đâu, hạn chế và hướng phát triển; không thêm số mới |
 | Phụ lục | Log, manifest, hướng dẫn tái lập | Lệnh CLI, UUID, commit/hash, link script và raw; tránh chèn code dài vào phần chính |
 
@@ -22,7 +34,7 @@ Trong phần kết quả chỉ nhắc lại công thức khi cần định nghĩ
 
 ## Bằng chứng mới từ S4-02
 
-Theo mục 10 của chương tại revision nêu trên:
+Theo mục 10 của [chương Client](client-and-protocol.md), tác giả đã ghi nhận các kết quả sau trên Windows.
 
 | Tác giả báo cáo | Phạm vi sử dụng trong S4-04 |
 | --- | --- |
@@ -31,7 +43,7 @@ Theo mục 10 của chương tại revision nêu trên:
 | Demo upload/download với Client chunk 16/64/256 KiB đều SHA-256 MATCH | Bằng chứng chức năng loopback do tác giả báo; không chứng minh chunk tối ưu |
 | Số đo loopback một lần và hash minh họa | Không đưa vào mean/std của benchmark LAN, không đổi nhãn thành nghiệm thu |
 
-Đây là đối chiếu nội dung PR, không phải log test mới do phần S4-04 tự chạy. Sau lần đối chiếu PR #20, nhóm đã bàn giao ZIP benchmark LAN `0d359eac-31ec-4af1-b65f-fab529391dd5` và giao bổ sung pipeline phân tích. [Kết quả S4-04](benchmark-results.md) đã cập nhật từ raw tổng duy nhất, đang chờ Hưng review; không tự xác nhận trạng thái nghiệm thu Jira.
+Các lần chạy trên Windows ở bảng trên có phạm vi riêng. Để đối chiếu số ca hiện tại, chạy lại `python -m pytest -q tests` với Python 3.11 từ thư mục gốc.
 
 ## Điểm cần giải thích khi bảo vệ
 

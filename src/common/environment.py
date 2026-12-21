@@ -14,6 +14,23 @@ METHOD = ("Client perf_counter: before request through completion response, chec
           "metadata and connection setup excluded. No fsync/durable-storage guarantee.")
 
 
+def _git_state():
+    """An extracted ZIP must never inherit a parent project's revision."""
+    # Linked worktrees have a .git file instead of a directory.
+    if not (ROOT / ".git").exists():
+        return None, None
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
+            stderr=subprocess.DEVNULL).strip()
+        dirty = bool(subprocess.check_output(
+            ["git", "status", "--porcelain"], cwd=ROOT, text=True,
+            stderr=subprocess.DEVNULL).strip())
+    except (OSError, subprocess.CalledProcessError):
+        commit, dirty = None, None
+    return commit, dirty
+
+
 def collect_host(role, ip="unknown", network_type="unknown", chunk_size_bytes=None):
     if role not in ("client", "server") or network_type not in NETWORK_TYPES:
         raise ValueError("Invalid role or network type")
@@ -26,15 +43,7 @@ def collect_host(role, ip="unknown", network_type="unknown", chunk_size_bytes=No
             ram = os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
         except (AttributeError, OSError, ValueError):
             pass
-    try:
-        commit = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
-            stderr=subprocess.DEVNULL).strip()
-        dirty = bool(subprocess.check_output(
-            ["git", "status", "--porcelain"], cwd=ROOT, text=True,
-            stderr=subprocess.DEVNULL).strip())
-    except (OSError, subprocess.CalledProcessError):
-        commit, dirty = None, None
+    commit, dirty = _git_state()
     cpu = platform.processor()
     if not cpu:
         try:

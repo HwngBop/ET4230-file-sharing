@@ -1,6 +1,6 @@
 # S4-04 — Kết quả benchmark LAN và diễn giải thống kê
 
-**Trạng thái: kết quả đã phân tích, chờ Hưng review.** Dataset được bàn giao trực tiếp trong `ET4230_BENCHMARK_FINAL.zip`; không còn dùng smoke để thay dữ liệu thực nghiệm. Việc nhận dataset và phân tích không tự xác nhận các task Jira dependency đã được nghiệm thu.
+Dữ liệu B01 được bàn giao trong `ET4230_BENCHMARK_FINAL.zip`. Nhóm dùng riêng dữ liệu của đợt đo LAN này cho các bảng và biểu đồ.
 
 ## 1. Dữ liệu, thiết kế và kiểm tra
 
@@ -121,12 +121,12 @@ Một laptop tạo nhiều socket vẫn dùng chung NIC; khác 5/10 laptop Wi-Fi
 
 ```powershell
 conda activate et4230
-python scripts/analyze_benchmark.py --source results/sprint4/official/source --output results/sprint4/official/processed
+python scripts/analyze_benchmark.py --source results/sprint4/official/source --output ../et4230-plots
 ```
 
 [provenance.json](../../results/sprint4/official/processed/provenance.json) liên kết script/input/output SHA-256 và toàn bộ run_id; [script](../../scripts/analyze_benchmark.py) đọc duy nhất root raw. Manifest con chỉ cung cấp metadata/makespan; descendant CSV không được đọc. Không sửa raw/summary để tạo khớp; mismatch, invalid, duplicate hoặc missing làm exit nonzero.
 
-Chờ Hưng review pipeline, bảng, provenance, diễn giải và việc nghiệm thu raw theo quy trình nhóm trước khi đánh dấu Done. [Bộ ôn bảo vệ](../defense/README.md) được cập nhật để giải thích số liệu thật và giới hạn.
+Khi chạy lại bằng Python 3.11.18 và Matplotlib 3.10.7 trên Linux, cả 273 tệp đầu vào và 13 tệp đầu ra đều khớp mã SHA-256 trong `provenance.json`. Xem thêm [bộ ôn bảo vệ](../defense/README.md).
 
 Bản Word/PDF để đọc và ghép báo cáo: [final/README.md](final/README.md). Nội dung được dựng từ cùng processed CSV, có phụ lục 54 nhóm và hình rút gọn theo cấu hình đã ghi; không thêm raw hoặc số đo mới.
 

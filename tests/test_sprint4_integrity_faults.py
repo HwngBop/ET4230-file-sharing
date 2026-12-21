@@ -1,7 +1,7 @@
 """Sprint 4 integrity and fault-path regression matrix.
 
 Run from the repository root with:
-    py -3.13 -m pytest -q tests\\test_sprint4_integrity_faults.py
+    python -m pytest -q tests/test_sprint4_integrity_faults.py
 """
 
 import hashlib

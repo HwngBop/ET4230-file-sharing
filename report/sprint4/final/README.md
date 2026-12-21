@@ -1,4 +1,6 @@
-# Báo cáo ET4230
+# Bản thảo để ghép báo cáo ET4230
+
+Hai tài liệu trong thư mục này là bản thảo. Khi ghép bản nộp, bổ sung [phân công của 5 thành viên](../report-integration.md) và đối chiếu [6 biểu đồ chính thức](../benchmark-results.md), gồm cả thời gian hoàn thành và tỷ lệ lỗi.
 
 [Báo cáo tổng hợp](Bao_cao_TCP_tong_hop.pdf) gồm 14 trang, có sơ đồ giao thức, bố trí mạng và nhật ký kiểm tra cục bộ. [Bản Word](Bao_cao_TCP_tong_hop.docx) ghi thông tin và phần việc của Hà Như Nguyệt. Danh sách đầy đủ của nhóm do người tổng hợp bổ sung khi ghép bài.
 

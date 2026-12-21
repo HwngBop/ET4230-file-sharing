@@ -7,7 +7,7 @@ Từ gốc repo, Windows PowerShell:
 ```powershell
 conda activate et4230
 python -m pip install -r requirements.txt
-python scripts/analyze_benchmark.py --source results/sprint4/official/source --output results/sprint4/official/processed
+python scripts/analyze_benchmark.py --source results/sprint4/official/source --output ../et4230-plots
 python -m unittest discover -s tests -p test_benchmark_analysis.py -v
 ```
 
@@ -31,4 +31,4 @@ Tái lập CSV dùng Python standard library; vẽ cần Matplotlib. Phiên bả
 
 Công thức goodput dùng makespan của cả mixed batch, có setup/prehash/barrier/cleanup. Không phải sum Mbps từng Client hoặc throughput một pha thuần upload/download. Mean các repetition ratios khác ratio gộp bytes/sum makespan; artifact hiện công bố cách thứ nhất. Không tự thêm CI hoặc kiểm định với giả định mọi transfer độc lập.
 
-Nguồn thiết kế/runtime: main fc4d43f; [báo cáo kết quả](../../../report/sprint4/benchmark-results.md). Kết quả phân tích chờ review, không tự đóng các task Jira phụ thuộc.
+Nguồn thiết kế/runtime: main fc4d43f; [báo cáo kết quả](../../../report/sprint4/benchmark-results.md). Lệnh trên ghi kết quả vào thư mục bên cạnh repo để giữ nguyên bản đã lưu trong `processed/`.

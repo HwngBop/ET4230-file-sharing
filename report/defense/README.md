@@ -11,13 +11,13 @@ Mã đối chiếu: main `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`. Bộ này d
 | [Quiz vấn đáp offline](quiz.html) | Lọc chủ đề/độ sâu, tìm kiếm, thi thử 10 câu/10 phút, tự chấm, lưu ghi chú/câu cần ôn |
 | [Bản đồ repo](repository-map.md) | Module và test nào chứng minh điều gì, chỗ tài liệu lịch sử khác code hiện tại |
 | [Kiểm kê snapshot](source-inventory.json) | Tất cả file tracked của main tham chiếu, dung lượng và SHA-256; không phải inventory raw LAN mới |
-| [S4-04 benchmark results](../sprint4/benchmark-results.md) | Kết quả LAN 1.440 lượt, 54 nhóm, 4 hình và pipeline tái lập; chờ Hưng review |
+| [S4-04 benchmark results](../sprint4/benchmark-results.md) | Kết quả LAN 1.440 lượt, 54 nhóm, 6 biểu đồ và hướng dẫn tái lập |
 | [Đối chiếu báo cáo Sprint 4](../sprint4/report-integration.md) | Phân chia nội dung giữa S4-01/S4-02/S4-04; bằng chứng Windows mới từ PR #20 và câu hỏi phản biện |
 | [Kiểm chứng bộ tài liệu](verification.md) | Phạm vi kiểm tra link, dữ liệu câu hỏi, browser và subset tests thực đã chạy |
 
 ## Dùng quiz trên Windows
 
-1. Lấy repository ở nhánh `ha-nguyet-s4-results-defense`, hoặc tải file `report/defense/quiz.html` bằng **Download raw file** trên GitHub. Mở file `.html` bằng trình duyệt. GitHub hiển thị source HTML khi xem file trực tiếp, không phải giao diện quiz.
+1. Lấy repository ở nhánh `main`, hoặc tải file `report/defense/quiz.html` bằng **Download raw file** trên GitHub. Mở file `.html` bằng trình duyệt. GitHub hiển thị source HTML khi xem file trực tiếp, không phải giao diện quiz.
 2. Câu hỏi/đáp án nhúng sẵn nên hoạt động offline. Link source main mở GitHub khi có mạng; link đến tài liệu mới hoạt động khi có đủ cấu trúc repo. Nếu chỉ tải một HTML, nội dung luyện tập vẫn dùng được.
 3. Tự trả lời bằng lời của mình rồi bấm xem đáp án. Mức0: chưa giải thích được; mức1: đúng ý nhưng thiếu cơ chế/code; mức2: chỉ được code, giải thích và xử lý câu hỏi tiếp. Đây là **tự chấm**, không có bộ chấm tự động suy ra mức hiểu biết.
 4. Thi thử lấy tối đa10 câu ngẫu nhiên trong bộ lọc hiện tại; hết10 phút hoặc hết danh sách thì tổng kết. Câu chưa chấm không tự coi là đã đúng. Ôn lại lấy những câu đã tự chấm0/1.
@@ -41,6 +41,6 @@ python scripts/build_defense_materials.py
 
 Script chỉ dựng `quiz.html` và `question-bank.md` từ nội dung học liệu, không xử lý benchmark/raw/processed/plot và không thay pipeline CN21-24. Sổ tay và báo cáo S4-04 được biên soạn riêng. Script chỉ cần Python standard library; link source dựa trên snapshot inventory và base_commit, không cần Git khi dựng lại từ bộ ZIP.
 
-## Tình trạng deliverable
+## Đối chiếu kết quả
 
-Bộ ôn và kết quả phân tích LAN có thể review. Dataset `0d359eac-31ec-4af1-b65f-fab529391dd5` được bàn giao qua ZIP: chỉ raw tổng 1.440 lượt, 135 session, 0 lỗi quan sát; summary đối chiếu khớp. Script, processed CSV, bốn hình và provenance đã có. **Chưa tự đánh dấu Done** trước Hưng review; không nhận đã tự chạy LAN, không gộp smoke vào số liệu.
+Đợt đo LAN B01 gồm 135 phiên với 1.440 lượt truyền. Kết quả xử lý từ `raw.csv` cấp thí nghiệm khớp `summary.json`. Xem [6 biểu đồ và dữ liệu](../../results/sprint4/official/README.md) để ôn cách tính. Các số liệu loopback chỉ minh họa chức năng.
