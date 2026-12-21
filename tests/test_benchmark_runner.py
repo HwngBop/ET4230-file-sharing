@@ -171,8 +171,31 @@ def test_summary_counts_failures_and_uses_sample_std():
     assert result['std_mbps'] == pytest.approx(50 ** 0.5)
 
 
+def test_zip_does_not_inherit_parent_revision(tmp_path):
+    from common import environment
+    (tmp_path / '.git').mkdir()
+    root = tmp_path / 'unpacked'
+    root.mkdir()
+    with patch.object(environment, 'ROOT', root), patch('subprocess.check_output') as git:
+        assert environment._git_state() == (None, None)
+        git.assert_not_called()
+
+
+def test_archive_smoke_never_claims_a_verified_revision(setup):
+    with patch('common.environment._git_state', return_value=(None, None)):
+        code, root = run_benchmark(**setup, num_clients=[1], chunk_sizes=[65536], repeats=1)
+    summary = json.loads((root / 'summary.json').read_text())
+    assert code == 0 and summary['commit_check'] == 'UNVERIFIED'
+    assert summary['acceptance_status'] == 'NOT_APPLICABLE'
+    with pytest.raises(ValueError, match='Client metadata'):
+        verify_commits({'commit_sha': None}, {'commit_sha': None}, required=True)
+
+
 @pytest.mark.parametrize('server_chunk', [16384, 65536, 262144])
-def test_production_server_chunks_and_metadata(tmp_path, server_chunk):
+def test_production_server_chunks_and_metadata(tmp_path, server_chunk, monkeypatch):
+    # Only Git is simulated. Both endpoints use the same test-only revision.
+    # The sockets, transfers, metadata and commit checks are real.
+    monkeypatch.setattr('common.environment._git_state', lambda: ('a1' * 20, False))
     files = tmp_path / 'files'
     files.mkdir()
     # Deliberately nonaligned with all three chunks.
@@ -190,6 +213,7 @@ def test_production_server_chunks_and_metadata(tmp_path, server_chunk):
             server_metadata=metadata, network_type='loopback', timeout=10)
         rows = read_rows(root)
         assert code == 0 and len(rows) == 96
+        assert json.loads((root / 'summary.json').read_text())['commit_check'] == 'MATCH'
         assert all(r['checksum_match'] == 'true' for r in rows)
         for path in root.glob('*/rep-*/environment.json'):
             env = json.loads(path.read_text())
@@ -260,7 +284,8 @@ def test_s301_rejects_variable_server_chunk_on_lan(setup, tmp_path):
 
 
 @pytest.mark.parametrize('server_sha', ['0' * 40, None, 'unknown', '446a32c', True])
-def test_server_commit_mismatch_or_missing_refused_before_connection(setup, tmp_path, server_sha):
+def test_server_commit_mismatch_or_missing_refused_before_connection(setup, tmp_path, server_sha, monkeypatch):
+    monkeypatch.setattr('common.environment._git_state', lambda: ('a1' * 20, False))
     metadata = collect_host('server', '127.0.0.1', 'loopback', 65536)
     metadata['commit_sha'] = server_sha
     path = tmp_path / 'server-commit.json'
