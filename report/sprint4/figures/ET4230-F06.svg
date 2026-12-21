@@ -1,99 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1160" viewBox="0 0 960 1160" role="img"><title>Hình 4.2. Ma trận thực nghiệm và xử lý dữ liệu LAN</title>
-<rect x="0" y="0" width="960" height="1160" rx="0" fill="white" stroke="none" stroke-width="2"/>
-<text x="28" y="38" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#175C87" text-anchor="start">ET4230   /   ĐỀ 13     •     CHƯƠNG 4–5</text>
-<text x="928" y="38" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#175C87" text-anchor="end">HÌNH 4.2     /     F06</text>
-<text x="28" y="87" font-family="DejaVu Sans" font-size="36" font-weight="700" fill="#102F50" text-anchor="start">Ma trận thực nghiệm và xử lý dữ liệu LAN</text>
-<text x="28" y="130" font-family="DejaVu Sans" font-size="25" font-weight="700" fill="#102F50" text-anchor="start">01    Thiết kế phép đo</text>
-<rect x="566" y="103" width="366" height="38" rx="8" fill="#E1F4EE" stroke="none" stroke-width="2"/>
-<text x="749" y="129" font-family="DejaVu Sans" font-size="21" font-weight="700" fill="#00695F" text-anchor="middle">Máy chủ cố định ở 64 KiB</text>
-<text x="28" y="167" font-family="DejaVu Sans" font-size="22" font-weight="400" fill="#345169" text-anchor="start">Mỗi ô thử 3 cỡ tệp (MB thập phân). Mỗi cấu hình lặp 5 phiên.</text>
-<rect x="28" y="187" width="217" height="48" rx="5" fill="#102F50" stroke="none" stroke-width="2"/>
-<text x="136.5" y="219" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="white" text-anchor="middle">Số Client</text>
-<rect x="28" y="240" width="217" height="43" rx="4" fill="#DCEAF4" stroke="none" stroke-width="2"/>
-<text x="136.5" y="270" font-family="DejaVu Sans" font-size="21" font-weight="700" fill="#102F50" text-anchor="middle">1</text>
-<rect x="28" y="287" width="217" height="43" rx="4" fill="#DCEAF4" stroke="none" stroke-width="2"/>
-<text x="136.5" y="317" font-family="DejaVu Sans" font-size="21" font-weight="700" fill="#102F50" text-anchor="middle">5</text>
-<rect x="28" y="334" width="217" height="43" rx="4" fill="#DCEAF4" stroke="none" stroke-width="2"/>
-<text x="136.5" y="364" font-family="DejaVu Sans" font-size="21" font-weight="700" fill="#102F50" text-anchor="middle">10</text>
-<rect x="253" y="187" width="221" height="48" rx="5" fill="#102F50" stroke="none" stroke-width="2"/>
-<text x="363.5" y="219" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="white" text-anchor="middle">16 KiB</text>
-<rect x="253" y="240" width="221" height="43" rx="4" fill="#F1F6FA" stroke="none" stroke-width="2"/>
-<text x="363.5" y="270" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#102F50" text-anchor="middle">1  /  10  /  50 MB</text>
-<rect x="253" y="287" width="221" height="43" rx="4" fill="#E8F2F8" stroke="none" stroke-width="2"/>
-<text x="363.5" y="317" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#102F50" text-anchor="middle">1  /  10  /  50 MB</text>
-<rect x="253" y="334" width="221" height="43" rx="4" fill="#F1F6FA" stroke="none" stroke-width="2"/>
-<text x="363.5" y="364" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#102F50" text-anchor="middle">1  /  10  /  50 MB</text>
-<rect x="482" y="187" width="221" height="48" rx="5" fill="#102F50" stroke="none" stroke-width="2"/>
-<text x="592.5" y="219" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="white" text-anchor="middle">64 KiB</text>
-<rect x="482" y="240" width="221" height="43" rx="4" fill="#F1F6FA" stroke="none" stroke-width="2"/>
-<text x="592.5" y="270" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#102F50" text-anchor="middle">1  /  10  /  50 MB</text>
-<rect x="482" y="287" width="221" height="43" rx="4" fill="#E8F2F8" stroke="none" stroke-width="2"/>
-<text x="592.5" y="317" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#102F50" text-anchor="middle">1  /  10  /  50 MB</text>
-<rect x="482" y="334" width="221" height="43" rx="4" fill="#F1F6FA" stroke="none" stroke-width="2"/>
-<text x="592.5" y="364" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#102F50" text-anchor="middle">1  /  10  /  50 MB</text>
-<rect x="711" y="187" width="221" height="48" rx="5" fill="#102F50" stroke="none" stroke-width="2"/>
-<text x="821.5" y="219" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="white" text-anchor="middle">256 KiB</text>
-<rect x="711" y="240" width="221" height="43" rx="4" fill="#F1F6FA" stroke="none" stroke-width="2"/>
-<text x="821.5" y="270" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#102F50" text-anchor="middle">1  /  10  /  50 MB</text>
-<rect x="711" y="287" width="221" height="43" rx="4" fill="#E8F2F8" stroke="none" stroke-width="2"/>
-<text x="821.5" y="317" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#102F50" text-anchor="middle">1  /  10  /  50 MB</text>
-<rect x="711" y="334" width="221" height="43" rx="4" fill="#F1F6FA" stroke="none" stroke-width="2"/>
-<text x="821.5" y="364" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#102F50" text-anchor="middle">1  /  10  /  50 MB</text>
-<text x="28" y="410" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#345169" text-anchor="start">Cột = bộ đệm Client. Mỗi Client tải lên rồi tải xuống một tệp trong mỗi phiên.</text>
-<rect x="28" y="431" width="265" height="86" rx="10" fill="#E1F4EE" stroke="none" stroke-width="2"/>
-<text x="160.5" y="466" font-family="DejaVu Sans" font-size="27" font-weight="700" fill="#00695F" text-anchor="middle">27 cấu hình</text>
-<text x="160.5" y="500" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#102F50" text-anchor="middle">3 × 3 × 3</text>
-<rect x="303" y="431" width="265" height="86" rx="10" fill="#E1F4EE" stroke="none" stroke-width="2"/>
-<text x="435.5" y="466" font-family="DejaVu Sans" font-size="27" font-weight="700" fill="#00695F" text-anchor="middle">135 phiên</text>
-<text x="435.5" y="500" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#102F50" text-anchor="middle">27 × 5</text>
-<rect x="578" y="431" width="354" height="86" rx="10" fill="#E1F4EE" stroke="none" stroke-width="2"/>
-<text x="755.0" y="466" font-family="DejaVu Sans" font-size="27" font-weight="700" fill="#00695F" text-anchor="middle">1.440 lượt</text>
-<text x="755.0" y="500" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#102F50" text-anchor="middle">720 tải lên + 720 tải xuống</text>
-<text x="28" y="551" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#102F50" text-anchor="start">Tổng lượt = (1 + 5 + 10) × 3 cỡ bộ đệm × 3 cỡ tệp × 5 phiên × 2 chiều.</text>
-<text x="28" y="606" font-family="DejaVu Sans" font-size="25" font-weight="700" fill="#102F50" text-anchor="start">02    Từ dữ liệu gốc đến biểu đồ</text>
-<path d="M522 599 L564 599" stroke="#175C87" stroke-width="3" fill="none"/>
-<polygon points="553,592 553,606 564,599" fill="#175C87"/>
-<text x="576" y="606" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#175C87" text-anchor="start">Dữ liệu</text>
-<path d="M692 599 L734 599" stroke="#00695F" stroke-width="3" fill="none" stroke-dasharray="9 6"/>
-<polygon points="723,592 723,606 734,599" fill="#00695F"/>
-<text x="746" y="606" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#00695F" text-anchor="start">Điều khiển</text>
-<rect x="28" y="628" width="268" height="86" rx="10" fill="#EBF4FA" stroke="none" stroke-width="2"/>
-<text x="162" y="663" font-family="DejaVu Sans" font-size="23" font-weight="700" fill="#102F50" text-anchor="middle">B01 · raw.csv</text>
-<text x="162" y="695" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#102F50" text-anchor="middle">Chỉ cấp thí nghiệm</text>
-<path d="M296 671 L336 671" stroke="#175C87" stroke-width="3" fill="none"/>
-<polygon points="325,664 325,678 336,671" fill="#175C87"/>
-<rect x="336" y="628" width="340" height="86" rx="10" fill="#EBF4FA" stroke="none" stroke-width="2"/>
-<text x="506" y="662" font-family="DejaVu Sans" font-size="21" font-weight="700" fill="#102F50" text-anchor="middle">Kiểm tra và đối chiếu</text>
-<text x="506" y="695" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#102F50" text-anchor="middle">UUID, SHA-256, byte, trạng thái</text>
-<rect x="716" y="628" width="216" height="86" rx="10" fill="#E1F4EE" stroke="none" stroke-width="2"/>
-<text x="824" y="662" font-family="DejaVu Sans" font-size="21" font-weight="700" fill="#00695F" text-anchor="middle">summary.json</text>
-<text x="824" y="695" font-family="DejaVu Sans" font-size="19" font-weight="400" fill="#00695F" text-anchor="middle">Dùng đối chiếu</text>
-<path d="M716 671 H680" stroke="#00695F" stroke-width="3" stroke-dasharray="8 5"/><polygon points="676,671 688,664 688,678" fill="#00695F"/>
-<path d="M506 714 V737 H260 V752 M506 737 H721 V752" fill="none" stroke="#175C87" stroke-width="3"/>
-<path d="M260 747 L260 764" stroke="#175C87" stroke-width="3" fill="none"/>
-<polygon points="253,753 267,753 260,764" fill="#175C87"/>
-<path d="M721 747 L721 764" stroke="#175C87" stroke-width="3" fill="none"/>
-<polygon points="714,753 728,753 721,764" fill="#175C87"/>
-<rect x="28" y="764" width="465" height="77" rx="10" fill="#EBF4FA" stroke="none" stroke-width="2"/>
-<text x="260.5" y="795" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="#175C87" text-anchor="middle">statistics.csv + repetitions.csv</text>
-<text x="260.5" y="826" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#102F50" text-anchor="middle">54 nhóm · 5 phiên mỗi cấu hình</text>
-<path d="M260.5 841 L260.5 872" stroke="#175C87" stroke-width="3" fill="none"/>
-<polygon points="253.5,861 267.5,861 260.5,872" fill="#175C87"/>
-<rect x="28" y="872" width="465" height="77" rx="10" fill="#102F50" stroke="none" stroke-width="2"/>
-<text x="260.5" y="903" font-family="DejaVu Sans" font-size="20" font-weight="700" fill="white" text-anchor="middle">3 biểu đồ tốc độ + 1 biểu đồ lỗi</text>
-<text x="260.5" y="934" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="white" text-anchor="middle">Từng lượt (Mbps) và lỗi (%)</text>
-<rect x="511" y="764" width="421" height="77" rx="10" fill="#EBF4FA" stroke="none" stroke-width="2"/>
-<text x="721.5" y="795" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="#175C87" text-anchor="middle">aggregate.csv</text>
-<text x="721.5" y="826" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#102F50" text-anchor="middle">27 cấu hình, gộp hai chiều</text>
-<path d="M721.5 841 L721.5 872" stroke="#175C87" stroke-width="3" fill="none"/>
-<polygon points="714.5,861 728.5,861 721.5,872" fill="#175C87"/>
-<rect x="511" y="872" width="421" height="77" rx="10" fill="#102F50" stroke="none" stroke-width="2"/>
-<text x="721.5" y="903" font-family="DejaVu Sans" font-size="20" font-weight="700" fill="white" text-anchor="middle">2 biểu đồ · Toàn phiên</text>
-<text x="721.5" y="934" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="white" text-anchor="middle">Goodput (Mbps) và thời gian (s)</text>
-<text x="28" y="986" font-family="DejaVu Sans" font-size="24" font-weight="700" fill="#102F50" text-anchor="start">03    Cách đọc chỉ số và thanh sai số</text>
-<text x="28" y="1021" font-family="DejaVu Sans" font-size="19.5" font-weight="400" fill="#345169" text-anchor="start">Từng lượt = 8 × byte tệp / (10⁶ × giây từ yêu cầu đến xác minh xong).</text>
-<text x="28" y="1051" font-family="DejaVu Sans" font-size="19.5" font-weight="400" fill="#345169" text-anchor="start">Cả phiên = 8 × byte đã xác minh hai chiều / (10⁶ × giây từ thiết lập đến dọn dẹp).</text>
-<text x="28" y="1081" font-family="DejaVu Sans" font-size="19.5" font-weight="400" fill="#345169" text-anchor="start">Năm biểu đồ có thanh sai số dùng trung bình ± 1 độ lệch chuẩn mẫu qua 5 phiên.</text>
-<text x="28" y="1111" font-family="DejaVu Sans" font-size="19.5" font-weight="400" fill="#345169" text-anchor="start">Biểu đồ lỗi ghi số lượt lỗi / tổng lượt theo từng chiều. Nguồn B01 · CN21-29.</text>
-<text x="28" y="1145" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#175C87" text-anchor="start">scripts/analyze_benchmark.py   •   236266a   /   CN21-37   /   F06</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1160" viewBox="0 0 960 1160" role="img"><title>Hình 4.2. Ma trận thực nghiệm và quy trình phân tích B01</title><rect width="960" height="1160" fill="white"/>
+<text x="480" y="46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#122F4B">Ma trận thực nghiệm và quy trình phân tích dữ liệu LAN</text>
+<text x="480" y="85" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#111">Máy chủ dùng bộ đệm 64 KiB. Mỗi cấu hình chạy 5 phiên.</text>
+<rect x="28" y="115" width="904" height="200" stroke="#111" stroke-width="2" fill="white"/>
+<text x="141" y="148" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111">Số Client</text>
+<path d="M28 165 L932 165" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<text x="141" y="198" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#111">1</text>
+<path d="M28 215 L932 215" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<text x="141" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#111">5</text>
+<path d="M28 265 L932 265" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<text x="141" y="298" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#111">10</text>
+<path d="M254 115 L254 315" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<text x="367" y="148" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111">16 KiB</text>
+<text x="367" y="198" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#111">1 / 10 / 50 MB</text>
+<text x="367" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#111">1 / 10 / 50 MB</text>
+<text x="367" y="298" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#111">1 / 10 / 50 MB</text>
+<path d="M480 115 L480 315" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<text x="593" y="148" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111">64 KiB</text>
+<text x="593" y="198" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#111">1 / 10 / 50 MB</text>
+<text x="593" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#111">1 / 10 / 50 MB</text>
+<text x="593" y="298" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#111">1 / 10 / 50 MB</text>
+<path d="M706 115 L706 315" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<text x="819" y="148" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111">256 KiB</text>
+<text x="819" y="198" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#111">1 / 10 / 50 MB</text>
+<text x="819" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#111">1 / 10 / 50 MB</text>
+<text x="819" y="298" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#111">1 / 10 / 50 MB</text>
+<text x="480" y="353" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#111">Ba cột bên phải là cỡ bộ đệm Client. Mỗi ô gồm ba cỡ tệp (1 MB = 10⁶ byte).</text>
+<text x="480" y="394" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#111">27 cấu hình × 5 lần lặp = 135 phiên</text>
+<text x="480" y="431" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#111">(1 + 5 + 10) × 3 cỡ bộ đệm × 3 cỡ tệp × 5 lần × 2 chiều = 1.440 lượt</text>
+<text x="480" y="465" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#111">Mỗi Client tải lên rồi tải xuống một tệp. Tổng cộng có 720 lượt mỗi chiều.</text>
+<path d="M28 490 L932 490" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<text x="28" y="537" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#111">Xử lý dữ liệu B01</text>
+<path d="M477 529 L537 529" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<polygon points="537,529 525,535 525,523" fill="#111"/>
+<text x="552" y="537" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#111">Dữ liệu</text>
+<path d="M717 529 L777 529" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="9 6"/>
+<polygon points="777,529 765,535 765,523" fill="#111"/>
+<text x="792" y="537" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#111">Đối chiếu</text>
+<rect x="28" y="567" width="223" height="86" stroke="#111" stroke-width="2" fill="white"/>
+<text x="139.5" y="601" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111">raw.csv</text>
+<text x="139.5" y="633" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#111">Cấp thí nghiệm</text>
+<rect x="306" y="567" width="348" height="86" stroke="#111" stroke-width="2" fill="white"/>
+<text x="480.0" y="601" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111">Kiểm tra 1.440 lượt</text>
+<text x="480.0" y="633" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#111">UUID, SHA-256, byte, trạng thái</text>
+<rect x="709" y="567" width="223" height="86" stroke="#111" stroke-width="2" fill="white"/>
+<text x="820.5" y="601" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111">summary.json</text>
+<text x="820.5" y="633" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#111">54 nhóm kết quả</text>
+<path d="M251 610 L306 610" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<polygon points="306,610 294,616 294,604" fill="#111"/>
+<path d="M709 610 L654 610" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="9 6"/>
+<polygon points="654,610 666,604 666,616" fill="#111"/>
+<path d="M480 653 L480 680" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<path d="M245 680 L715 680" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<path d="M245 680 L245 705" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<polygon points="245,705 239,693 251,693" fill="#111"/>
+<rect x="28" y="705" width="434" height="80" stroke="#111" stroke-width="2" fill="white"/>
+<text x="245" y="738" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#111">statistics.csv và repetitions.csv</text>
+<text x="245" y="769" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#111">54 nhóm theo chiều truyền</text>
+<path d="M245 785 L245 816" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<polygon points="245,816 239,804 251,804" fill="#111"/>
+<rect x="28" y="816" width="434" height="155" stroke="#111" stroke-width="2" fill="white"/>
+<text x="48" y="850" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#111">1. Số Client</text>
+<text x="48" y="884" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#111">2. Cỡ bộ đệm Client</text>
+<text x="48" y="918" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#111">3. Kích thước tệp</text>
+<text x="48" y="952" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#111">6. Tỷ lệ lỗi theo kịch bản (%)</text>
+<path d="M715 680 L715 705" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<polygon points="715,705 709,693 721,693" fill="#111"/>
+<rect x="498" y="705" width="434" height="80" stroke="#111" stroke-width="2" fill="white"/>
+<text x="715" y="738" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#111">aggregate.csv</text>
+<text x="715" y="769" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#111">27 cấu hình, gộp cả hai chiều</text>
+<path d="M715 785 L715 816" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="none"/>
+<polygon points="715,816 709,804 721,804" fill="#111"/>
+<rect x="498" y="816" width="434" height="155" stroke="#111" stroke-width="2" fill="white"/>
+<text x="518" y="850" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#111">4. Thông lượng tổng (Mbps)</text>
+<text x="518" y="884" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#111">5. Thời gian hoàn thành phiên (s)</text>
+<text x="518" y="918" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#111">   theo kích thước tệp</text>
+<text x="28" y="1009" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#111">Biểu đồ 1–3 dùng tốc độ từng lượt (Mbps) = 8 × byte tệp / (10⁶ × số giây truyền).</text>
+<text x="28" y="1042" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#111">Biểu đồ 4 đo tổng byte đã xác minh hai chiều × 8 / (10⁶ × số giây từ thiết lập đến dọn dẹp).</text>
+<text x="28" y="1075" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#111">Điểm là trung bình 5 phiên. Thanh sai số biểu diễn ±1 độ lệch chuẩn mẫu giữa các phiên.</text>
+<text x="28" y="1108" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#111">Biểu đồ 6 ghi số lượt lỗi chia tổng lượt đã ghi theo từng chiều, không có thanh sai số.</text>
+<text x="480" y="1146" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#111">ET4230   •   Hình 4.2   •   F06   •   scripts/analyze_benchmark.py   •   236266a</text>
 </svg>
