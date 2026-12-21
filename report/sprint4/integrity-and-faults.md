@@ -58,13 +58,16 @@ and server fault cases across 16/64/256 KiB chunks:
 
 The black-and-white upload flow follows the frame brief:
 
-- [Open Frame 05 in FigJam](https://www.figma.com/board/P0JyEaOoCI9yPbtre1miL0/?node-id=1-1131)
+- [Open Frame 05 in FigJam](https://www.figma.com/board/P0JyEaOoCI9yPbtre1miL0/?node-id=57-293)
 - [SVG source](./frame-05-integrity-flow.svg)
 - [PNG export at 2x](./frame-05-integrity-flow@2x.png)
 - [CN21-36 Jira task](https://operationsystem20252.atlassian.net/browse/CN21-36)
 
-The SVG and PNG are ready to attach to CN21-36. They show the distinct
-recoverable checksum-mismatch path and reconnect-required interruption path.
+The Vietnamese 2x PNG is placed in section 05 of the shared FigJam board. The
+SVG source and PNG export are included here and ready to attach to CN21-36. They
+show the distinct recoverable checksum-mismatch path and reconnect-required
+interruption path, cite the integrity/timeout tests, and label fault tests as
+separate from the 1,440-transfer LAN B01 benchmark.
 
 ## RSS and thread observations
 
