@@ -100,7 +100,19 @@ Byte `0A` nằm **trong** payload không làm vỡ framing vì phía nhận đ�
 
 ## 3. Sơ đồ các lệnh
 
-Sơ đồ dưới đây viết bằng Mermaid (GitHub tự hiển thị). Mọi mũi tên có thể đối chiếu với code ở cột "Nguồn".
+Các sơ đồ từ mục 3.1 mô tả một phiên đã được máy chủ tiếp nhận. [Máy chủ kiểm tra giới hạn kết nối](../../src/server/server.py#L103-L156) ngay sau `accept()`, trước khi tạo luồng xử lý. Khi đã đủ 10 kết nối theo cấu hình của nhóm, máy chủ gửi `SERVER_BUSY` rồi đóng kết nối mới. Client có thể chỉ đọc được lỗi này khi chờ phản hồi đầu tiên. Muốn thử lại, người dùng cần kết nối lại.
+
+Ở phiên đã được tiếp nhận, nếu một thao tác khác đang giữ khóa cùng tên tệp, máy chủ trả `FILE_BUSY` trước `READY` hoặc `OK`. Hai bên chưa truyền nội dung tệp và vẫn có thể gửi lệnh tiếp theo.
+
+**Ví dụ về ranh giới thông điệp.** Khi tải xuống, cùng một luồng byte từ máy chủ có thể đến Client theo ba lần đọc như sau. Vị trí chia chỉ để minh họa. Một lần `recv()` có thể trả về dữ liệu từ nhiều phân đoạn TCP.
+
+| Lần đọc | Nội dung có thể nhận được |
+| --- | --- |
+| 1 | Header `OK` kết thúc bằng LF và phần đầu tệp |
+| 2 | Phần tiếp theo của dữ liệu nhị phân |
+| 3 | Các byte cuối của tệp và header `SUCCESS` |
+
+Client đọc đến LF để nhận header, lấy đúng N byte theo `file_size` và giữ phần dư cho lần đọc tiếp. Nếu một thao tác socket quá thời gian chờ (mặc định 30 giây ở Client), Client đóng kết nối, ghi nhận lượt truyền đang thực hiện là `FAILED` và dọn tệp tải xuống tạm. Tổng thời gian truyền có thể dài hơn 30 giây. Xem [kiểm thử mất phản hồi và dọn tệp tạm](../../tests/test_client_reliability.py#L667).
 
 ### 3.1 UPLOAD
 
@@ -113,7 +125,7 @@ sequenceDiagram
     Note over C: mở file, tính SHA-256 nguồn (ngoài thời gian đo)
     Note over C: measurement.start()
     C->>S: header UPLOAD (filename, file_size, sha256) + LF
-    alt Server từ chối trước READY (FILE_BUSY, SERVER_BUSY, FILE_TOO_LARGE, INVALID_*)
+    alt Server từ chối trước READY (FILE_BUSY, FILE_TOO_LARGE, INVALID_*)
         S-->>C: header ERROR
         Note over C: không gửi payload
     else Server chấp nhận
@@ -150,11 +162,11 @@ sequenceDiagram
         S-->>C: header OK (file_size)
         loop cho đến khi nhận đủ file_size byte
             S->>C: dữ liệu file
-            Note over C: ghi vào filename.part, cập nhật SHA-256 theo từng chunk
+            Note over C: ghi vào tệp tạm .part, cập nhật SHA-256 theo từng chunk
         end
         S-->>C: header SUCCESS (sha256 của các byte đã gửi)
         alt hash Client tính được khớp sha256 của Server
-            Note over C: đổi filename.part thành filename
+            Note over C: thay tệp đích bằng tệp tạm
             Note over C: measurement.finish() ghi SUCCESS
         else khác hoặc thiếu hash
             Note over C: xóa .part, giữ nguyên file cũ, đóng kết nối, ghi FAILED
@@ -340,7 +352,7 @@ flowchart TD
 | `upload`/`download` khi chưa kết nối | `Not connected. Use: connect <ip> [port]` | — | `FAILED`, không throughput |
 | Upload: file local không tồn tại / không đọc được | `Local file does not exist` / `Cannot read local file`; **chưa gửi gì**, phiên giữ nguyên | — | `FAILED`, không throughput |
 | Upload: Server trả `FILE_BUSY` / `FILE_TOO_LARGE` / `INVALID_*` trước `READY` | In lỗi, **không gửi payload**, giữ phiên | Server không có file mới | `FAILED` |
-| Upload: `SERVER_BUSY` | In lỗi, đóng socket, không gửi payload | Không | `FAILED` |
+| Kết nối bị từ chối, Client đọc `SERVER_BUSY` ở lệnh đầu tiên | In lỗi, đóng socket, không gửi payload | Không | `FAILED` |
 | Upload: mất kết nối khi đang gửi | `TransferInterrupted`: `CONNECTION_OR_IO_ERROR: connection lost during upload after X of Y bytes`; đóng socket | Server xóa file tạm, giữ file cũ | `FAILED` |
 | Upload: mất kết nối **sau khi gửi hết, trước `SUCCESS`** | `... the result is unverified`; đóng socket. Không biết Server đã lưu chưa: `connect`, `list` để kiểm tra | Không rõ | `FAILED` |
 | Upload: Server báo `CHECKSUM_MISMATCH` | In lỗi, **giữ phiên** | File cũ không bị ghi đè | `FAILED`, `checksum_match=false` |
