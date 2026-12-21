@@ -97,7 +97,6 @@ Files on server (1):
   test.pdf
 > download test.pdf
 Downloading test.pdf
-Size: 10.0 MiB
 Transfer completed; SHA-256 MATCH.
 Time: 0.600 s, Application throughput: 139.81 Mbps
 > quit
@@ -223,6 +222,7 @@ Mỗi lần upload/download đều ghi một dòng vào file CSV (mặc định 
 - Thành công: `status = SUCCESS`, `checksum_match = true`, có `throughput_mbps`.
 - Thất bại: `status = FAILED`, `error_message` ghi nguyên nhân, `throughput_mbps` để trống. Lượt truyền chưa được server xác nhận checksum không bao giờ có throughput hợp lệ.
 - Lỗi do Client tự phát hiện có `error_message` bắt đầu bằng mã (`TIMEOUT:` hoặc `CONNECTION_OR_IO_ERROR:`). Lỗi do Server báo có dạng `Server error <MÃ>: ...`.
+- Mỗi lần `connect`, Client còn ghi `results/environment.json` và `results/environments/<uuid>.json` (metadata máy, chưa nằm trong `.gitignore`). Các file này làm working tree "dirty"; xóa chúng sau khi demo trước khi chạy benchmark chính thức, vốn đòi working tree sạch.
 
 ## 11. Chạy nhiều client cùng lúc để test
 

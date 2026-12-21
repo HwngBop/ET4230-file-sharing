@@ -28,6 +28,7 @@ ET4230-file-sharing/
 ├── report/protocol.md
 ├── report/server-guide.md
 ├── report/client-guide.md
+├── report/sprint4/client-and-protocol.md
 ├── scripts/smoke_test.py
 ├── scripts/generate_test_files.py
 ├── scripts/run_concurrent.py
@@ -149,6 +150,10 @@ Một header: JSON UTF-8 trên **một dòng**, kết thúc bằng byte LF (`0A`
 UPLOAD: `UPLOAD + filename + file_size + sha256` → `READY` → file bytes → `SUCCESS + sha256` (hoặc `ERROR`).
 
 DOWNLOAD: `DOWNLOAD + filename` → `OK + file_size` → file bytes → `SUCCESS + sha256`. Client kiểm tra checksum trước khi đổi `.part` thành file đích.
+
+### Tài liệu Client và hướng dẫn demo
+
+[report/sprint4/client-and-protocol.md](report/sprint4/client-and-protocol.md) tổng hợp, đối chiếu với code hiện hành: sơ đồ UPLOAD/DOWNLOAD/LIST/QUIT, header framing và metadata, chunk Client 16/64/256 KiB, checksum trước/trong/sau truyền, cách tính thời gian và Mbps, timeout/retry/lỗi, hướng dẫn demo từ bản clone mới (Python 3.11) và bằng chứng kiểm chứng. SHA-256 là kiểm tra toàn vẹn, không phải mã hóa; resume và TLS nằm ngoài phạm vi.
 
 ## 7. Kiểm thử tự động
 
