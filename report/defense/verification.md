@@ -48,3 +48,13 @@ Cập nhật bank thành 101 câu, thêm câu hỏi dùng kết quả thật. C�
 Bộ hiện hành có 111 câu và 111 gợi ý trả lời câu hỏi tiếp theo. Kiểm tra trên Chromium đã mở đủ các đáp án, chấm thử 10 câu, xác nhận bộ lọc được khóa khi thi và điểm thi không ghi đè điểm luyện. Đã kiểm đường dẫn và số dòng trong danh sách nguồn.
 
 Python 3.11.18 và pytest 8.4.2 trên Linux ghi nhận 299 ca đạt, trong đó có 7 ca kiểm tra phân tích. Hai ca bổ sung kiểm tra lỗi trước khi bấm giờ, thao tác bị bỏ qua và vẽ hình với 0 hoặc 1 trung bình phiên. Kết quả này độc lập với số lượt truyền của B01.
+
+## Sửa quiz ngày 23/12/2026
+
+Lần rà soát trước báo rằng sau khi thi thử xong, nút "Câu trước" vẫn mở lại câu thi. Kiểm tra trên trình duyệt cho thấy lỗi này không xảy ra: các nút nằm trong thẻ câu hỏi, và thẻ bị ẩn khi bài thi tổng kết. Thay đổi "điểm thi tính riêng" dựa trên báo cáo đó lại làm câu tự chấm 0 hoặc 1 trong bài thi không còn xuất hiện ở "Câu cần ôn lại", nên được bỏ.
+
+- Điểm tự chấm khi thi được lưu vào tiến độ như khi luyện tập; bài thi vẫn có tổng kết riêng.
+- Nếu bấm thi thử khi bộ lọc không còn câu nào, đổi bộ lọc sẽ quay về chế độ luyện tập thay vì đứng yên ở "Không có câu phù hợp".
+- Sửa nội dung Q011 (RST khi đóng socket còn dữ liệu chưa đọc xảy ra trên mọi hệ điều hành, không riêng Windows), Q026 (hashlib nhả GIL khi băm khối lớn hơn 2047 byte) và Q043 (timeout áp cho từng lời gọi socket; runner benchmark mặc định 60 giây); thêm 4 nguồn dẫn.
+
+Kiểm tra: mở quiz qua HTTP loopback 127.0.0.1 trên trình duyệt tích hợp (Chromium) của ứng dụng Claude. Thi 10 câu, chấm một câu mức 0, nộp bài, mở "Câu cần ôn lại" thấy đúng câu đó; tạo bài thi rỗng bằng từ khóa không khớp rồi xóa ô tìm kiếm thì quay về 111 câu luyện tập; không có lỗi JavaScript. Đối chiếu 216 nguồn dẫn: không phát sinh lỗi mới so với trước khi sửa (30 nguồn trỏ tới tệp chưa có ở fc4d43f và 2 dòng lệch ở environment.py vẫn như cũ). Dựng lại học liệu hai lần cho cùng byte. Toàn bộ pytest trên Windows với Python 3.12.10 và pytest 9.2.0: 299 passed, 212 subtests passed; chưa chạy lại trên Python 3.11.

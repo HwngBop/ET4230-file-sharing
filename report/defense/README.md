@@ -21,7 +21,7 @@ Mã đối chiếu: main `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`. Bộ này d
 2. Câu hỏi/đáp án nhúng sẵn nên hoạt động offline. Link source main mở GitHub khi có mạng; link đến tài liệu mới hoạt động khi có đủ cấu trúc repo. Nếu chỉ tải một HTML, nội dung luyện tập vẫn dùng được.
 3. Tự trả lời bằng lời của mình rồi bấm xem đáp án. Mức 0: chưa giải thích được; mức 1: đúng ý nhưng thiếu cơ chế/code; mức 2: chỉ được code, giải thích và xử lý câu hỏi tiếp. Đây là **tự chấm**, không có bộ chấm tự động suy ra mức hiểu biết.
 4. Thi thử lấy tối đa 10 câu ngẫu nhiên trong bộ lọc hiện tại; hết 10 phút hoặc hết danh sách thì tổng kết. Câu chưa chấm không tự coi là đã đúng. Ôn lại lấy những câu đã tự chấm 0/1.
-5. Trong khi thi, bộ lọc được khóa. Điểm thi được tính riêng và không ghi đè mức tự chấm khi luyện tập.
+5. Trong khi thi, bộ lọc được khóa. Điểm tự chấm khi thi cũng được lưu vào tiến độ như khi luyện tập, nên câu chấm 0/1 sẽ xuất hiện trong **Câu cần ôn lại**. Nếu bấm thi thử khi bộ lọc không còn câu nào, đổi bộ lọc sẽ quay về chế độ luyện tập.
 6. Ghi chú/tiến độ chỉ lưu tại trình duyệt qua localStorage nếu được cho phép. Nếu storage bị chặn vẫn có thể luyện trong phiên; không đồng bộ giữa máy, không gửi nội dung ra mạng. “Xóa tiến độ” cần xác nhận và chỉ xóa dữ liệu ôn tập của trang.
 
 Nếu chính sách trình duyệt chặn `file://`, có thể dùng HTTP loopback từ gốc repo (chỉ phục vụ trên máy hiện tại):
