@@ -125,14 +125,16 @@ def analyze(source):
         filename = key[0].split('-b', 1)[1].split('-', 1)[1]
         require(row['file_name'] == f"s3_{manifest['session_id']}_{row['client_id']}_{filename}", 'Remote filename mismatch')
         require(row['status'] in ('SUCCESS', 'FAILED'), 'Unknown status')
-        require(number(row['transfer_time_s']) >= 0, 'Negative duration')
         if row['status'] == 'SUCCESS':
             require(row['checksum_match'].lower() == 'true' and not row['error_message'], 'Invalid success')
             require(int(row['file_size_bytes']) == int(row['transferred_bytes']) == size, 'Size mismatch')
             duration = number(row['transfer_time_s']); rate = number(row['throughput_mbps'])
             require(duration > 0 and math.isclose(rate, 8 * size / (1e6 * duration), rel_tol=1e-9), 'Mbps mismatch')
         else:
-            require(bool(row['error_message']) and not row['throughput_mbps'] and row['checksum_match'].lower() != 'true',
+            # A setup failure or skipped operation may never have started its timer.
+            if row['transfer_time_s'] != '':
+                require(number(row['transfer_time_s']) >= 0, 'Negative duration')
+            require(bool(row['error_message'].strip()) and not row['throughput_mbps'] and row['checksum_match'].lower() != 'true',
                     'FAILED cannot carry successful throughput/checksum')
         groups[(clients, chunk, size, row['direction'])].append(row)
         repetitions[(row['scenario_id'], int(row['repetition_index']))].append(row)
@@ -201,7 +203,18 @@ def analyze(source):
     return experiment, rows, calculated, per_rep, aggregate, comparisons, hashes
 
 
+def plot_summary(means):
+    valid = [value for value in means if value is not None]
+    summary = stats(valid)
+    return summary['mean_mbps'], summary['std_mbps'], len(valid)
+
+
+def format_stat(value):
+    return 'NA' if value is None else f'{value:.3f}'
+
+
 def plots(output, configs, repetitions, aggregate):
+    repeats = configs[0]['repetitions']
     os.environ.setdefault('MPLCONFIGDIR', str(output / '.mpl-cache'))
     import matplotlib
     matplotlib.use('Agg')
@@ -220,17 +233,23 @@ def plots(output, configs, repetitions, aggregate):
                 for level in levels:
                     items = [r for r in repetitions if r[variable] == level and r[other[0]] == a and r[other[1]] == b
                              and r['direction'] == direction]
-                    means = [r['mean_mbps'] for r in items if r['mean_mbps'] is not None]
-                    ys.append(statistics.mean(means)); errors.append(statistics.stdev(means))
-                ax.errorbar(range(3), ys, yerr=errors, marker='o', capsize=3, label=direction, color=color)
+                    mean, sd, count = plot_summary(r['mean_mbps'] for r in items)
+                    if count < repeats:
+                        ax.text(level, .97 if direction == 'upload' else .87,
+                                f'{direction[0].upper()} n={count}', color=color,
+                                transform=ax.get_xaxis_transform(), ha='center', va='top', fontsize=7)
+                    # A gap represents no successful repetition. A singleton has no SD.
+                    ys.append(math.nan if mean is None else mean)
+                    errors.append(math.nan if sd is None else sd)
+                ax.errorbar(levels, ys, yerr=errors, marker='o', capsize=3, label=direction, color=color)
             def display(key, value):
                 return f'C={value}' if key == 'num_clients' else f'{value//1024} KiB' if key == 'chunk_size_bytes' else f'{value//1000000} MB'
             ax.set_title(f'{display(other[0], a)}, {display(other[1], b)}')
-            ax.set_xticks(range(3), [str(v // 1024 if variable == 'chunk_size_bytes' else v // 1000000
+            ax.set_xticks(levels, [str(v // 1024 if variable == 'chunk_size_bytes' else v // 1000000
                                         if variable == 'source_size_bytes' else v) for v in levels])
             ax.set_xlabel(label); ax.set_ylabel('Per-client throughput (Mbps)'); ax.grid(alpha=.2)
         axes.flat[0].legend()
-        fig.suptitle('Mean of 5 repetition means; bars = sample SD between repetitions (not CI)')
+        fig.suptitle(f'Mean of available repetition means (R={repeats} planned); bars = sample SD for n ≥ 2 (not CI)')
         fig.tight_layout(rect=(0, 0, 1, .96)); fig.savefig(output / f'{filename}.png'); plt.close(fig)
     fig, axes = plt.subplots(1, 3, figsize=(13, 4), sharey=True)
     for ax, size in zip(axes, [1000000, 10000000, 50000000]):
@@ -239,9 +258,10 @@ def plots(output, configs, repetitions, aggregate):
                            key=lambda r: r['num_clients'])
             ax.errorbar([r['num_clients'] for r in items], [r['mean_mbps'] for r in items],
                         yerr=[r['std_mbps'] for r in items], marker='o', capsize=3, label=f'{chunk//1024} KiB')
+        ax.set_xticks([1, 5, 10])
         ax.set_title(f'{size//1000000} MB'); ax.set_xlabel('Concurrent clients'); ax.grid(alpha=.2)
     axes[0].set_ylabel('Combined verified batch goodput (Mbps)'); axes[0].legend()
-    fig.suptitle('Upload + download / full repetition makespan; mean ± sample SD, R=5')
+    fig.suptitle(f'Upload + download / full repetition makespan; mean ± sample SD, R={repeats}')
     fig.tight_layout(); fig.savefig(output / 'aggregate.png'); plt.close(fig)
 
 
@@ -271,7 +291,7 @@ def plot_completion(plt, output, aggregate):
     axes[0].legend(title='Bộ đệm Client', loc='upper left')
     fig.suptitle('Thời gian hoàn thành theo kích thước tệp', fontsize=16,
                  color='#123550', weight='bold')
-    fig.text(.5, .035, 'Tải lên và tải xuống  •  Trung bình ± 1 độ lệch chuẩn mẫu giữa 5 phiên  •  Thang trục dọc riêng từng ô'
+    fig.text(.5, .035, f"Tải lên và tải xuống  •  Trung bình ± 1 độ lệch chuẩn mẫu giữa {aggregate[0]['repetitions']} phiên  •  Thang trục dọc riêng từng ô"
              '  •  Máy chủ 64 KiB', ha='center', fontsize=10)
     fig.tight_layout(rect=(0, .075, 1, .95))
     fig.savefig(output / 'completion-time.png', dpi=180)
@@ -302,7 +322,7 @@ def plot_errors(plt, output, configs):
                         ha='center', va='center', color='#123550', fontsize=10)
     fig.suptitle('Tỷ lệ lỗi theo kịch bản và chiều truyền', fontsize=16,
                  color='#123550', weight='bold')
-    fig.text(.5, .035, 'Hàng: số Client × bộ đệm Client     •     Ô: tỷ lệ lỗi (lượt lỗi / tổng lượt) qua 5 phiên',
+    fig.text(.5, .035, f"Hàng: số Client × bộ đệm Client     •     Ô: tỷ lệ lỗi (lượt lỗi / tổng lượt) qua {configs[0]['repetitions']} phiên",
              ha='center', fontsize=11)
     fig.tight_layout(rect=(0, .07, 1, .95), w_pad=2)
     fig.savefig(output / 'error-rate.png', dpi=180)
@@ -335,10 +355,11 @@ def main():
              '| Clients | KiB | MB | Direction | R | n success/attempted | Mean | Median | Std | Error rate |',
              '| ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |']
     for r in configs:
-        table.append(f"| {r['num_clients']} | {r['chunk_size_bytes']//1024} | {r['source_size_bytes']//1000000} | {r['direction']} | {r['repetitions']} | {r['completed_transfers']}/{r['attempted_transfers']} | {r['mean_mbps']:.3f} | {r['median_mbps']:.3f} | {r['std_mbps']:.3f} | {r['error_rate']:.3f} |"
-                     if r['mean_mbps'] is not None and r['std_mbps'] is not None else
-                     f"| {r['num_clients']} | {r['chunk_size_bytes']//1024} | {r['source_size_bytes']//1000000} | {r['direction']} | {r['repetitions']} | {r['completed_transfers']}/{r['attempted_transfers']} | NA | NA | NA | {r['error_rate']:.3f} |")
-    (args.output / 'statistics.md').write_text('\n'.join(table) + '\n', encoding='utf-8')
+        metrics = ' | '.join(format_stat(r[key]) for key in ('mean_mbps', 'median_mbps', 'std_mbps'))
+        table.append(f"| {r['num_clients']} | {r['chunk_size_bytes']//1024} | {r['source_size_bytes']//1000000} "
+                     f"| {r['direction']} | {r['repetitions']} | {r['completed_transfers']}/{r['attempted_transfers']} "
+                     f"| {metrics} | {r['error_rate']:.3f} |")
+    (args.output / 'statistics.md').write_text('\n'.join(table) + '\n', encoding='utf-8', newline='\n')
     plots(args.output, configs, reps, aggregate)
     manifest = dict(experiment_id=exp['experiment_id'], raw_selection='raw.csv only; no recursive CSV concatenation',
                     input_sha256=hashes, run_ids=[r['run_id'] for r in rows], transfer_rows=len(rows),
@@ -350,7 +371,7 @@ def main():
     manifest['matplotlib'] = matplotlib.__version__
     manifest['output_sha256'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(args.output.iterdir())
                                  if p.is_file() and p.name != 'provenance.json'}
-    (args.output / 'provenance.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    (args.output / 'provenance.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(f'Validated {len(rows)} rows, {len(configs)} groups; summary MATCH')
 
 
