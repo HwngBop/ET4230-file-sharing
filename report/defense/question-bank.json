@@ -207,7 +207,7 @@
       "topic": "Mạng và TCP",
       "level": 2,
       "question": "FIN, RST và TIME_WAIT liên quan demo thế nào?",
-      "answer": "FIN đóng có thứ tự; RST hủy kết nối và có thể làm bên kia không đọc được response cuối. TIME_WAIT là trạng thái TCP sau active close để xử lý segment muộn; không có nghĩa một worker vẫn đang truyền. Repo có nhánh drain khi SERVER_BUSY để giảm reset trên Windows.",
+      "answer": "FIN đóng có thứ tự; RST hủy kết nối và có thể làm bên kia không đọc được response cuối. Nếu đóng socket khi bộ đệm nhận còn byte chưa đọc, TCP gửi RST thay cho FIN (RFC 1122, mục 4.2.2.13); Linux và Windows đều làm vậy, không riêng Windows. Nhóm gặp lỗi này khi chạy trên Windows (PR #12) nên khi trả SERVER_BUSY, Server gọi shutdown(SHUT_WR) rồi đọc bỏ dữ liệu tối đa 1 giây trước khi đóng. TIME_WAIT là trạng thái TCP sau active close để xử lý segment muộn; không có nghĩa một worker vẫn đang truyền.",
       "follow_up": "SO_REUSEADDR có thay thế việc đóng socket/worker đúng cách không?",
       "sources": [
         {
@@ -527,7 +527,7 @@
       "topic": "Concurrency và storage",
       "level": 2,
       "question": "GIL có khiến nhiều thread vô ích không?",
-      "answer": "Không. Với CPython chuẩn, GIL hạn chế thực thi bytecode CPU-bound song song, nhưng chờ socket/file I/O có thể nhả GIL để worker khác chạy. Hashing thư viện có đặc tính riêng. Concurrency I/O có ích nhưng không được từ đó khẳng định CPU scaling tuyến tính.",
+      "answer": "Không. Với CPython chuẩn, GIL hạn chế thực thi bytecode CPU-bound song song, nhưng chờ socket/file I/O có thể nhả GIL để worker khác chạy. hashlib cũng nhả GIL khi cập nhật khối dữ liệu lớn hơn 2047 byte (tài liệu Python), nên việc băm từng chunk của nhiều worker có thể chạy song song. Vòng lặp Python và xử lý header JSON vẫn chạy lần lượt dưới GIL. Concurrency I/O có ích nhưng không được từ đó khẳng định CPU scaling tuyến tính.",
       "follow_up": "Bằng chứng READY gate chứng minh CPU chạy song song hay điều gì?",
       "sources": [
         {
@@ -539,6 +539,11 @@
           "path": "scripts/run_concurrent.py",
           "line": 106,
           "symbol": "ReadyGate.evidence"
+        },
+        {
+          "path": "src/server/server.py",
+          "line": 299,
+          "symbol": "FileServer._upload"
         }
       ],
       "follow_answer": "Các giao dịch đều tới READY và có khoảng hoạt động chung. Muốn đo CPU cần số liệu lập lịch."
@@ -889,7 +894,7 @@
       "topic": "Integrity và xử lý lỗi",
       "level": 2,
       "question": "Timeout 30 giây có phải tổng thời gian truyền tối đa không?",
-      "answer": "Không, đây là timeout cho socket operation/inactivity theo cấu hình; một file truyền lâu hơn vẫn có thể xong nếu mỗi I/O tiến triển trong ngưỡng. Wall-clock transfer và socket timeout là hai đại lượng khác. Client instance timeout được dùng trong thông báo lỗi.",
+      "answer": "Không. Timeout áp cho từng lời gọi socket, không phải cả tệp. Mỗi recv chờ tối đa bằng ngưỡng để có dữ liệu mới; mỗi sendall một chunk phải gửi xong trong ngưỡng (từ Python 3.5, timeout của sendall tính trên tổng thời gian cả lời gọi). Tệp truyền lâu hơn ngưỡng vẫn xong nếu từng thao tác kịp. Server dùng client_timeout 30 giây, Client dòng lệnh dùng SOCKET_TIMEOUT 30 giây, runner benchmark mặc định 60 giây. label_error ghi đúng ngưỡng của Client vào thông báo lỗi.",
       "follow_up": "Mạng rất chậm nhưng luôn gửi được dữ liệu có thể vượt 30 giây không?",
       "sources": [
         {
@@ -906,6 +911,21 @@
           "path": "tests/test_client_timeout_label.py",
           "line": 1,
           "symbol": ""
+        },
+        {
+          "path": "src/client/client.py",
+          "line": 32,
+          "symbol": "SOCKET_TIMEOUT"
+        },
+        {
+          "path": "src/server/config.py",
+          "line": 19,
+          "symbol": "ServerConfig.client_timeout"
+        },
+        {
+          "path": "scripts/run_benchmark.py",
+          "line": 133,
+          "symbol": "run_benchmark"
         }
       ],
       "follow_answer": "Có thể. Timeout từng thao tác không đặt hạn chót chung cho toàn bộ tệp."

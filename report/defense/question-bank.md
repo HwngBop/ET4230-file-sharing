@@ -126,7 +126,7 @@ BDP = bandwidth × RTT, biểu thị lượng dữ liệu cần in flight để 
 
 ### Q011 · Mức 2 · FIN, RST và TIME_WAIT liên quan demo thế nào?
 
-FIN đóng có thứ tự; RST hủy kết nối và có thể làm bên kia không đọc được response cuối. TIME_WAIT là trạng thái TCP sau active close để xử lý segment muộn; không có nghĩa một worker vẫn đang truyền. Repo có nhánh drain khi SERVER_BUSY để giảm reset trên Windows.
+FIN đóng có thứ tự; RST hủy kết nối và có thể làm bên kia không đọc được response cuối. Nếu đóng socket khi bộ đệm nhận còn byte chưa đọc, TCP gửi RST thay cho FIN (RFC 1122, mục 4.2.2.13); Linux và Windows đều làm vậy, không riêng Windows. Nhóm gặp lỗi này khi chạy trên Windows (PR #12) nên khi trả SERVER_BUSY, Server gọi shutdown(SHUT_WR) rồi đọc bỏ dữ liệu tối đa 1 giây trước khi đóng. TIME_WAIT là trạng thái TCP sau active close để xử lý segment muộn; không có nghĩa một worker vẫn đang truyền.
 
 **Hỏi tiếp:** SO_REUSEADDR có thay thế việc đóng socket/worker đúng cách không?
 
@@ -311,7 +311,7 @@ Bounded thread-per-connection: accept loop nhận socket, tạo một worker cho
 
 ### Q026 · Mức 2 · GIL có khiến nhiều thread vô ích không?
 
-Không. Với CPython chuẩn, GIL hạn chế thực thi bytecode CPU-bound song song, nhưng chờ socket/file I/O có thể nhả GIL để worker khác chạy. Hashing thư viện có đặc tính riêng. Concurrency I/O có ích nhưng không được từ đó khẳng định CPU scaling tuyến tính.
+Không. Với CPython chuẩn, GIL hạn chế thực thi bytecode CPU-bound song song, nhưng chờ socket/file I/O có thể nhả GIL để worker khác chạy. hashlib cũng nhả GIL khi cập nhật khối dữ liệu lớn hơn 2047 byte (tài liệu Python), nên việc băm từng chunk của nhiều worker có thể chạy song song. Vòng lặp Python và xử lý header JSON vẫn chạy lần lượt dưới GIL. Concurrency I/O có ích nhưng không được từ đó khẳng định CPU scaling tuyến tính.
 
 **Hỏi tiếp:** Bằng chứng READY gate chứng minh CPU chạy song song hay điều gì?
 
@@ -320,6 +320,7 @@ Không. Với CPython chuẩn, GIL hạn chế thực thi bytecode CPU-bound son
 **Dẫn chứng:**
 - [src/server/server.py:187](../../src/server/server.py#L187) — `FileServer._client_worker`
 - [scripts/run_concurrent.py:106](../../scripts/run_concurrent.py#L106) — `ReadyGate.evidence`
+- [src/server/server.py:299](../../src/server/server.py#L299) — `FileServer._upload`
 
 ### Q027 · Mức 2 · max_clients khác listen backlog thế nào?
 
@@ -518,7 +519,7 @@ Không. Fatal error/drop cần connect lại; FILE_BUSY là recoverable nhưng c
 
 ### Q043 · Mức 2 · Timeout 30 giây có phải tổng thời gian truyền tối đa không?
 
-Không, đây là timeout cho socket operation/inactivity theo cấu hình; một file truyền lâu hơn vẫn có thể xong nếu mỗi I/O tiến triển trong ngưỡng. Wall-clock transfer và socket timeout là hai đại lượng khác. Client instance timeout được dùng trong thông báo lỗi.
+Không. Timeout áp cho từng lời gọi socket, không phải cả tệp. Mỗi recv chờ tối đa bằng ngưỡng để có dữ liệu mới; mỗi sendall một chunk phải gửi xong trong ngưỡng (từ Python 3.5, timeout của sendall tính trên tổng thời gian cả lời gọi). Tệp truyền lâu hơn ngưỡng vẫn xong nếu từng thao tác kịp. Server dùng client_timeout 30 giây, Client dòng lệnh dùng SOCKET_TIMEOUT 30 giây, runner benchmark mặc định 60 giây. label_error ghi đúng ngưỡng của Client vào thông báo lỗi.
 
 **Hỏi tiếp:** Mạng rất chậm nhưng luôn gửi được dữ liệu có thể vượt 30 giây không?
 
@@ -528,6 +529,9 @@ Không, đây là timeout cho socket operation/inactivity theo cấu hình; mộ
 - [src/client/client.py:144](../../src/client/client.py#L144) — `label_error`
 - [src/server/server.py:187](../../src/server/server.py#L187) — `FileServer._client_worker`
 - [tests/test_client_timeout_label.py:1](../../tests/test_client_timeout_label.py#L1)
+- [src/client/client.py:32](../../src/client/client.py#L32) — `SOCKET_TIMEOUT`
+- [src/server/config.py:19](../../src/server/config.py#L19) — `ServerConfig.client_timeout`
+- [scripts/run_benchmark.py:133](../../scripts/run_benchmark.py#L133) — `run_benchmark`
 
 ### Q044 · Mức 3 · Một FileClient có thể chia sẻ cho nhiều worker không?
 
