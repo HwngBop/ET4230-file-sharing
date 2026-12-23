@@ -60,3 +60,14 @@ Tên test/định nghĩa AST không phải số case pytest: parametrization/sub
 results/sprint2-samples có CSV/session/environment/summary/runner logs cho1/5/10 trên loopback; results/sprint3/samples có smoke/metadata/verification manifests, không phải raw LAN acceptance. results/sprint3/server-regression có log Server chức năng trên Windows/Python3.12.6. Không sửa các raw/log này để tạo repetition hoặc mode mới.
 
 Sau đợt đo, nhóm đã bổ sung [kiến trúc Server](../sprint4/server-and-architecture.md), [giao thức phía Client](../sprint4/client-and-protocol.md), [kiểm thử toàn vẹn](../sprint4/integrity-and-faults.md) và [dữ liệu LAN kèm cách dựng biểu đồ](../../results/sprint4/official/README.md) vào `main`. Danh mục ở trên chỉ phản ánh phiên bản dùng khi đo.
+
+## Bổ sung sau khi nhận dữ liệu Sprint 4
+
+| Đường dẫn | Cách kiểm tra |
+| --- | --- |
+| scripts/audit_worker_evidence.py | Đối chiếu ZIP gốc với 720 cặp nhật ký, không thêm dòng vào mẫu |
+| scripts/analyze_benchmark.py | Kiểm 1.440 lượt, 54 nhóm và tạo sáu biểu đồ |
+| tests/test_benchmark_analysis.py | Thử dữ liệu thiếu, sai checksum, lỗi trước khi bấm giờ và thiếu mẫu |
+| scripts/build_final_report.py | Dựng hai bản Word từ mẫu và bảng số liệu |
+| scripts/build_defense_materials.py | Sinh Markdown và quiz từ ngân hàng câu hỏi |
+| tests/test_sprint4_integrity_faults.py | Phân biệt test của begin_upload với đường Server dùng create_upload và commit_upload |

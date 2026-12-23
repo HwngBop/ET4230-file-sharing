@@ -55,6 +55,10 @@ Bảng dưới trích file **50 MB**, Mean ± pooled transfer sample SD, Mbps; m
 | 10 | 64 | 29,409 ± 1,237 | 22,431 ± 0,820 | 251,484 | 31,837 |
 | 10 | 256 | 31,422 ± 4,207 | 23,819 ± 1,591 | 262,615 | 30,555 |
 
+Ví dụ ở 10 Client, 256 KiB và 50 MB, SD tải lên trong bảng là 4,207 Mbps tính từ 50 lượt. Thanh sai số là 2,787 Mbps tính từ 5 trung bình phiên. Mỗi phiên có 10 lượt cùng chia sẻ tài nguyên. Không dùng giả định 720 lượt mỗi chiều độc lập để công bố cận lỗi.
+
+Mỗi worker dùng tên tệp riêng. Thí nghiệm chưa đo nhiều người cùng tải một tệp. Máy chủ khóa độc quyền theo tên cả khi đọc nên yêu cầu trùng có thể nhận FILE_BUSY. Khi hết suất, đường trả SERVER_BUSY chạy trong vòng nhận kết nối, có thể làm chậm việc tiếp nhận yêu cầu tiếp theo. B01 không đo độ trễ từ chối này.
+
 ### Số Client
 
 ![Ảnh hưởng số Client](../../results/sprint4/official/processed/clients.png)
@@ -70,6 +74,13 @@ Với 50 MB/256 KiB, tăng 1→5→10 Client làm upload mỗi Client giảm 270
 **Hình 2.** Client buffer 16/64/256 KiB, Server cố định 64 KiB; cùng định nghĩa điểm/error bar/n/provenance như Hình 1. Panel giữ C và size; không trộn các kích thước file thành một mean.
 
 Một Client/50 MB: upload 256 KiB đạt 270,588 so với 141,062 Mbps ở 16 KiB (tăng khoảng 91,8%). Download cùng cấu hình gần 181–183 Mbps, không có lợi ích lớn tương tự. Ở 5/10 Client, lợi ích upload của chunk lớn nhỏ hơn về mức tuyệt đối. Giảm số syscall/vòng lặp là cơ chế khả dĩ, chưa được profile để xác nhận nhân quả; không khẳng định chunk lớn luôn tốt nhất cho mọi môi trường.
+
+| Chiều | Bên gửi | Bên nhận và bước lưu trong thời gian đo |
+| --- | --- | --- |
+| Tải lên | Laptop đọc và gửi tối đa 16, 64 hoặc 256 KiB mỗi vòng sau khi băm nguồn | PC nhận với bộ đệm 64 KiB, băm, ghi tạm và thay tệp trước khi xác nhận |
+| Tải xuống | PC gửi tối đa 64 KiB mỗi vòng | Laptop đổi giới hạn nhận, băm, ghi tệp tạm và đổi tên trước khi kết thúc phép đo |
+
+Việc thay bộ đệm Client tác động tới bên gửi khi tải lên và bên nhận khi tải xuống. TCP có thể trả về ít byte hơn mức yêu cầu. Hai chiều còn khác nơi ghi đĩa và hướng Wi-Fi. Với 10 MB và một Client, ba tốc độ tải xuống là 180,76, 178,95 và 168,04 Mbps. Chưa có cơ sở suy ra trần 182 Mbps cho mọi cỡ tệp. Có thể kiểm tra bằng phép đo mạng riêng theo hai hướng, đồng thời theo dõi CPU và ổ đĩa.
 
 ### File size và hướng truyền
 
@@ -87,7 +98,9 @@ Upload không luôn chậm hơn download: 1 Client/16 KiB/50 MB, download 182,04
 
 **Hình 4.** Tổng verified bytes hai chiều / full repetition makespan; mean ± sample SD qua 5 repetitions; panel theo size, đường theo chunk. Nguồn aggregate.csv và repetition manifests; đây là combined application goodput, không đối chiếu trực tiếp với tốc độ NIC một chiều.
 
-Với 50 MB/256 KiB, combined goodput tăng 212,761→266,886 Mbps khi C=1→5, nhưng C=10 đạt 262,615 Mbps, thấp hơn C=5 khoảng 1,6%; makespan tương ứng 3,761/15,015/30,555 s cho khối lượng tăng theo C. Ở 16/64 KiB, combined cũng gần plateau quanh 249–251 Mbps giữa 5 và 10 Client. Khi tăng từ 5 lên 10 kết nối, trung bình giảm 4,271 Mbps nhưng trung vị tăng từ 269,102 lên 270,764 Mbps. Độ lệch chuẩn mẫu giữa các phiên lần lượt là 12,526 và 15,528 Mbps. Với 5 phiên mỗi cấu hình, dữ liệu chưa cho thấy lợi thế rõ ràng của một trong hai mức tải.
+Ở 1 MB, một Client và 64 KiB, thông lượng tổng trung bình là 53,56 Mbps. Với từng phiên, lấy tổng hai thời lượng truyền liên tiếp chia cho thời gian phiên, rồi lấy trung bình năm tỷ lệ. Kết quả là 48,12%, so với 82,18% ở 16 KiB và 80,87% ở 256 KiB. Phần ngoài hai lượt trung bình khoảng 0,167 giây ở 64 KiB. Chưa đo riêng từng bước chuẩn bị và thu dọn. Chỉ cộng thời lượng như vậy khi hai lượt nối tiếp, tránh đếm trùng khi nhiều Client chồng lấn.
+
+Với 50 MB/256 KiB, combined goodput tăng 212,761→266,886 Mbps khi C=1→5, nhưng C=10 đạt 262,615 Mbps, thấp hơn C=5 khoảng 1,6%; makespan tương ứng 3,761/15,015/30,555 s cho khối lượng tăng theo C. Ở 16/64 KiB, combined cũng gần plateau quanh 249–251 Mbps giữa 5 và 10 Client. Khi tăng từ 5 lên 10 kết nối, trung bình giảm 4,271 Mbps nhưng trung vị tăng từ 269,101 lên 270,764 Mbps. Độ lệch chuẩn mẫu giữa các phiên lần lượt là 12,526 và 15,528 Mbps. Với 5 phiên mỗi cấu hình, dữ liệu chưa cho thấy lợi thế rõ ràng của một trong hai mức tải.
 
 Giữ tổng lượng dữ liệu ở 100 MB hai chiều và bộ đệm 256 KiB, một kết nối truyền tệp 50 MB mất trung bình 3,761 giây. Năm kết nối cùng laptop, mỗi kết nối truyền tệp 10 MB, mất 3,003 giây cho cả phiên. Thời gian giảm 20,2% nhưng kích thước từng tệp cũng thay đổi. Cần giữ nguyên danh sách tệp để tách riêng tác động của số kết nối.
 

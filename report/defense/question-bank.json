@@ -20,7 +20,8 @@
           "line": 133,
           "symbol": "run_benchmark"
         }
-      ]
+      ],
+      "follow_answer": "Mã lượt, thời lượng, cấu hình và kết quả kiểm tra tệp cho phép so sánh các lần chạy và truy ngược số liệu."
     },
     {
       "id": "Q002",
@@ -40,7 +41,8 @@
           "line": 131,
           "symbol": "verify_checksum"
         }
-      ]
+      ],
+      "follow_answer": "Ứng dụng phải xác minh nội dung thực nhận với tệp nguồn. TCP không kiểm tra tệp đích trên đĩa."
     },
     {
       "id": "Q003",
@@ -60,7 +62,8 @@
           "line": 57,
           "symbol": "Connection.receive_chunk"
         }
-      ]
+      ],
+      "follow_answer": "Đọc đến LF, giữ hai byte dư và trừ chúng khỏi số byte còn phải nhận."
     },
     {
       "id": "Q004",
@@ -80,7 +83,8 @@
           "line": 348,
           "symbol": "FileServer._download"
         }
-      ]
+      ],
+      "follow_answer": "Không suy ra được số đã tới đích từ ngoại lệ. Cần phản hồi ứng dụng để xác minh."
     },
     {
       "id": "Q005",
@@ -100,7 +104,8 @@
           "line": 230,
           "symbol": "FileClient._connect"
         }
-      ]
+      ],
+      "follow_answer": "Hệ điều hành đã thiết lập TCP nhưng Server còn phải xét giới hạn số phiên."
     },
     {
       "id": "Q006",
@@ -120,7 +125,8 @@
           "line": 169,
           "symbol": "run_scenario"
         }
-      ]
+      ],
+      "follow_answer": "Cổng nguồn khác nhau giúp phân biệt các kết nối cùng địa chỉ tới cùng dịch vụ."
     },
     {
       "id": "Q007",
@@ -140,7 +146,8 @@
           "line": 133,
           "symbol": "run_benchmark"
         }
-      ]
+      ],
+      "follow_answer": "Địa chỉ này chỉ tới chính máy đang chạy Client. Hãy dùng IP LAN của PC."
     },
     {
       "id": "Q008",
@@ -160,7 +167,8 @@
           "line": 230,
           "symbol": "FileClient._connect"
         }
-      ]
+      ],
+      "follow_answer": "Đo mất gói, RTT, cửa sổ, truyền lại và sức tải hai máy, sau đó thử đối chứng với cùng lượng dữ liệu."
     },
     {
       "id": "Q009",
@@ -175,7 +183,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "MTU, độ dài tiêu đề IP, TCP và các tùy chọn chi phối lượng dữ liệu mỗi phân đoạn thực tế."
     },
     {
       "id": "Q010",
@@ -190,7 +199,8 @@
           "line": 341,
           "symbol": "FileClient._upload"
         }
-      ]
+      ],
+      "follow_answer": "Kích thước đọc tệp do ứng dụng đặt. Cửa sổ nhận và cửa sổ tắc nghẽn còn giới hạn lượng byte chưa xác nhận."
     },
     {
       "id": "Q011",
@@ -210,7 +220,8 @@
           "line": 199,
           "symbol": "FileServer.close"
         }
-      ]
+      ],
+      "follow_answer": "Không. Tùy chọn khi bind không thu hồi tài nguyên của worker và ổ cắm đang mở."
     },
     {
       "id": "Q012",
@@ -230,7 +241,8 @@
           "line": 59,
           "symbol": "FileServer.start"
         }
-      ]
+      ],
+      "follow_answer": "Mọi dữ liệu đều qua liên kết vô tuyến trên laptop. Cả nhóm luồng cùng chia sẻ liên kết đó."
     },
     {
       "id": "Q013",
@@ -250,7 +262,8 @@
           "line": 29,
           "symbol": "Connection.receive_header"
         }
-      ]
+      ],
+      "follow_answer": "Trong phần nội dung, bộ đọc chỉ đếm byte. LF chỉ là dấu phân cách ở trạng thái đọc tiêu đề."
     },
     {
       "id": "Q014",
@@ -265,7 +278,8 @@
           "line": 29,
           "symbol": "Connection.receive_header"
         }
-      ]
+      ],
+      "follow_answer": "Bộ đọc có ngưỡng 65.536 byte tính cả LF. Khi không có tiến triển còn có timeout."
     },
     {
       "id": "Q015",
@@ -285,7 +299,8 @@
           "line": 110,
           "symbol": "ServerTests.test_multiple_requests_in_one_tcp_write"
         }
-      ]
+      ],
+      "follow_answer": "Xử lý LIST trước, giữ phần sau LF để đọc tiếp QUIT."
     },
     {
       "id": "Q016",
@@ -305,7 +320,8 @@
           "line": 299,
           "symbol": "FileServer._upload"
         }
-      ]
+      ],
+      "follow_answer": "Python chấp nhận bool như lớp con của int. Kiểm đúng kiểu loại được độ dài True hoặc False."
     },
     {
       "id": "Q017",
@@ -325,7 +341,8 @@
           "line": 299,
           "symbol": "FileServer._upload"
         }
-      ]
+      ],
+      "follow_answer": "READY cho phép gửi. Phải chờ xử lý nội dung và đối chiếu kết quả cuối."
     },
     {
       "id": "Q018",
@@ -345,7 +362,8 @@
           "line": 348,
           "symbol": "FileServer._download"
         }
-      ]
+      ],
+      "follow_answer": "Server không nhìn thấy thao tác đổi tên trên ổ đĩa laptop. Cần kết quả của Client."
     },
     {
       "id": "Q019",
@@ -370,7 +388,8 @@
           "line": 133,
           "symbol": "run_benchmark"
         }
-      ]
+      ],
+      "follow_answer": "Bỏ qua vòng lặp đọc khi số byte còn lại bằng 0, sau đó kiểm phản hồi và mã băm."
     },
     {
       "id": "Q020",
@@ -390,7 +409,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "16 lần nếu đọc đủ. Khối cuối chỉ có 16.960 byte."
     },
     {
       "id": "Q021",
@@ -410,7 +430,8 @@
           "line": 348,
           "symbol": "FileServer._download"
         }
-      ]
+      ],
+      "follow_answer": "Nếu mất phần chưa gửi, bên nhận không đủ dữ liệu và không được thay tệp đích."
     },
     {
       "id": "Q022",
@@ -435,7 +456,8 @@
           "line": 29,
           "symbol": "Connection.receive_header"
         }
-      ]
+      ],
+      "follow_answer": "Sau đúng độ dài khai báo, parser có thể hiểu các byte đó như lệnh tiếp theo."
     },
     {
       "id": "Q023",
@@ -455,7 +477,8 @@
           "line": 244,
           "symbol": "FileServer._handle_client"
         }
-      ]
+      ],
+      "follow_answer": "Bổ sung phân trang có phiên bản và giới hạn theo byte, duy trì hành vi LIST cũ cho khách cũ."
     },
     {
       "id": "Q024",
@@ -475,7 +498,8 @@
           "line": 12,
           "symbol": "main"
         }
-      ]
+      ],
+      "follow_answer": "Cần xác nhận lại phiên bản tiến trình đang chạy. Ảnh chụp metadata cũ không đủ."
     },
     {
       "id": "Q025",
@@ -495,7 +519,8 @@
           "line": 187,
           "symbol": "FileServer._client_worker"
         }
-      ]
+      ],
+      "follow_answer": "Một phiên rảnh chiếm một suất đến khi đóng hoặc hết hạn. Các suất còn trống vẫn phục vụ được."
     },
     {
       "id": "Q026",
@@ -515,7 +540,8 @@
           "line": 106,
           "symbol": "ReadyGate.evidence"
         }
-      ]
+      ],
+      "follow_answer": "Các giao dịch đều tới READY và có khoảng hoạt động chung. Muốn đo CPU cần số liệu lập lịch."
     },
     {
       "id": "Q027",
@@ -535,7 +561,8 @@
           "line": 103,
           "symbol": "FileServer._accept_client"
         }
-      ]
+      ],
+      "follow_answer": "Hàng đợi TCP và số phiên được chương trình chấp nhận là hai giới hạn khác nhau."
     },
     {
       "id": "Q028",
@@ -555,7 +582,8 @@
           "line": 308,
           "symbol": "FileStorage.locked"
         }
-      ]
+      ],
+      "follow_answer": "Nếu hai thao tác chồng lấn, khóa theo tên có thể khiến yêu cầu sau nhận FILE_BUSY."
     },
     {
       "id": "Q029",
@@ -580,7 +608,8 @@
           "line": 103,
           "symbol": "FileServer._accept_client"
         }
-      ]
+      ],
+      "follow_answer": "Các tệp khác tên cũng phải đợi nhau. Cổng đồng bộ READY có thể không hoàn thành."
     },
     {
       "id": "Q030",
@@ -600,7 +629,8 @@
           "line": 104,
           "symbol": "FileLockManager.release_all"
         }
-      ]
+      ],
+      "follow_answer": "Token nhận diện chủ sở hữu. Mutex bảo vệ cập nhật cấu trúc khóa khỏi thao tác xen ngang."
     },
     {
       "id": "Q031",
@@ -625,7 +655,8 @@
           "line": 348,
           "symbol": "FileStorage.cleanup_staging"
         }
-      ]
+      ],
+      "follow_answer": "Khi Client mất điện, Server đang sống còn có thể xử lý timeout. Dừng cứng Server có thể bỏ qua finally."
     },
     {
       "id": "Q032",
@@ -650,7 +681,8 @@
           "line": 154,
           "symbol": "UploadSession.commit"
         }
-      ]
+      ],
+      "follow_answer": "Phải xét đường thực thi thực tế và cả việc lưu thay đổi thư mục khi mất điện."
     },
     {
       "id": "Q033",
@@ -665,7 +697,8 @@
           "line": 255,
           "symbol": "FileStorage.path_for"
         }
-      ]
+      ],
+      "follow_answer": "Một ký tự có thể chiếm nhiều byte. Giới hạn bộ đọc áp dụng cho dữ liệu đã mã hóa."
     },
     {
       "id": "Q034",
@@ -685,7 +718,8 @@
           "line": 243,
           "symbol": "FileStorage.__init__"
         }
-      ]
+      ],
+      "follow_answer": "Hai tiến trình có hai vùng nhớ. Muốn đồng bộ phải có cơ chế liên tiến trình."
     },
     {
       "id": "Q035",
@@ -700,7 +734,8 @@
           "line": 199,
           "symbol": "FileServer.close"
         }
-      ]
+      ],
+      "follow_answer": "Một luồng không thể đợi chính nó kết thúc. Python báo RuntimeError."
     },
     {
       "id": "Q036",
@@ -720,7 +755,8 @@
           "line": 103,
           "symbol": "FileServer._accept_client"
         }
-      ]
+      ],
+      "follow_answer": "Đo độ trễ, lỗi và tài nguyên trước khi tăng số phiên từng bước. Kiểm cả lúc quá tải."
     },
     {
       "id": "Q037",
@@ -740,7 +776,8 @@
           "line": 299,
           "symbol": "FileServer._upload"
         }
-      ]
+      ],
+      "follow_answer": "Vẫn qua kiểm tra kích thước. Dùng mã băm để phát hiện thay đổi nội dung."
     },
     {
       "id": "Q038",
@@ -760,7 +797,8 @@
           "line": 131,
           "symbol": "verify_checksum"
         }
-      ]
+      ],
+      "follow_answer": "Mã băm hữu hạn cho bằng chứng thực hành, không phải bảo đảm toán học tuyệt đối."
     },
     {
       "id": "Q039",
@@ -780,7 +818,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Nếu trường có mặt nhưng sai định dạng, Server từ chối trước khi gửi READY."
     },
     {
       "id": "Q040",
@@ -800,7 +839,8 @@
           "line": 299,
           "symbol": "FileServer._upload"
         }
-      ]
+      ],
+      "follow_answer": "Có. Bản trước có thể đã được công bố nhưng mất phản hồi. Cần xác minh trạng thái trước khi thử lại."
     },
     {
       "id": "Q041",
@@ -815,7 +855,8 @@
           "line": 409,
           "symbol": "FileClient._download"
         }
-      ]
+      ],
+      "follow_answer": "Có nguy cơ tranh tệp đích. Mỗi tác vụ nên dùng thư mục hoặc tên riêng."
     },
     {
       "id": "Q042",
@@ -840,7 +881,8 @@
           "line": 133,
           "symbol": "run_benchmark"
         }
-      ]
+      ],
+      "follow_answer": "Nếu chỉ ghi lần cuối, các lần lỗi và chi phí thử lại sẽ biến mất khỏi kết quả."
     },
     {
       "id": "Q043",
@@ -865,7 +907,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Có thể. Timeout từng thao tác không đặt hạn chót chung cho toàn bộ tệp."
     },
     {
       "id": "Q044",
@@ -885,7 +928,8 @@
           "line": 133,
           "symbol": "run_benchmark"
         }
-      ]
+      ],
+      "follow_answer": "Hai luồng có thể lấy nhầm dữ liệu của nhau hoặc làm sai trạng thái bộ đọc."
     },
     {
       "id": "Q045",
@@ -905,7 +949,8 @@
           "line": 42,
           "symbol": "Measurement.finish"
         }
-      ]
+      ],
+      "follow_answer": "Thiếu mã băm làm mất bằng chứng kiểm tra, chưa xác định được dữ liệu thực sự sai."
     },
     {
       "id": "Q046",
@@ -935,7 +980,8 @@
           "line": 97,
           "symbol": "Sampler"
         }
-      ]
+      ],
+      "follow_answer": "Phép đo tính cả bộ nhớ cư trú của các thành phần khác trong cùng tiến trình kiểm thử."
     },
     {
       "id": "Q047",
@@ -950,7 +996,8 @@
           "line": 8,
           "symbol": "throughput_mbps"
         }
-      ]
+      ],
+      "follow_answer": "40 Mbps. Trước hết đổi 10 triệu byte thành 80 triệu bit rồi chia hai giây."
     },
     {
       "id": "Q048",
@@ -975,7 +1022,8 @@
           "line": 17,
           "symbol": "Measurement"
         }
-      ]
+      ],
+      "follow_answer": "Đo giao dịch ứng dụng gồm các bước xác nhận và xử lý nằm trong khoảng bấm giờ."
     },
     {
       "id": "Q049",
@@ -995,7 +1043,8 @@
           "line": 42,
           "symbol": "Measurement.finish"
         }
-      ]
+      ],
+      "follow_answer": "Dùng hai mốc đồng hồ đơn điệu trên cùng máy để tránh sai lệch đồng hồ hai đầu."
     },
     {
       "id": "Q050",
@@ -1015,7 +1064,8 @@
           "line": 138,
           "symbol": "WorkerClient.read_response"
         }
-      ]
+      ],
+      "follow_answer": "Không suy ra lịch chạy CPU hay thời điểm gói tin đi trên mạng từ khoảng giao của các lượt."
     },
     {
       "id": "Q051",
@@ -1035,14 +1085,15 @@
           "line": 133,
           "symbol": "run_benchmark"
         }
-      ]
+      ],
+      "follow_answer": "Cần biết các giao dịch đã cùng tiến tới bước sẵn sàng và cùng hoạt động trong một khoảng."
     },
     {
       "id": "Q052",
       "topic": "Đo lường và provenance",
       "level": 2,
-      "question": "UUID các loại có vai trò gì?",
-      "answer": "experiment_id gom cả đợt đo; scenario_id định danh cấu hình; session_id/repetition_index tách lần lặp; environment_id trỏ snapshot môi trường; run_id định danh từng transfer. client_id định danh worker trong session. UUID không xác thực dữ liệu, không phải checksum và không thay commit.",
+      "question": "Các mã nhận diện trong dữ liệu đo có vai trò gì?",
+      "answer": "experiment_id, session_id, environment_id và run_id là UUID của thí nghiệm, phiên, môi trường và lượt. scenario_id là chuỗi cấu hình như c5-b262144-test_50MB.bin. repetition_index là số thứ tự. client_id chỉ worker trong phiên.",
       "follow_up": "Muốn đi từ một điểm trên chart về một file raw cần thêm mapping nào?",
       "sources": [
         {
@@ -1055,7 +1106,8 @@
           "line": 18,
           "symbol": "Measurement.__init__"
         }
-      ]
+      ],
+      "follow_answer": "Tra cấu hình, chiều, phiên, mã lượt, môi trường và phiên bản tạo dữ liệu."
     },
     {
       "id": "Q053",
@@ -1080,7 +1132,8 @@
           "line": 41,
           "symbol": "validate_row"
         }
-      ]
+      ],
+      "follow_answer": "Bản ghi sai thông số sẽ vào nhầm nhóm dù tên cột hợp lệ."
     },
     {
       "id": "Q054",
@@ -1100,7 +1153,8 @@
           "line": 133,
           "symbol": "run_benchmark"
         }
-      ]
+      ],
+      "follow_answer": "Chỉ nhìn các lượt thành công có thể làm phương án thường gặp lỗi trông tốt hơn thực tế."
     },
     {
       "id": "Q055",
@@ -1125,7 +1179,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Chế độ nghiệm thu còn kiểm tra cây làm việc sạch trên cả hai máy."
     },
     {
       "id": "Q056",
@@ -1145,7 +1200,8 @@
           "line": 110,
           "symbol": "validate_acceptance_config"
         }
-      ]
+      ],
+      "follow_answer": "Không. Hai mã commit khác nhau vẫn bị từ chối kể cả khi thay đổi chỉ ở tài liệu."
     },
     {
       "id": "Q057",
@@ -1165,7 +1221,8 @@
           "line": 344,
           "symbol": "main"
         }
-      ]
+      ],
+      "follow_answer": "Chỉ ghi nhận đúng một lần lặp. Không đủ điều kiện so sánh theo thiết kế B01."
     },
     {
       "id": "Q058",
@@ -1190,7 +1247,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Cùng sửa sai dung lượng và tốc độ vẫn có thể tạo đẳng thức đúng. Cần đối chiếu tệp dự kiến."
     },
     {
       "id": "Q059",
@@ -1210,7 +1268,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Một chiều có 5 phiên nhân 10 lượt, tổng 50 lượt."
     },
     {
       "id": "Q060",
@@ -1230,7 +1289,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Dùng căn 50 thay căn 5 với cùng tử số sẽ thu nhỏ sai số chuẩn khoảng 3,16 lần. Cần tính lại ở cấp phiên."
     },
     {
       "id": "Q061",
@@ -1245,7 +1305,8 @@
           "line": 72,
           "symbol": "summarize"
         }
-      ]
+      ],
+      "follow_answer": "Công bố số phiên, trung vị, độ lệch chuẩn và tỷ lệ lỗi cùng với trung bình."
     },
     {
       "id": "Q062",
@@ -1265,27 +1326,24 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Khi truyền tuần tự các tệp bằng nhau và bỏ chi phí khác, tốc độ gộp là trung bình điều hòa các tốc độ."
     },
     {
       "id": "Q063",
       "topic": "Thống kê và diễn giải",
       "level": 3,
       "question": "Có lấy tổng Mbps từng Client làm aggregate được không?",
-      "answer": "Không mặc định: mỗi Client có khoảng đo riêng, durations không trùng nhau. Định nghĩa hợp lý cho batch là verified SUCCESS bytes toàn batch×8 chia common makespan×1e6, công bố mixed workload và failure accounting. Đây là chỉ số CN21-24 phải triển khai/review, không phải runner hiện đã tính aggregate sẵn.",
+      "answer": "Không cộng các tốc độ khi khoảng đo khác nhau. Runner ghi thời gian phiên. analyze_benchmark.py lấy 8 lần tổng byte đã xác minh hai chiều chia cho thời gian phiên tính bằng giây và một triệu. repetitions.csv lưu batch_goodput_mbps. aggregate.csv tổng hợp các tỷ số của 5 phiên.",
       "follow_up": "Tại sao cộng cả upload+download rồi so với link speed một chiều dễ gây hiểu nhầm?",
       "sources": [
         {
-          "path": "scripts/run_benchmark.py",
-          "line": 133,
-          "symbol": "run_benchmark"
-        },
-        {
           "path": "report/sprint4/benchmark-results.md",
-          "line": 1,
+          "line": 38,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Tổng hữu ích của hai hướng và tốc độ danh nghĩa một hướng có phạm vi khác nhau."
     },
     {
       "id": "Q064",
@@ -1300,7 +1358,8 @@
           "line": 133,
           "symbol": "run_benchmark"
         }
-      ]
+      ],
+      "follow_answer": "Không. Thời gian phiên còn chứa công việc của các Client khác và cả phần chuẩn bị."
     },
     {
       "id": "Q065",
@@ -1320,7 +1379,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Chuẩn bị tệp trước, chạy từng chiều riêng và giữ cùng định nghĩa thời gian qua các lần lặp."
     },
     {
       "id": "Q066",
@@ -1340,7 +1400,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Phải đánh dấu thiếu bằng chứng hoặc thất bại theo vị trí phát hiện. Không suy diễn thành công."
     },
     {
       "id": "Q067",
@@ -1355,7 +1416,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Kiểm tra độc lập cấp phiên, dạng phân phối, ghép cặp và hiệu ứng cùng chia sẻ đường truyền."
     },
     {
       "id": "Q068",
@@ -1380,42 +1442,40 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Giới hạn có thể nằm ở mạng, CPU, đĩa hoặc bộ đệm phía còn lại. Cần đo từng yếu tố."
     },
     {
       "id": "Q069",
       "topic": "Thống kê và diễn giải",
       "level": 2,
-      "question": "Ba hình cuối cần có những gì để truy vết?",
-      "answer": "Ví dụ chunk-vs-rate, concurrency-vs-goodput/makespan và upload-vs-download: axes/units, điều kiện cấu hình, R/n, meaning of error bars, failures, raw UUID mapping, processed/script revision và lệnh tái tạo. Chỉ nhúng khi CN21-24/25 có nguồn đã audit; không tạo ba đường giả để đủ deliverable.",
+      "question": "Sáu biểu đồ B01 lấy dữ liệu từ đâu?",
+      "answer": "Ba hình đầu lấy trung bình theo phiên từ repetitions.csv. Thông lượng tổng và thời gian hoàn thành dùng aggregate.csv. Tỷ lệ lỗi dùng statistics.csv. Truy ngược về raw.csv cấp B01 qua cấu hình, phiên và run_id. Nêu đơn vị, số lần lặp và ý nghĩa thanh sai số.",
       "follow_up": "Nếu chart có std bars, tại sao không gọi nó là 95% CI?",
       "sources": [
         {
           "path": "report/sprint4/benchmark-results.md",
-          "line": 1,
+          "line": 42,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "SD mô tả mức phân tán. Khoảng tin cậy cần mô hình lấy mẫu và sai số chuẩn."
     },
     {
       "id": "Q070",
       "topic": "Thống kê và diễn giải",
       "level": 3,
-      "question": "Chưa có raw LAN chính thức thì kết luận định lượng thế nào?",
-      "answer": "Chưa kết luận chunk tối ưu, scalability LAN, error rate hoặc upload nhanh hơn download. Có thể trình bày kiến trúc đo và functional/loopback evidence đúng phạm vi. S4-04 vẫn draft/block bởi CN21-24 và CN21-25; giữ ô chưa đo khác 0.",
+      "question": "B01 cho phép kết luận gì về hiệu năng LAN?",
+      "answer": "B01 có 27 cấu hình, 135 phiên, 1.440 lượt thành công và 54 nhóm khớp summary.json. Với 50 MB và 256 KiB, 5 và 10 kết nối đạt trung bình 266,886 và 262,615 Mbps cả phiên. Chưa xác định tài nguyên gây giới hạn. Nếu thiếu dữ liệu LAN thì chỉ mô tả phép thử đã chạy.",
       "follow_up": "Thầy yêu cầu chọn best chunk ngay thì nên trả lời dựa bằng chứng thế nào?",
       "sources": [
         {
           "path": "report/sprint4/benchmark-results.md",
-          "line": 1,
-          "symbol": ""
-        },
-        {
-          "path": "results/sprint3/samples/README.md",
-          "line": 1,
+          "line": 103,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Ở một kết nối và 50 MB, 256 KiB cho trung bình tải lên cao nhất trong ba mức. Không ngoại suy sang mọi tải."
     },
     {
       "id": "Q071",
@@ -1435,7 +1495,8 @@
           "line": 25,
           "symbol": "main"
         }
-      ]
+      ],
+      "follow_answer": "Ghi rõ thử tại chỗ bằng loopback. Trình bày riêng số LAN đã lưu kèm mã thí nghiệm."
     },
     {
       "id": "Q072",
@@ -1455,39 +1516,31 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Giữ nguyên dữ liệu lịch sử, thu đợt mới nếu thiếu bằng chứng để nghiệm thu."
     },
     {
       "id": "Q073",
       "topic": "Demo, bằng chứng và phản biện",
       "level": 2,
       "question": "Phần đóng góp của Nguyệt nên trình bày thế nào?",
-      "answer": "Dẫn các PR/file đã có: nền tảng measurement/logging và concurrent runner, benchmark runner S3-05, fix commit mismatch và phân loại smoke/acceptance; S4-04 là narrative tích hợp pipeline/raw của dependency. Nêu rõ Server/Client/Storage là công việc nhóm; không nhận là tự viết toàn hệ thống hoặc tự chạy LAN chưa có evidence.",
+      "answer": "Phạm vi gồm đo từng lượt, CSV, bộ chạy đồng thời, kiểm cấu hình hai máy, phân tích B01 và trình bày sáu biểu đồ. Phân biệt công việc xây công cụ và phân tích dữ liệu bàn giao với việc trực tiếp chạy LAN, triển khai Server và Storage.",
       "follow_up": "Hãy mở một regression test do phần runner yêu cầu và giải thích trước/sau bug.",
       "sources": [
         {
-          "path": "tests/test_benchmark_runner.py",
-          "line": 1,
-          "symbol": ""
-        },
-        {
-          "path": "report/concurrent-csv-validation.md",
-          "line": 1,
-          "symbol": ""
-        },
-        {
-          "path": "scripts/run_benchmark.py",
-          "line": 1,
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 131,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Ví dụ test_barrier_wait_excluded_from_transfer_time tạo thời gian chờ chuẩn bị và kiểm tra đồng hồ từng lượt loại phần đó."
     },
     {
       "id": "Q074",
       "topic": "Demo, bằng chứng và phản biện",
       "level": 3,
       "question": "Nếu thầy sửa raw num_clients hoặc throughput thành NaN thì sao?",
-      "answer": "Một CSV hỏng không được đưa thẳng vào tính mean. validate_row sẽ báo identity/configuration mismatch hoặc invalid metric; summary account lỗi theo planned configuration. Phải giữ artifact lỗi để audit, không sửa số cho pass. Dữ liệu chính thức vẫn cần pipeline CN21-24 kiểm tra lại đầu vào.",
+      "answer": "Khi chạy, validate_row kiểm cấu hình và tốc độ. Khi đọc CSV đã lưu, analyze_benchmark.py đối chiếu cấu hình với kế hoạch và từ chối giá trị không hữu hạn. Giữ bản lỗi để kiểm tra, không sửa số bằng tay.",
       "follow_up": "Nếu thầy thay size và throughput cùng lúc để công thức vẫn đúng thì kiểm tra nào bắt được?",
       "sources": [
         {
@@ -1500,7 +1553,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Đối chiếu kích thước kế hoạch với file_size_bytes và số byte được xác minh."
     },
     {
       "id": "Q075",
@@ -1520,7 +1574,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Một timeout có nhiều nguyên nhân. Kiểm tra cổng đang lắng nghe, cấu hình và log hai phía."
     },
     {
       "id": "Q076",
@@ -1540,7 +1595,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Dùng nhiều thiết bị, ghi vị trí và tín hiệu, lặp ở nhiều thời điểm rồi so tốc độ trong cùng cửa sổ."
     },
     {
       "id": "Q077",
@@ -1560,7 +1616,8 @@
           "line": 469,
           "symbol": "FileClient._quit"
         }
-      ]
+      ],
+      "follow_answer": "QUIT xác nhận kết thúc phiên. Độ bền sau mất điện cần phép kiểm riêng."
     },
     {
       "id": "Q078",
@@ -1585,7 +1642,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "ERROR có thể bị đọc vào nội dung. Các tốc độ có mẫu số thời gian khác nhau. Mã khai báo không xác thực tiến trình."
     },
     {
       "id": "Q079",
@@ -1600,7 +1658,8 @@
           "line": 133,
           "symbol": "run_benchmark"
         }
-      ]
+      ],
+      "follow_answer": "Có. Kết nối cũ giữ trạng thái và phân bổ chi phí thiết lập cho nhiều lần chạy."
     },
     {
       "id": "Q080",
@@ -1608,7 +1667,7 @@
       "level": 3,
       "question": "Nagle/delayed ACK có được tắt trong repo không?",
       "answer": "Code không cấu hình TCP_NODELAY; hành vi phụ thuộc mặc định OS. Headers nhỏ có thể tương tác Nagle/delayed ACK nhưng không được lấy đó làm giải thích chắc chắn cho mọi outlier. Muốn thử phải chốt config, capture và so bằng experiment có kiểm soát.",
-      "follow_up": "Tắt TCP_NODELAY có tự động làm upload 50 MB nhanh hơn không?",
+      "follow_up": "Bật TCP_NODELAY để tắt Nagle có tự động làm upload 50 MB nhanh hơn không?",
       "sources": [
         {
           "path": "src/client/client.py",
@@ -1620,7 +1679,8 @@
           "line": 59,
           "symbol": "FileServer.start"
         }
-      ]
+      ],
+      "follow_answer": "Không chắc. Nagle chủ yếu tác động các lần ghi nhỏ. Cần đo đối chứng theo kích thước dữ liệu."
     },
     {
       "id": "Q081",
@@ -1640,7 +1700,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Lấy byte hữu ích của mỗi người trên cùng khoảng thời gian. Nêu rõ xử lý lỗi và trường hợp mọi tốc độ đều bằng không."
     },
     {
       "id": "Q082",
@@ -1660,7 +1721,8 @@
           "line": 12,
           "symbol": "generate_files"
         }
-      ]
+      ],
+      "follow_answer": "Vẫn tái lập được khi lưu thứ tự thực chạy cùng seed, thuật toán và môi trường."
     },
     {
       "id": "Q083",
@@ -1685,7 +1747,8 @@
           "line": 133,
           "symbol": "run_benchmark"
         }
-      ]
+      ],
+      "follow_answer": "Client dừng tại độ dài đã khai báo. Hàm send_file_data còn đọc thử thêm một byte."
     },
     {
       "id": "Q084",
@@ -1705,7 +1768,8 @@
           "line": 409,
           "symbol": "FileClient._download"
         }
-      ]
+      ],
+      "follow_answer": "Cần thông báo từ Client sau đổi tên và quy tắc xử lý khi mất chính thông báo đó."
     },
     {
       "id": "Q085",
@@ -1725,7 +1789,8 @@
           "line": 199,
           "symbol": "FileServer.close"
         }
-      ]
+      ],
+      "follow_answer": "Chờ I/O trong lúc giữ khóa quản lý có thể chặn các thao tác với tên không liên quan."
     },
     {
       "id": "Q086",
@@ -1750,7 +1815,8 @@
           "line": 41,
           "symbol": "validate_row"
         }
-      ]
+      ],
+      "follow_answer": "Cần phát hiện Client ghi sai lượt, cấu hình hoặc tốc độ dù trạng thái là SUCCESS."
     },
     {
       "id": "Q087",
@@ -1775,7 +1841,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Ước tính 14,64 GB ở mỗi đầu cho dữ liệu kết quả, cộng tệp tạm. Người quản lý dọn đúng thư mục đã xác nhận."
     },
     {
       "id": "Q088",
@@ -1795,7 +1862,8 @@
           "line": 154,
           "symbol": "FileClient.__init__"
         }
-      ]
+      ],
+      "follow_answer": "Không. LIST lớn liên quan tới giới hạn tiêu đề, nên xem xét phân trang."
     },
     {
       "id": "Q089",
@@ -1810,7 +1878,8 @@
           "line": 44,
           "symbol": "load_config"
         }
-      ]
+      ],
+      "follow_answer": "Đường dẫn tương đối phụ thuộc thư mục khởi chạy. Nên ghi đường dẫn tuyệt đối đã phân giải."
     },
     {
       "id": "Q090",
@@ -1830,7 +1899,8 @@
           "line": 110,
           "symbol": "validate_acceptance_config"
         }
-      ]
+      ],
+      "follow_answer": "Chỉ một bên có thay đổi cục bộ cũng khiến nghiệm thu bị từ chối."
     },
     {
       "id": "Q091",
@@ -1850,7 +1920,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Truyền lại TCP lặp dải số thứ tự. Thử lại ứng dụng có yêu cầu mới và cần ghi log riêng."
     },
     {
       "id": "Q092",
@@ -1870,7 +1941,8 @@
           "line": 230,
           "symbol": "FileClient._connect"
         }
-      ]
+      ],
+      "follow_answer": "Định tuyến, phân vùng mạng hoặc chính sách cô lập thiết bị có thể chặn kết nối."
     },
     {
       "id": "Q093",
@@ -1890,7 +1962,8 @@
           "line": 255,
           "symbol": "FileStorage.path_for"
         }
-      ]
+      ],
+      "follow_answer": "Cần xác thực, kiểm quyền từng lệnh, phân tách vùng lưu trữ và ghi nhật ký truy cập."
     },
     {
       "id": "Q094",
@@ -1910,7 +1983,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Có thể lấy RAM qua sysconf nếu nền tảng hỗ trợ. Giữ trạng thái chưa xác định nếu thiếu dữ liệu."
     },
     {
       "id": "Q095",
@@ -1930,7 +2004,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Công bố cả số dự kiến và số bắt đầu thật, tách số bỏ qua. Không âm thầm đổi mẫu số."
     },
     {
       "id": "Q096",
@@ -1945,7 +2020,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Chọn theo ngưỡng tin cậy trước, rồi so tốc độ trong các phương án đáp ứng ngưỡng."
     },
     {
       "id": "Q097",
@@ -1965,7 +2041,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Không có tốc độ thành công để lấy trung bình. Đánh dấu thiếu giá trị và nêu số lỗi."
     },
     {
       "id": "Q098",
@@ -1985,7 +2062,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Mẫu số vẫn bao gồm khâu tạo kết nối và chuẩn bị dù tử số chỉ tính dữ liệu hữu ích."
     },
     {
       "id": "Q099",
@@ -2005,7 +2083,8 @@
           "line": 1,
           "symbol": ""
         }
-      ]
+      ],
+      "follow_answer": "Mở bộ B01 cùng tệp thí nghiệm và bảng đối chiếu. Phân biệt vai trò phân tích với việc vận hành hai máy."
     },
     {
       "id": "Q100",
@@ -2025,7 +2104,8 @@
           "line": 341,
           "symbol": "FileClient._upload"
         }
-      ]
+      ],
+      "follow_answer": "Có thể tệp đã đổi tên nhưng Client chưa nhận xác nhận. Cần kiểm tra sau khởi động lại, không tự khẳng định kết quả."
     },
     {
       "id": "Q101",
@@ -2033,13 +2113,173 @@
       "level": 3,
       "question": "Số liệu LAN thật cho thấy tăng Client có làm hệ thống nhanh hơn không?",
       "answer": "Dataset 0d359eac có 1.440 SUCCESS/135 session, 27 cấu hình, R=5. File 50 MB/256 KiB: C=1/5/10 cho upload mỗi Client 270,588/60,554/31,422 Mbps; combined batch goodput 212,761/266,886/262,615 Mbps. Tăng Client giảm tốc độ từng Client và tổng gần plateau từ 5 lên 10. Combined là tổng verified bytes upload+download/full repetition makespan, có setup/cleanup; không sum Mbps. Chưa có counters để kết luận Wi-Fi hay CPU/disk là nghẽn.",
-      "follow_up": "Tại sao n=50 transfer của cấu hình 10 Client không phải 50 repetitions độc lập? Vì worker trong cùng 5 session chia sẻ tài nguyên. Error bars của hình là sample SD của 5 repetition means, không CI.",
+      "follow_up": "Tại sao n=50 transfer của cấu hình 10 Client không phải 50 repetitions độc lập?",
       "sources": [
         {
           "path": "report/sprint4/benchmark-results.md",
-          "line": 1,
-          "symbol": "Kết quả LAN và cửa sổ thời gian",
-          "url": "https://github.com/HwngBop/ET4230-file-sharing/blob/ha-nguyet-s4-results-defense/report/sprint4/benchmark-results.md"
+          "line": 103,
+          "symbol": ""
+        }
+      ],
+      "follow_answer": "Mỗi phiên có 10 lượt cùng chiều dùng chung mạng. Phải tính độ phân tán qua 5 trung bình phiên."
+    },
+    {
+      "id": "Q102",
+      "level": 3,
+      "topic": "Thực nghiệm B01",
+      "question": "Đổi bộ đệm ở Client ảnh hưởng đến chiều nào?",
+      "answer": "Lúc tải lên, laptop thay cỡ đọc và gửi. Lúc tải xuống, PC vẫn gửi tối đa 64 KiB và laptop thay giới hạn nhận. Với 50 MB và một kết nối, tải lên tăng 91,8% khi đổi 16 sang 256 KiB.",
+      "follow_up": "Có chắc số lời gọi hệ thống giảm đúng 16 lần?",
+      "follow_answer": "Không. Cần đo vì sendall có thể thực hiện nhiều thao tác và khối cuối thường ngắn.",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 74,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q103",
+      "level": 3,
+      "topic": "Thực nghiệm B01",
+      "question": "Tốc độ tải xuống có luôn bị chặn ở 182 Mbps?",
+      "answer": "Không. Một kết nối với 50 MB cho khoảng 181–183 Mbps. Với 10 MB và 256 KiB chỉ đạt 168,04 Mbps.",
+      "follow_up": "Làm sao phân biệt ảnh hưởng Wi-Fi và ghi đĩa?",
+      "follow_answer": "Đo mạng hai chiều riêng, theo dõi CPU và ổ đĩa, giữ tải cố định khi thay môi trường.",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 83,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q104",
+      "level": 3,
+      "topic": "Thực nghiệm B01",
+      "question": "Vì sao cấu hình 1 MB, 64 KiB và một Client chỉ đạt 53,56 Mbps cả phiên?",
+      "answer": "Hai lượt chiếm trung bình 48,12% thời gian phiên. Chi phí ngoài lượt đáng kể ở cấu hình này.",
+      "follow_up": "Vì sao không cộng thời gian khi có 10 Client?",
+      "follow_answer": "Vì khoảng đo của các Client có thể chồng lấn.",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 101,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q105",
+      "level": 3,
+      "topic": "Thực nghiệm B01",
+      "question": "Tại sao 10 Client có hai độ lệch chuẩn tải lên khác nhau?",
+      "answer": "Với 50 MB và 256 KiB, 4,207 Mbps tính từ 50 lượt. Thanh sai số 2,787 Mbps tính từ 5 trung bình phiên.",
+      "follow_up": "Có phải khoảng tin cậy 95%?",
+      "follow_answer": "Không. SD mô tả độ phân tán ở đơn vị đã chọn.",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 58,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q106",
+      "level": 3,
+      "topic": "Thực nghiệm B01",
+      "question": "So sánh trung vị và trung bình ở 5 và 10 kết nối thế nào?",
+      "answer": "Với 50 MB và 256 KiB, trung vị tăng 269,101 lên 270,764 Mbps nhưng trung bình giảm 4,271 Mbps.",
+      "follow_up": "Có chứng minh hai cấu hình tương đương không?",
+      "follow_answer": "Chưa. Chỉ có năm phiên mỗi cấu hình và chưa kiểm định tương đương.",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 103,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q107",
+      "level": 3,
+      "topic": "Thực nghiệm B01",
+      "question": "Tệp lớn hơn có thể vừa truyền nhanh hơn vừa mất lâu hơn không?",
+      "answer": "Có. Một kết nối, 256 KiB, từ 1 lên 50 MB, thời gian hai chiều tăng từ 0,126 lên 3,761 giây dù tốc độ tải lên tăng.",
+      "follow_up": "Nên dùng chỉ số nào để dự báo chờ cả phiên?",
+      "follow_answer": "Dùng makespan theo giây của cùng cấu hình và khối lượng.",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 107,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q108",
+      "level": 3,
+      "topic": "Thực nghiệm B01",
+      "question": "Tỷ lệ 0 trên 720 lượt mỗi chiều cho biết gì?",
+      "answer": "B01 không ghi nhận lỗi. Không suy ra mọi lần chạy tương lai đều thành công.",
+      "follow_up": "Vì sao không công bố cận 3/720 như một bảo đảm?",
+      "follow_answer": "Các lượt chia sẻ phiên và khác cấu hình nên giả định độc lập cùng xác suất chưa được chứng minh.",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 115,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q109",
+      "level": 3,
+      "topic": "Thực nghiệm B01",
+      "question": "B01 thử nhiều người đọc cùng tên hay nhiều tệp riêng?",
+      "answer": "Mỗi worker dùng tên riêng. Kịch bản nhiều người đọc cùng một tên có thể gặp FILE_BUSY do khóa độc quyền.",
+      "follow_up": "Cần bổ sung phép thử nào?",
+      "follow_answer": "Chủ động giữ khóa một tên, kiểm phản hồi yêu cầu trùng và thử lại sau khi nhả khóa.",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 60,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q110",
+      "level": 3,
+      "topic": "Thực nghiệm B01",
+      "question": "Nếu upload lỗi trước khi bấm giờ thì dòng tải xuống ra sao?",
+      "answer": "Runner ghi lý do bỏ qua, giữ FAILED và không tạo tốc độ giả. Tính lỗi theo kế hoạch nhưng tách trường hợp chưa bắt đầu khi diễn giải.",
+      "follow_up": "Nếu CSV thiếu hẳn bản ghi thì sao?",
+      "follow_answer": "Bộ phân tích dừng do không đủ bằng chứng. Không thay bằng 0.",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 30,
+          "symbol": ""
+        }
+      ]
+    },
+    {
+      "id": "Q111",
+      "level": 3,
+      "topic": "Thực nghiệm B01",
+      "question": "Có bao nhiêu lượt dùng để tính tốc độ của mỗi điểm ở 5 kết nối?",
+      "answer": "Với một cấu hình và một chiều trong B01, 25 lượt được gom thành 5 trung bình phiên.",
+      "follow_up": "Nếu chỉ còn một trung bình phiên hợp lệ?",
+      "follow_answer": "Vẽ một điểm và nêu số phiên còn lại, không gán độ lệch chuẩn bằng 0.",
+      "sources": [
+        {
+          "path": "report/sprint4/benchmark-results.md",
+          "line": 58,
+          "symbol": ""
         }
       ]
     }

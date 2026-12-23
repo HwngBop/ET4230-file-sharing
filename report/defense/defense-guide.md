@@ -1,6 +1,6 @@
 # ET4230 — Sổ tay hiểu hệ thống và bảo vệ đề tài
 
-**Mã tham chiếu:** main `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`. Đọc cùng [bản đồ repo](repository-map.md), [100 câu hỏi](question-bank.md), [trang luyện tập offline](quiz.html) và [S4-04](../sprint4/benchmark-results.md).
+**Mã tham chiếu:** main `fc4d43f9a57c7f9530e5c67db4b98dcf6e535cda`. Đọc cùng [bản đồ repo](repository-map.md), [111 câu hỏi](question-bank.md), [trang luyện tập offline](quiz.html) và [S4-04](../sprint4/benchmark-results.md).
 
 Mục tiêu là tự suy luận từ luồng byte, trạng thái, file/lock, timer và bằng chứng. Câu trả lời mẫu chỉ là điểm xuất phát: trước khi bảo vệ cần tự chạy thao tác, chỉ được hàm xử lý và giải thích điều gì xảy ra nếu một bước thất bại. Không tài liệu nào bảo đảm đoán hết câu hỏi; cách hiểu có cấu trúc giúp xử lý câu hỏi mới. Không nhận đã tự chạy phép đo hoặc viết module của thành viên khác khi chưa có thực tế tương ứng.
 
@@ -122,7 +122,7 @@ Timer thành công bắt đầu trước request và kết thúc sau completion/
 | --- | --- | --- | --- |
 | Sprint 1 baseline | Một Client, chunk 64 KiB | Tuần tự | Metadata và CSV baseline |
 | Sprint 2 concurrent | Chứng minh dispatch/I/O overlap | Start barrier + first-upload READY gate | READY trước payload, giao chung dương; first upload time gồm gate wait |
-| Sprint 3 benchmark | Đo theo cấu hình/repetitions | Barrier trước request, không hook READY | Timer cùng định nghĩa completion, raw/summary theo mode |
+| Sprint 3 benchmark | Đo theo cấu hình/repetitions | Đồng bộ trước băm nguồn, không chờ thêm sau READY | Timer cùng định nghĩa completion, raw/summary theo mode |
 
 READY gate đòi mọi worker nhận READY trước payload đầu, rồi các cửa sổ sau READY/release tới completion overlap. Server tuần tự có thể nhiều socket queued nhưng không pass bằng việc CONNECTED. Gate không chứng minh CPU hoặc gói tin song song, cũng có thể fail nếu file quá nhỏ để có overlap dương.
 
@@ -144,7 +144,7 @@ LAN preflight đòi full 40-character commit SHA Client với metadata Server kh
 
 Mean/median/sample std trên valid SUCCESS rates là mô tả có điều kiện thành công. Report error rate cạnh chúng; missing phải báo completeness riêng. n=0 không có estimate, n=1 sample std NA. Không zero-fill failed throughput rồi gọi mean success, không drop fail/row thiếu mà báo 100% success.
 
-Runner hiện `summarize` tính per-transfer statistics. Nếu CN21-24 xuất mean theo repetition thì đó là một estimand khác cần tên/caption riêng. Không lấy std qua tất cả worker rồi gọi std qua 5 repetitions. CI cần phương pháp hợp clustering, giả định rõ ràng và được review; không tự dùng n=50 làm uncertainty quá nhỏ. Năm repeats không bảo đảm distribution normal hay significance.
+Runner hiện `summarize` tính per-transfer statistics. Bộ phân tích tính trung bình từng phiên trước khi vẽ và dùng SD mẫu giữa các phiên. Không lấy std qua tất cả worker rồi gọi std qua 5 repetitions. CI cần phương pháp hợp clustering, giả định rõ ràng và được review; không tự dùng n=50 làm uncertainty quá nhỏ. Năm repeats không bảo đảm distribution normal hay significance.
 
 ### Ba bài tính minh họa, không phải dữ liệu đo
 
@@ -156,9 +156,9 @@ Runner hiện `summarize` tính per-transfer statistics. Nếu CN21-24 xuất me
 
 ## 11. Diễn giải khi có dữ liệu và khi chưa có
 
-S4-04 hiện có [kết quả LAN bàn giao](../sprint4/benchmark-results.md): 1.440 SUCCESS, 135 session, 27 cấu hình × 2 hướng, R=5; summary khớp. Với 50 MB/256 KiB, per-client upload giảm 270,588→60,554→31,422 Mbps khi C=1→5→10, trong khi combined batch goodput là 212,761→266,886→262,615 Mbps. Đây là cơ sở nói tài nguyên chia sẻ gần plateau, chưa xác nhận nghẽn ở Wi-Fi/CPU/disk. Combined dùng verified bytes hai chiều/full repetition makespan, không sum Mbps. Ở 50 MB/256 KiB, 5 kết nối có trung bình cao hơn nhưng 10 kết nối có trung vị cao hơn (270,764 so với 269,102 Mbps). Với 5 phiên mỗi cấu hình, chưa thể khẳng định mức nào tốt hơn một cách ổn định. Smoke 288 transfers thành công trong snapshot cũ là functional/loopback evidence, không phải 5 repeats LAN. Test count là số assertion cases được chạy, không sample size benchmark. Log Windows Python3.12 nếu có không thay yêu cầu Python3.11.
+S4-04 hiện có [kết quả LAN bàn giao](../sprint4/benchmark-results.md): 1.440 SUCCESS, 135 session, 27 cấu hình × 2 hướng, R=5; summary khớp. Với 50 MB/256 KiB, per-client upload giảm 270,588→60,554→31,422 Mbps khi C=1→5→10, trong khi combined batch goodput là 212,761→266,886→262,615 Mbps. Đây là cơ sở nói tài nguyên chia sẻ gần plateau, chưa xác nhận nghẽn ở Wi-Fi/CPU/disk. Combined dùng verified bytes hai chiều/full repetition makespan, không sum Mbps. Ở 50 MB/256 KiB, 5 kết nối có trung bình cao hơn nhưng 10 kết nối có trung vị cao hơn (270,764 so với 269,101 Mbps). Với 5 phiên mỗi cấu hình, chưa thể khẳng định mức nào tốt hơn một cách ổn định. Smoke 288 transfers thành công trong snapshot cũ là functional/loopback evidence, không phải 5 repeats LAN. Test count là số assertion cases được chạy, không sample size benchmark. Log Windows Python3.12 nếu có không thay yêu cầu Python3.11.
 
-Khi có raw: trace chart→processed rows→run_id/repetition→environment/experiment→commit/audit. Axes/caption có units, n/R, error bars định nghĩa, error rate, method và provenance. CN21-24 làm pipeline; S4-04 dùng output đã review và diễn giải, không viết một pipeline khác.
+Với B01, truy từ hình đến cấu hình, phiên, mã lượt, môi trường và commit. Axes/caption có units, n/R, error bars định nghĩa, error rate, method và provenance. CN21-24 làm pipeline; S4-04 dùng output đã review và diễn giải, không viết một pipeline khác.
 
 Các confounders phải nhận diện: Wi-Fi airtime/RSSI/AP/rate adaptation, upload prehash và cache, download ngay sau upload, file order sắp chữ (10MB có thể trước1MB), thermal/background drift, disk/cache/hashCPU, OS socket windows và TCP slow start. Nhiều giả thuyết đều có thể hợp một throughput thấp; cần counters/pcap/đổi một yếu tố có kiểm soát để quy nguyên nhân. Không bảo đảm 256KiB luôn tốt hơn16KiB hoặc10 Client tăng throughput10 lần.
 
@@ -191,3 +191,11 @@ Khung trả lời: **tầng/endpoint → trạng thái trước/sau → ownershi
 Lộ trình: (1) giải thích protocol và upload/download không nhìn tài liệu; (2) mở code chỉ buffer/lock/finally/start/end; (3) tự làm bài tính và phản biện statistical n; (4) luyện câu hỏi random và follow-up; (5) demo ngắn có checksum/raw/metadata, nói đúng phạm vi evidence. Trong quiz, tự chấm0 nếu chưa giải thích được,1 nếu đúng ý nhưng chưa dẫn chứng,2 nếu có thể giải thích, mở code và xử lý follow-up. Điểm tự chấm không chứng nhận kiến thức; câu chưa chắc đưa vào danh sách ôn lại.
 
 **Các câu không được nói quá evidence:** “Server v1.1 trong tài liệu cũ tuần tự nên main vẫn tuần tự”; “cùng SHA chứng minh tiến trình Server từ xa”; “đủ byte là đúng file”; “Server SUCCESS nghĩa Client đã lưu bền”; “hash là mã hóa”; “một chunk là một packet”; “10 sockets là10 host”; “50 transfers là50 independent repeats”; “sum Mbps là aggregate”; “236 pytest là benchmark nghiệm thu”.
+
+## 14. Đọc sáu hình B01
+
+Mỗi điểm phải nêu số kết nối, dung lượng, bộ đệm và chiều truyền. Biểu đồ 1–3 lấy tốc độ từng chiều. Biểu đồ 4 dùng tổng byte đã xác minh hai chiều chia thời gian chung. Biểu đồ 5 đo thời gian phiên theo giây. Biểu đồ 6 ghi cả số lỗi và mẫu số.
+
+Ở một kết nối, 50 MB, khi đổi bộ đệm laptop từ 16 lên 256 KiB, tải lên tăng 91,8% nhưng tải xuống vẫn quanh 181–183 Mbps. Máy chủ gửi với bộ đệm cố định 64 KiB. Chưa đo riêng giới hạn CPU, Wi-Fi hay đĩa. Ở 1 MB và 64 KiB, chỉ 48,12% thời gian phiên trung bình nằm trong hai lượt. Xem [cách tính và bảng so sánh hai chiều](../sprint4/benchmark-results.md).
+
+Trong S3, các worker đồng bộ trước bước băm nguồn. Thời gian băm nằm ngoài đồng hồ tải lên nhưng trong thời gian phiên. Tránh khẳng định mọi request phát ra cùng thời điểm. Quan sát 0 lỗi trong B01 không xác nhận độ tin cậy khi mất kết nối, tranh khóa hoặc mất điện.

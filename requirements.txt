@@ -3,9 +3,6 @@
 # Python 3.11.x
 # ==============================
 
-# Data processing for benchmark results
-pandas==2.3.3
-
 # Plotting experiment results
 matplotlib==3.10.7
 

@@ -32,3 +32,9 @@ Tái lập CSV dùng Python standard library; vẽ cần Matplotlib. Phiên bả
 Công thức goodput dùng makespan của cả mixed batch, có setup/prehash/barrier/cleanup. Không phải sum Mbps từng Client hoặc throughput một pha thuần upload/download. Mean các repetition ratios khác ratio gộp bytes/sum makespan; artifact hiện công bố cách thứ nhất. Không tự thêm CI hoặc kiểm định với giả định mọi transfer độc lập.
 
 Nguồn thiết kế/runtime: main fc4d43f; [báo cáo kết quả](../../../report/sprint4/benchmark-results.md). Lệnh trên ghi kết quả vào thư mục bên cạnh repo để giữ nguyên bản đã lưu trong `processed/`.
+
+### Khi chạy với dữ liệu có lỗi
+
+Dòng FAILED trước khi bấm giờ hoặc bị bỏ qua phải ghi lý do, có thể để trống thời gian và không gán Mbps. Nếu có thời gian thì phải hữu hạn và không âm. Mẫu số tỷ lệ lỗi gồm các bản ghi theo kế hoạch, kể cả thao tác bị bỏ qua có ghi FAILED. Thiếu hẳn bản ghi làm phân tích dừng. Tốc độ chỉ tính trên lượt thành công. Không có mẫu thì để trống điểm, với một mẫu chỉ vẽ điểm. U và D ghi số phiên có dữ liệu khi thiếu mẫu. SD cần ít nhất hai phiên hợp lệ.
+
+Git giữ LF cho CSV và Markdown đã xử lý, đồng thời bảo toàn từng byte trong thư mục source. So sánh hash sau khi xuất ở thư mục riêng, với cùng phiên bản thư viện và font.

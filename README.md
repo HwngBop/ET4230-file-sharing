@@ -65,7 +65,7 @@ ET4230-file-sharing/
 - Python **3.11.x** (cài riêng trước, không đặt `python==3.11` trong `requirements.txt`).
 - Windows 10/11 hoặc Linux; TCP socket hoạt động qua LAN/Wi-Fi.
 - Server/Client core chỉ dùng Python standard library.
-- `pytest`, `pandas`, `matplotlib`, `psutil` trong `requirements.txt` dùng cho kiểm thử, thu thập thông tin máy và phân tích dữ liệu.
+- `pytest`, `matplotlib`, `psutil` trong `requirements.txt` dùng cho kiểm thử, thu thập thông tin máy và phân tích dữ liệu.
 
 Nếu dùng bản ZIP, giải nén vào đường dẫn ngắn (ví dụ `D:\ET4230`), mở thư mục chứa `requirements.txt`, bỏ qua hai dòng `git clone` và `cd`. Có thể chạy chương trình, pytest và vẽ lại biểu đồ từ bản ZIP. Khi thu dữ liệu LAN bằng `run_benchmark.py`, cả hai máy cần bản Git có cùng commit. Không tự điền SHA cho bản ZIP.
 
@@ -360,4 +360,4 @@ Ví dụ trên dùng tệp 50 MB, Client 256 KiB và Server 64 KiB. Khi tăng t�
 
 [Kiến trúc](report/sprint4/figures/ET4230-F02.svg) · [Vòng đời kết nối](report/sprint4/figures/ET4230-F04.svg) · [Xử lý lỗi](report/sprint4/frame-05-integrity-flow.svg) · [Thiết kế thực nghiệm](report/sprint4/figures/ET4230-F06.svg)
 
-[Kiểm tra trước khi nộp](report/sprint4/final-checklist.md) · [Phân công và lịch sử đóng góp](report/sprint4/report-integration.md) · [Bản thảo báo cáo](report/sprint4/final/README.md) · [Sổ tay bảo vệ](report/defense/README.md) · [101 câu hỏi](report/defense/question-bank.md) · [Quiz mở ngoại tuyến](report/defense/quiz.html)
+[Kiểm tra trước khi nộp](report/sprint4/final-checklist.md) · [Phân công và lịch sử đóng góp](report/sprint4/report-integration.md) · [Bản thảo báo cáo](report/sprint4/final/README.md) · [Sổ tay bảo vệ](report/defense/README.md) · [111 câu hỏi](report/defense/question-bank.md) · [Quiz mở ngoại tuyến](report/defense/quiz.html)

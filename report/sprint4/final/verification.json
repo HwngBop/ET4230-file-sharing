@@ -3,27 +3,27 @@
   "review": [
     {
       "file": "Bao_cao_TCP_tong_hop",
-      "pages": 14,
+      "pages": 16,
       "statistics_rows": 54,
       "body_pt": 13,
-      "charts": 4
+      "charts": 6
     },
     {
       "file": "S4_04_Nguyet_ket_qua_va_danh_gia",
-      "pages": 11,
+      "pages": 12,
       "statistics_rows": 54,
       "body_pt": 13,
-      "charts": 4
+      "charts": 6
     }
   ],
   "output_sha256": {
-    "Bao_cao_TCP_tong_hop.docx": "2d32d46be931be897ce40f462c01b9f5c8565e28418deedc02eac35de0f58288",
-    "Bao_cao_TCP_tong_hop.pdf": "ec9e2613e484b3c12c892b0c37087a7f6315a537931986984f5ef51ae009306e",
-    "S4_04_Nguyet_ket_qua_va_danh_gia.docx": "1804edfcc2739d23854cf6e3fe2adc2bebc9c0a2e6272f43c1d5c8f92fdc427c",
-    "S4_04_Nguyet_ket_qua_va_danh_gia.pdf": "941bdd6657fca2b8f80c2895b7dc37310ac6689321cac45f6a5124ca7ef178ad",
-    "figure-aggregate.png": "c4baf267731f11e49d9c74cf1e99eca4b7adf15827ea205f3ef151a9870054fa",
-    "figure-chunk.png": "0561dc1a6dc631bc3467b87cbd7aa7017e9091ae7960327a154a86a819c7da90",
-    "figure-clients.png": "7b544acceed73c3332a8f895281ab1a248fdb80a6f118476c54b567ca44e8495",
-    "figure-size.png": "0e87a26a5338045b6ec588c534341ea72b0090b984adba368373c35b30ed3c00"
+    "Bao_cao_TCP_tong_hop.docx": "cd52f76dc9b8842d78dcaa80cefa5486b0c7dd1234789411698df5ce9a46e5e4",
+    "Bao_cao_TCP_tong_hop.pdf": "75303172b17af2b1eab6da0032125df61d14ad03699e2eaa3a44fbf6735c2530",
+    "S4_04_Nguyet_ket_qua_va_danh_gia.docx": "eb03d6eed88f452774b92492eb3d34b7b18458d952645eefeebedc5868981aee",
+    "S4_04_Nguyet_ket_qua_va_danh_gia.pdf": "859f32cbc4ab83c19b0f132f6287ea4a498fadf9532addf2b583ee2af4118c26",
+    "figure-aggregate.png": "2f4c0fbbacc59d2e57092e2ad6c7ba19deca070860c2ec898f91e1cb4534c181",
+    "figure-chunk.png": "acc73a9ba12a637000f43d29816797a433d8fd77d236374fd857b43998d34ca4",
+    "figure-clients.png": "47333995a3dafa23ca6ccc9c553068c759338ecb707c1527270102ba14b14e21",
+    "figure-size.png": "2491c7f1cf9bc5ec269f7ba82a3a821bf05f44d56cf4bbd0cfa65eba0198b4c0"
   }
 }

@@ -45,7 +45,7 @@ python3.11 -m venv .venv
 ```
 
 Cài editable (`-e .`) giúp Python tìm thấy package trong `src/`. Server chỉ dùng
-thư viện chuẩn; pytest phục vụ kiểm thử, còn pandas, matplotlib và psutil dành
+thư viện chuẩn; pytest phục vụ kiểm thử, còn matplotlib và psutil dành
 cho benchmark và báo cáo của dự án.
 
 Các lệnh tiếp theo dùng `python` của môi trường ảo. Trên Windows có thể dùng
